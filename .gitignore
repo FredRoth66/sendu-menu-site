@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local secrets
 supa_pass.txt
+
+# old empty clone of FredRoth66/Sendu.menu (not part of this repo)
+Sendu.menu/
