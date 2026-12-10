@@ -7,7 +7,12 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { json, preflight } from "@/lib/http";
 
 export const OPTIONS = preflight;
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+// Created per request so the build doesn't need STRIPE_SECRET_KEY.
+const getStripe = () => {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
+  return new Stripe(key);
+};
 
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -28,7 +33,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (error) return json({ error: error.message }, { status: error.code === "P0001" ? 409 : 500 });
   if (!result.ok) return json({ errors: result.errors }, { status: 422 });
 
-  const intent = await stripe.paymentIntents.create(
+  const intent = await getStripe().paymentIntents.create(
     {
       amount: result.total_cents,
       currency: "usd",
