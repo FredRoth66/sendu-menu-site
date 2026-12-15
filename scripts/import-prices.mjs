@@ -14,6 +14,10 @@ const ALIASES = {
   size:       ["size"],
   unit:       ["unit", "uom", "size unit"],
   price:      ["case price", "case $", "price", "unit price", "cost", "your price", "net price", "price ($)"],
+  ingredient: ["ingredient", "sendu ingredient"],   // optional: maps the row straight to a menu ingredient
+  look:       ["look for"],
+  units:      ["units per pack", "count per pack", "recipe units per pack"],  // override when pack can't convert (lb → each)
+  note:       ["notes", "note"],                         // price-sheet hint column; used as the name if Description is blank
 };
 
 import { readFileSync, existsSync } from "node:fs";
@@ -71,7 +75,9 @@ export function toRows(csv) {
     const size = [g("size"), g("unit")].filter(Boolean).join(" ");
     const pack = /^\d+(\.\d+)?$/.test(g("pack")) && size ? `${g("pack")}/${size}` : (g("pack") || size);
     return {
-      sku: g("sku") || null, name: g("name"), brand: g("brand") || null,
+      sku: g("sku") || null, name: g("name") || g("look") || g("ingredient"), brand: g("brand") || null,
+      ingredient: g("ingredient") || null,
+      units_per_pack: g("units") ? Number(g("units")) : undefined,
       pack_text: pack ? pack.toUpperCase() : null,
       ...parsePack(pack),
       price_cents: money(g("price")),
@@ -104,6 +110,15 @@ async function main() {
     const j = await r.json(); if (!j[0]) throw new Error(`${table} '${slug}' not found`); return j[0].id;
   };
   const [rid, sid] = [await one("restaurants", a.restaurant), await one("suppliers", a.supplier)];
+  // Ingredient column → ingredient_id (case-insensitive exact name)
+  const ingRes = await fetch(`${url}/rest/v1/ingredients?restaurant_id=eq.${rid}&select=id,name`, { headers: H });
+  const ingByName = new Map((await ingRes.json()).map(i => [i.name.toLowerCase(), i.id]));
+  const unknown = [];
+  for (const r of rows) {
+    if (r.ingredient) { r.ingredient_id = ingByName.get(r.ingredient.toLowerCase()); if (!r.ingredient_id) unknown.push(r.ingredient); }
+    delete r.ingredient;
+  }
+  if (unknown.length) console.warn(`Ingredient names not found (rows imported unmatched): ${unknown.join(", ")}`);
   const res = await fetch(`${url}/rest/v1/rpc/import_supplier_prices`, {
     method: "POST", headers: H,
     body: JSON.stringify({ p_restaurant: rid, p_supplier: sid, p_rows: rows, p_source: a.source || "csv",
