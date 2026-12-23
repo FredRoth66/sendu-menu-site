@@ -2,10 +2,10 @@
 
 // Checkout: customer details -> server-priced quote (authoritative, catches
 // sold-out items etc.) -> create the order + Stripe PaymentIntent -> pay.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { getStripe } from "@/lib/stripe-client";
-import type { CartLine, Quote } from "@/types/menu";
+import type { CartLine, DeliveryInfo, Quote, ServiceType } from "@/types/menu";
 import type { CartEntry } from "./OrderingApp";
 
 type Stage = "details" | "review" | "pay" | "success";
@@ -37,6 +37,16 @@ export function Checkout({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [serviceType, setServiceType] = useState<ServiceType | null>(null);
+  const [delivery, setDelivery] = useState<DeliveryInfo | null>(null);
+  const [address, setAddress] = useState({ street: "", unit: "", zip: "", instructions: "" });
+
+  useEffect(() => {
+    fetch(`/api/v1/${slug}/delivery`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setDelivery(d))
+      .catch(() => setDelivery(null));
+  }, [slug]);
   const [tipPct, setTipPct] = useState<number | null>(0.2);
   const [customTip, setCustomTip] = useState("");
   const [quote, setQuote] = useState<Quote | null>(null);
@@ -62,7 +72,7 @@ export function Checkout({
       const res = await fetch(`/api/v1/${slug}/quote`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cart: toCartLines(cart) }),
+        body: JSON.stringify({ cart: toCartLines(cart), service_type: serviceType }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? "Couldn't price your order — try again.");
@@ -89,7 +99,11 @@ export function Checkout({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           cart: toCartLines(cart),
-          customer: { name, phone, email: email || undefined },
+          customer: {
+            name, phone, email: email || undefined,
+            address: serviceType === "delivery" ? address : undefined,
+          },
+          service_type: serviceType,
           tip_cents: tipCents,
         }),
       });
@@ -129,8 +143,54 @@ export function Checkout({
                 Estimated total: ${(estimateCents / 100).toFixed(2)} (tax and final total confirmed next)
               </p>
               <div>
+                <p className="mb-1 text-sm font-semibold">How are you getting it?</p>
+                <div className="flex gap-2">
+                  {(
+                    [
+                      ["dine_in", "Eat in"],
+                      ["carry_out", "Carry out"],
+                      ...(delivery?.enabled ? [["delivery", "Delivery"] as const] : []),
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setServiceType(value)}
+                      className={`flex-1 rounded-lg border py-3 text-sm font-semibold ${
+                        serviceType === value ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {serviceType === "delivery" && delivery && (
+                <div className="space-y-2 rounded-lg bg-neutral-50 p-3">
+                  <p className="text-xs text-neutral-500">
+                    ${(delivery.fee_cents / 100).toFixed(2)} delivery
+                    {delivery.by === "local" ? " · brought by a local driver" : delivery.by === "doordash" ? " · brought by DoorDash" : ""}
+                    {" · food only, no drinks from the bar"}
+                  </p>
+                  <input placeholder="Street address" autoComplete="street-address" value={address.street}
+                    onChange={(e) => setAddress({ ...address, street: e.target.value })}
+                    className="w-full rounded-lg border border-neutral-200 p-2 text-sm" />
+                  <div className="flex gap-2">
+                    <input placeholder="Apt / unit" value={address.unit}
+                      onChange={(e) => setAddress({ ...address, unit: e.target.value })}
+                      className="w-1/2 rounded-lg border border-neutral-200 p-2 text-sm" />
+                    <input placeholder="ZIP" inputMode="numeric" autoComplete="postal-code" value={address.zip}
+                      onChange={(e) => setAddress({ ...address, zip: e.target.value })}
+                      className="w-1/2 rounded-lg border border-neutral-200 p-2 text-sm" />
+                  </div>
+                  <input placeholder="Instructions for the driver (optional)" value={address.instructions}
+                    onChange={(e) => setAddress({ ...address, instructions: e.target.value })}
+                    className="w-full rounded-lg border border-neutral-200 p-2 text-sm" />
+                </div>
+              )}
+              <div>
                 <label className="mb-1 block text-sm font-semibold" htmlFor="name">
-                  Name
+                  Name for the order
                 </label>
                 <input
                   id="name"
@@ -165,7 +225,10 @@ export function Checkout({
               </div>
               <button
                 type="button"
-                disabled={!name.trim() || !phone.trim() || loading}
+                disabled={
+                  !serviceType || !name.trim() || !phone.trim() || loading ||
+                  (serviceType === "delivery" && (!address.street.trim() || !address.zip.trim()))
+                }
                 onClick={fetchQuote}
                 className="w-full rounded-lg bg-neutral-900 py-3 text-sm font-semibold text-white disabled:opacity-40"
               >
@@ -196,9 +259,23 @@ export function Checkout({
                   <span className="text-neutral-500">Tax</span>
                   <span>${(quote.tax_cents / 100).toFixed(2)}</span>
                 </div>
+                {quote.delivery_fee_cents > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-neutral-500">Delivery</span>
+                    <span>${(quote.delivery_fee_cents / 100).toFixed(2)}</span>
+                  </div>
+                )}
+                {quote.service_fee_cents > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-neutral-500">{quote.service_fee_label}</span>
+                    <span>${(quote.service_fee_cents / 100).toFixed(2)}</span>
+                  </div>
+                )}
               </div>
               <div>
-                <p className="mb-2 text-sm font-semibold">Add a tip?</p>
+                <p className="mb-2 text-sm font-semibold">
+                  {serviceType === "delivery" ? "Tip your driver?" : "Add a tip?"}
+                </p>
                 <div className="flex gap-2">
                   {[0, 0.15, 0.2, 0.25].map((pct) => (
                     <button
@@ -228,7 +305,7 @@ export function Checkout({
               </div>
               <div className="flex justify-between border-t border-neutral-200 pt-3 text-base font-bold">
                 <span>Total</span>
-                <span>${((quote.total_cents + tipCents) / 100).toFixed(2)}</span>
+                <span>${((quote.card_total_cents + tipCents) / 100).toFixed(2)}</span>
               </div>
               <button
                 type="button"
@@ -247,7 +324,7 @@ export function Checkout({
                 slug={slug}
                 orderId={orderInfo.orderId}
                 orderNumber={orderInfo.orderNumber}
-                amountCents={quote ? quote.total_cents + tipCents : estimateCents}
+                amountCents={quote ? quote.card_total_cents + tipCents : estimateCents}
                 customerName={name}
                 onPaid={() => setStage("success")}
                 onError={setError}

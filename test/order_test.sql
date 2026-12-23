@@ -40,7 +40,7 @@ select create_order('on-the-rox', jsonb_build_array(
     'option_ids', (select jsonb_agg(id) from opt where (gs,name) in (('burger-add-ons','Bacon'),('hold-toppings','No Onions')))),
   jsonb_build_object('item_id',(select platter from ids),'quantity',1,
     'option_ids', (select jsonb_agg(id) from opt where gs='sample-platter-picks' and name in ('Onion Rings','Mozzarella','Fried Pickles')))
-), '{"name":"Test","phone":"+18125550100"}', 'online', null, 300) as result \gset
+), '{"name":"Test","phone":"+18125550100"}', 'carry_out', null, 300) as result \gset
 \echo :result
 update orders set status='paid', stripe_payment_intent_id='pi_test' where id = (:'result'::jsonb->>'order_id')::uuid;
 select i.name, round(-t.quantity_delta,3) used, i.unit from inventory_transactions t join ingredients i on i.id=t.ingredient_id

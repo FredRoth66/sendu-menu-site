@@ -1,1 +1,1 @@
-{ "crons": [{ "path": "/api/cron/menu-webhooks", "schedule": "* * * * *" }] }
+{"crons": [{"path": "/api/cron/menu-webhooks", "schedule": "* * * * *"}, {"path": "/api/cron/deliveries", "schedule": "* * * * *"}]}

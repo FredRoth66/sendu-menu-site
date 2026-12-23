@@ -1,6 +1,8 @@
 // POST /api/v1/{slug}/orders — prepaid checkout
-// body: { cart: CartLine[], customer: {name, phone, email?, notes?}, tip_cents?, location_code? }
-// Creates a PENDING order priced server-side, then a Stripe PaymentIntent for the total.
+// body: { cart: CartLine[], customer: {name, phone, email?, notes?, address?}, tip_cents?, location_code?,
+//         service_type: "dine_in"|"carry_out"|"delivery" }
+// delivery: customer.address = {street, unit?, city?, state?, zip, instructions?}; the tip goes to the driver.
+// Creates a PENDING order priced server-side (incl. the card service fee), then a Stripe PaymentIntent for the total.
 // The Stripe webhook marks it paid → inventory is deducted in the DB.
 import Stripe from "stripe";
 import { supabaseAdmin } from "@/lib/supabase";
@@ -20,13 +22,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (!Array.isArray(body?.cart)) return json({ error: "cart must be an array" }, { status: 400 });
   if (!body?.customer?.name || !body?.customer?.phone)
     return json({ error: "customer name and phone are required" }, { status: 400 });
+  if (!["dine_in", "carry_out", "delivery"].includes(body.service_type))
+    return json({ error: "service_type must be dine_in, carry_out or delivery" }, { status: 400 });
 
   const db = supabaseAdmin();
   const { data: result, error } = await db.rpc("create_order", {
     p_slug: slug,
     p_cart: body.cart,
     p_customer: body.customer,
-    p_channel: body.location_code ? "table" : "online",
+    p_service_type: body.service_type,
     p_location_code: body.location_code ?? null,
     p_tip_cents: Math.max(0, Math.round(Number(body.tip_cents) || 0)),
   });
@@ -47,6 +51,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   return json({
     order_id: result.order_id,
     order_number: result.order_number,
+    service_fee_cents: result.service_fee_cents,
     total_cents: result.total_cents,
     client_secret: intent.client_secret,
   }, { status: 201 });

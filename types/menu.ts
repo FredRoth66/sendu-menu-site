@@ -45,5 +45,22 @@ export interface CartLine {
 export interface Quote {
   lines: (CartLine & { item_name: string; variant_name: string | null; unit_price_cents: Money; line_total_cents: Money;
                        options: { option_id: string; group: string; name: string; price_delta_cents: Money }[] })[];
-  subtotal_cents: Money; tax_cents: Money; total_cents: Money; errors: string[];
+  subtotal_cents: Money; tax_cents: Money;
+  /** Cash / tab amount (subtotal + tax). */
+  total_cents: Money;
+  /** Service fee added to card payments (restaurant's service_fee_bps, 4% by default). */
+  service_fee_cents: Money; service_fee_label: string;
+  /** What a card is charged before tip: total_cents + service_fee_cents. */
+  card_total_cents: Money;
+  /** Present when quoted with a service type (quote_order). */
+  delivery_fee_cents: Money; service_type?: ServiceType;
+  errors: string[];
+}
+
+export type ServiceType = "dine_in" | "carry_out" | "delivery";
+
+/** GET /api/v1/{slug}/delivery */
+export interface DeliveryInfo {
+  enabled: boolean; fee_cents: Money; radius_miles: number; alcohol_allowed: boolean;
+  local_drivers_available: number; by: "local" | "doordash" | null;
 }
