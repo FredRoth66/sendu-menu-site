@@ -513,6 +513,7 @@ revoke execute on function public.available_driver_count(uuid) from public, anon
 revoke execute on function public.delivery_status_now(uuid) from public, anon, authenticated;
 revoke execute on function public._delivery_json(public.deliveries, boolean) from public, anon, authenticated;
 revoke execute on function public.claim_doordash_dispatches() from public, anon, authenticated;
+grant execute on function public.claim_doordash_dispatches() to service_role;
 revoke execute on function public.deliveries_on_order_paid() from public, anon, authenticated;
 -- driver link functions: the token is the credential
 grant execute on function public.driver_board(text) to anon, authenticated;
