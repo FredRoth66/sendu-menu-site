@@ -34,6 +34,8 @@ export interface MenuItem {
 
 export interface ModifierGroup {
   id: string; slug: string; name: string; description: string | null;
+  /** choice: pick from a list · removal: what it comes with (uncheck to remove) · addon: paid extras */
+  kind?: "choice" | "removal" | "addon";
   min: number; max: number | null;
   options: { id: string; name: string; price_delta_cents: Money; price_display: string | null; default: boolean; allergens: string[] }[];
 }

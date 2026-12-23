@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
 import type { PublicMenu } from "@/types/menu";
 import { OrderingApp } from "./OrderingApp";
+import { PublicMenuPage } from "./PublicMenuPage";
 
 export const revalidate = 60;
 
@@ -24,16 +25,8 @@ export default async function RestaurantOrderingPage({
   const menu = await getMenu(slug);
   if (!menu) notFound();
 
-  if (!menu.restaurant.ordering_enabled) {
-    return (
-      <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-3 px-4 text-center">
-        <h1 className="text-2xl font-bold">{menu.restaurant.name}</h1>
-        <p className="text-neutral-500">
-          Online ordering isn&apos;t turned on for {menu.restaurant.name} yet — check back soon.
-        </p>
-      </main>
-    );
-  }
+  // Free tier / no online ordering yet: the live menu, view only, in the owner's chosen layout.
+  if (!menu.restaurant.ordering_enabled) return <PublicMenuPage menu={menu} />;
 
   return <OrderingApp slug={slug} initialMenu={menu} />;
 }

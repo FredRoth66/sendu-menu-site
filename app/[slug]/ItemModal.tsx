@@ -126,12 +126,34 @@ export function ItemModal({
 
           {item.modifier_groups.map((group) => {
             const chosen = selectedOptions[group.id] ?? [];
+            // "Comes with": everything is checked; unchecking picks the "No …" option behind it
+            if (group.kind === "removal") {
+              return (
+                <fieldset key={group.id} className="mb-5">
+                  <legend className="mb-2 text-sm font-semibold">
+                    Comes with <span className="text-xs font-normal text-neutral-400">Uncheck anything you don&apos;t want</span>
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {group.options.map((o) => {
+                      const kept = !chosen.includes(o.id);
+                      return (
+                        <label key={o.id}
+                          className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm ${kept ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 text-neutral-400 line-through"}`}>
+                          <input type="checkbox" className="sr-only" checked={kept} onChange={() => toggleOption(group.id, o.id, null)} />
+                          {kept ? "✓" : "✕"} {o.name.replace(/^(no|hold)\s+/i, "")}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              );
+            }
             const isSingle = group.max === 1;
             const unmet = chosen.length < group.min;
             return (
               <fieldset key={group.id} className="mb-5">
                 <legend className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                  {group.name}
+                  {group.kind === "addon" ? "Add extras" : group.name}
                   <span className={`text-xs font-normal ${unmet ? "text-red-500" : "text-neutral-400"}`}>
                     {group.min > 0
                       ? `Choose ${group.min}${group.max && group.max !== group.min ? `-${group.max}` : ""}`

@@ -24,3 +24,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── printed menus (sendu.menu) ─────────────────────────── */
+@media print {
+  @page { size: letter; margin: 0; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-root, .print-root * { visibility: visible; }
+  .print-root { position: absolute; left: 0; top: 0; gap: 0 !important; }
+  .print-page-wrap { width: 8.5in !important; height: 11in !important; box-shadow: none !important; break-after: page; }
+  .print-page { transform: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+}
