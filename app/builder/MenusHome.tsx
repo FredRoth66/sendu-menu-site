@@ -8,7 +8,7 @@ import { AuthGate } from "@/components/auth/AuthGate";
 import { supabase } from "@/lib/supabase";
 
 type R = { id: string; slug: string; name: string; role: string; plan: string; is_published: boolean };
-const PLAN: Record<string, string> = { menu: "Free menu", ordering: "Online ordering", full_house: "Delivery" };
+const PLAN: Record<string, string> = { free: "Free", ordering: "Ordering", delivery: "Delivery" };
 
 export function MenusHome() {
   return <AuthGate>{(s) => <Home email={s.user.email ?? ""} />}</AuthGate>;

@@ -26,7 +26,7 @@
 
 `restaurants.service_fee_bps` (400 = 4%) and `service_fee_flat_cents` apply to card payments only.
 The fee is charged on subtotal + tax, not on the tip.
-`plan` is one of `menu`, `ordering` or `full_house`. `plan_price_cents` holds the monthly price;
+`plan` is one of `free`, `ordering` or `delivery` (the public tiers). `plan_price_cents` holds the monthly price;
 null means the plan's default price or a comped account.
 
 ## Adding a staff member

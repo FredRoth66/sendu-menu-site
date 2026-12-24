@@ -46,8 +46,11 @@ export const FEATURE_GROUPS: { group: string; rows: { label: string; note?: stri
     { label: "Local community drivers", cells: { free: false, ordering: false, delivery: "soon" } },
     { label: "DoorDash backup", cells: { free: false, ordering: false, delivery: "soon" } },
   ] },
-  { group: "Costs", rows: [
+  { group: "Costs and books", rows: [
     { label: "Supplier price estimates", note: "Shown until you enter your own costs", cells: { free: true, ordering: true, delivery: true } },
+    { label: "Inventory tracking from orders", cells: { free: false, ordering: false, delivery: "soon" } },
+    { label: "Plate costing", note: "What each dish costs you to make", cells: { free: false, ordering: false, delivery: "soon" } },
+    { label: "Bookkeeping and invoicing", cells: { free: false, ordering: false, delivery: "soon" } },
   ] },
 ];
 
