@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { SiteFooter, SiteHeader, focusRing } from "@/components/site/SiteChrome";
-import { FAQ, FEATURE_GROUPS, TIERS, type Cell } from "@/lib/tiers";
+import { EQUIPMENT, FAQ, FEATURE_GROUPS, TIERS, type Cell } from "@/lib/tiers";
 
 export const metadata: Metadata = {
   title: "Pricing: sendu.menu",
@@ -79,6 +79,23 @@ export default function Pricing() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        {/* Equipment */}
+        <section aria-labelledby="gear-h" className="mx-auto max-w-6xl px-4 pb-16">
+          <h2 id="gear-h" className="text-2xl font-bold tracking-tight">Card readers</h2>
+          <p className="mt-2 max-w-2xl text-neutral-600">
+            Use your own tablets and phones for staff. For card payments at the counter, pick a Stripe reader. Readers are bought separately,
+            priced by Stripe, and shipped straight to your restaurant, already set up to work with sendu.menu.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {EQUIPMENT.map((e) => (
+              <li key={e.name} className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200">
+                <h3 className="font-semibold">{e.name}</h3>
+                <p className="mt-1.5 text-sm text-neutral-600">{e.use}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* FAQ */}
