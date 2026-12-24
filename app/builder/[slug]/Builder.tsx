@@ -10,6 +10,7 @@ import { PrintMenu } from "@/components/menu/PrintMenu";
 import { themesFor } from "@/lib/themes";
 import { ThemePicker } from "@/components/menu/ThemePicker";
 import { ThemeCustomizer } from "@/components/menu/ThemeCustomizer";
+import { SharePanel } from "@/components/menu/SharePanel";
 import { menuFontVars } from "@/lib/fonts";
 import {
   DAY_NAMES, DEFAULT_FILTERS, fromDraft, money, todayIn,
@@ -51,6 +52,7 @@ export function Builder({ slug }: { slug: string }) {
   const [publishing, setPublishing] = useState(false);
   const [note, setNote] = useState("");
   const [showPublish, setShowPublish] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const [history, setHistory] = useState<History | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const dirtyRef = useRef(false);
@@ -156,6 +158,7 @@ export function Builder({ slug }: { slug: string }) {
           {info.is_published && (
             <a href={`/${info.slug}`} target="_blank" rel="noreferrer" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">View live ↗</a>
           )}
+          <button onClick={() => setShowShare(true)} className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">Share</button>
           <button onClick={openHistory} className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">History</button>
           {info.has_draft && <button onClick={discard} className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">Discard draft</button>}
           <button
@@ -239,6 +242,11 @@ export function Builder({ slug }: { slug: string }) {
       </div>
 
       {/* publish dialog */}
+      {showShare && (
+        <Dialog title="Share your menu" onClose={() => setShowShare(false)}>
+          <SharePanel slug={info.slug} isPublished={info.is_published} />
+        </Dialog>
+      )}
       {showPublish && (
         <Dialog title={info.is_published ? "Publish your changes?" : "Publish and go live?"} onClose={() => setShowPublish(false)}>
           <p className="text-sm text-neutral-600">

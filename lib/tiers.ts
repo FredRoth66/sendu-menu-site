@@ -29,6 +29,7 @@ export const FEATURE_GROUPS: { group: string; rows: { label: string; note?: stri
   ] },
   { group: "Your customers", rows: [
     { label: "Your own menu page", note: "sendu.menu/your-name", cells: { free: true, ordering: true, delivery: true } },
+    { label: "Share it on your own website", note: "A simple link, a button or the full menu embedded, styled your way", cells: { free: true, ordering: true, delivery: true } },
     { label: "Tap any item for photos and details", cells: { free: true, ordering: true, delivery: true } },
     { label: "Allergens and tags", cells: { free: true, ordering: true, delivery: true } },
     { label: "Order online, eat-in or carry-out", cells: { free: false, ordering: true, delivery: true } },

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const BENEFITS = [
   { title: "Build it in an afternoon", body: "Add sections and items, then photos, add-ons and what each dish comes with. Changes stay in a draft until you publish." },
-  { title: "A menu customers can tap", body: "Your own page at sendu.menu/your-name. Customers tap any item to see photos, the full description and allergens." },
+  { title: "Share it on your own website", body: "One simple link to your menu page. Put it on your site as a link, a button or the full menu, styled however you want. Customers tap any item for photos and details." },
   { title: "Print it from the same menu", body: "Change a price once and it's right online and on paper. Print a clean menu any time, no designer needed." },
   { title: `${THEME_LIST.length} templates to start from`, body: "Bars, diners, BBQ, sushi, bakeries and more. Add your logo, change the colors and fonts, and it becomes your own." },
   { title: "Specials that change by day", body: "Set a special for each day of the week and it shows up front on that day, with its own photo and price." },
@@ -21,9 +21,9 @@ const BENEFITS = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Pick a template", body: "Choose a look, then add your logo or banner." },
-  { n: "2", title: "Add your menu", body: "Sections, items, prices, photos and daily specials." },
-  { n: "3", title: "Preview and publish", body: "Check it on a phone, then publish your page and print." },
+  { n: "1", title: "Create your free account", body: "Pick a template, then add your logo or banner." },
+  { n: "2", title: "Add your menu", body: "Sections, items, prices, photos and daily specials. It's saved as you go." },
+  { n: "3", title: "Publish and share your link", body: "Put it on your website, Facebook or a QR code, and print it." },
 ];
 
 export default function Home() {
