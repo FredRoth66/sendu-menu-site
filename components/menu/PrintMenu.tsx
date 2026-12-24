@@ -38,7 +38,7 @@ function paginate(sections: ViewSection[], pages: number): ViewSection[][] {
 
 export function PrintMenu({ model, scale = 1, day }: { model: MenuViewModel; scale?: number; day?: number }) {
   const pages = model.layout.print?.pages ?? 2;
-  const base = themeFor(model.layout.theme, model.restaurant.slug);
+  const base = themeFor(model.layout.theme, model.restaurant.slug, model.layout.custom);
   // "light paper" on a dark theme keeps the theme's accents but prints on white to save ink
   const t: ThemeTokens = model.layout.print?.style === "light" && base.dark
     ? { ...base, dark: false, page: "#ffffff", text: "#111111", muted: "#444444", price: "#111111",

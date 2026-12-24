@@ -1,12 +1,15 @@
 // One shape for rendering a menu, whether it comes from the live public API or from a builder draft.
 // The renderer (components/menu/*) only ever sees MenuViewModel.
 import type { PublicMenu } from "@/types/menu";
-import type { ThemeId } from "@/lib/themes";
+import type { ThemeCustom, ThemeId } from "@/lib/themes";
 
 export type Theme = ThemeId;
 
 export interface Layout {
+  /** the template it started from */
   theme?: Theme;
+  /** the owner's changes to that template; once set, this is their own theme */
+  custom?: ThemeCustom | null;
   tagline?: string;
   /** Owner's logo (replaces the default "Menu" sign when there's no hero banner) */
   logo?: string;

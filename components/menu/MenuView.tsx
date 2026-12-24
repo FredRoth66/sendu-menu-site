@@ -6,15 +6,21 @@
 // the chips (Steak, Chicken, Fish…) filter across sections instead of listing items twice.
 import { useEffect, useMemo, useState } from "react";
 import { menuFontVars } from "@/lib/fonts";
-import { cardStyle, headingStyle, themeFor, type ThemeTokens } from "@/lib/themes";
+import type { HeroInfo } from "@/lib/hero-info";
+import { HeroChalkboard, HeroClock } from "./HeroTiles";
+import { cardStyle, headingStyle, lightness, themeFor, type ThemeTokens } from "@/lib/themes";
 import {
   DAY_NAMES, DEFAULT_FILTERS, heroFor, specialsFor, todayIn,
   type MenuViewModel, type ViewItem,
 } from "@/lib/menu-view";
 
-export function MenuView({ model, day: dayProp, compact = false }: { model: MenuViewModel; day?: number; compact?: boolean }) {
+export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
+  model: MenuViewModel; day?: number; compact?: boolean;
+  /** live clock / closing time / chalkboard shown beside the hero sign (when the restaurant has a source for them) */
+  heroInfo?: HeroInfo | null;
+}) {
   const day = dayProp ?? todayIn(model.restaurant.timezone);
-  const t = themeFor(model.layout.theme, model.restaurant.slug);
+  const t = themeFor(model.layout.theme, model.restaurant.slug, model.layout.custom);
   const hero = heroFor(model.layout, day);
   const todays = specialsFor(model, day).filter((s) => s.days);
   const filters = (model.layout.filters ?? DEFAULT_FILTERS).filter((f) =>
@@ -39,7 +45,21 @@ export function MenuView({ model, day: dayProp, compact = false }: { model: Menu
       {t.band && <div style={{ height: 14, background: t.band }} />}
 
       {/* banner: hero sign → owner logo → default sign */}
-      {hero ? (
+      {hero && (t.heroBackdrop || heroInfo) ? (
+        // website-style banner: the sign on a full-width backdrop, with the clock and chalkboard either side
+        <header className="relative overflow-hidden" style={{ background: t.heroBackdrop ?? "#0a0909" }}>
+          <div className={`relative mx-auto flex items-center ${heroInfo ? "max-w-6xl px-1 sm:px-4" : "max-w-xl"}`}>
+            {heroInfo && <div className="w-[27%] shrink-0 self-stretch">{heroInfo.clock && <HeroClock info={heroInfo} />}</div>}
+            <div className={heroInfo ? "w-[46%] shrink-0" : "w-full"}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- tenant-supplied URL */}
+              <img src={hero} alt={model.restaurant.name} className="block h-auto w-full"
+                style={{ maskImage: SIGN_FADE, WebkitMaskImage: SIGN_FADE }} />
+            </div>
+            {heroInfo && <div className="w-[27%] shrink-0 self-stretch">{heroInfo.chalkboard && <HeroChalkboard info={heroInfo} />}</div>}
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-black/80" />
+        </header>
+      ) : hero ? (
         <header className="relative overflow-hidden">
           <div className="absolute inset-0 scale-110 bg-cover bg-center opacity-60 blur-2xl" style={{ backgroundImage: `url(${hero})` }} />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" />
@@ -60,13 +80,16 @@ export function MenuView({ model, day: dayProp, compact = false }: { model: Menu
           <p className="py-4 text-center" style={{ color: t.muted }}>{model.layout.tagline || model.restaurant.tagline}</p>
         )}
 
-        {/* today's special */}
-        {todays.length > 0 && (
+        {/* today's special: a big photo ad when the special has a picture */}
+        {todays.filter((s) => s.image).map((s) => (
+          <SpecialAd key={s.id} it={s} day={day} t={t} onOpen={() => setOpen({ it: s, notes: [] })} />
+        ))}
+        {todays.filter((s) => !s.image).length > 0 && (
           <section className="mb-8 text-center" style={cardStyle(t, 1)}>
             <p className="text-xs font-semibold uppercase tracking-[0.3em]" style={{ color: t.accents[1] }}>
               ★ {DAY_NAMES[day]}&apos;s special ★
             </p>
-            {todays.map((s) => (
+            {todays.filter((s) => !s.image).map((s) => (
               <button key={s.id} type="button" onClick={() => setOpen({ it: s, notes: [] })} className="mt-2 block w-full text-center">
                 <h2 style={{ ...headingStyle(t, 0, 0.9), color: t.text }}>{s.name}</h2>
                 {s.description && <p style={{ color: t.muted }}>{s.description}</p>}
@@ -283,5 +306,39 @@ function ItemDetail({ it, notes, t, onClose }: {
         </div>
       </div>
     </div>
+  );
+}
+
+// soft edges so the sign's own wood blends into the banner backdrop
+const SIGN_FADE = "radial-gradient(ellipse 52% 56% at 50% 48%, #000 62%, transparent 100%)";
+
+/** Today's special as an ad: the plated photo full width, name and description over it, the price in a badge. */
+function SpecialAd({ it, day, t, onOpen }: { it: ViewItem; day: number; t: ThemeTokens; onOpen: () => void }) {
+  const frame = { ...cardStyle(t, 1), padding: 0, overflow: "hidden" as const, background: "#000" };
+  const priceInk = /^#[0-9a-f]{6}$/i.test(t.price) && lightness(t.price) > 0.6 ? "#111" : "#fff";
+  return (
+    <button type="button" onClick={onOpen} className="relative mb-8 block w-full text-left" style={frame} aria-label={`${it.name}, today's special`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tenant photo */}
+      <img src={it.image} alt={it.name} className="block aspect-[4/3] w-full object-cover sm:aspect-[16/8]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
+      <div className="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] shadow-lg sm:text-xs"
+           style={{ background: t.chip.on, color: t.chip.onText, boxShadow: t.heading.glow ? `0 0 16px ${t.chip.on}` : undefined }}>
+        ★ {DAY_NAMES[day]}&apos;s special
+      </div>
+      <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-4 sm:p-6">
+        <div className="min-w-0 flex-1 text-[12px] sm:text-[16px]">
+          <h2 style={{ ...headingStyle(t, 0, 1.15), color: "#fff", textShadow: t.heading.glow ? `0 0 14px ${t.accents[0]}, 0 0 2px ${t.accents[0]}` : "0 2px 8px rgba(0,0,0,.6)" }}>
+            {it.name}
+          </h2>
+          {it.description && <p className="mt-1 max-w-xl text-[13px] text-white/85 sm:text-base">{it.description}</p>}
+        </div>
+        {it.price && (
+          <div className="grid min-h-16 min-w-16 shrink-0 -rotate-6 place-items-center rounded-full px-3 text-center text-lg font-black leading-none sm:min-h-24 sm:min-w-24 sm:px-4 sm:text-3xl"
+               style={{ background: t.price, color: priceInk, boxShadow: t.heading.glow ? `0 0 22px ${t.price}` : "0 6px 18px rgba(0,0,0,.45)" }}>
+            {it.price}
+          </div>
+        )}
+      </div>
+    </button>
   );
 }

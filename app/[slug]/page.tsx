@@ -4,6 +4,7 @@
 // interactive client app that does browsing, cart, and checkout.
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
+import { heroInfoFor } from "@/lib/tenants/on-the-rox";
 import type { PublicMenu } from "@/types/menu";
 import { OrderingApp } from "./OrderingApp";
 import { PublicMenuPage } from "./PublicMenuPage";
@@ -26,7 +27,7 @@ export default async function RestaurantOrderingPage({
   if (!menu) notFound();
 
   // Free tier / no online ordering yet: the live menu, view only, in the owner's chosen layout.
-  if (!menu.restaurant.ordering_enabled) return <PublicMenuPage menu={menu} />;
+  if (!menu.restaurant.ordering_enabled) return <PublicMenuPage menu={menu} heroInfo={await heroInfoFor(slug)} />;
 
   return <OrderingApp slug={slug} initialMenu={menu} />;
 }

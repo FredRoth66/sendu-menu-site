@@ -8,6 +8,8 @@ import { supabase } from "@/lib/supabase";
 import { MenuView } from "@/components/menu/MenuView";
 import { PrintMenu } from "@/components/menu/PrintMenu";
 import { themesFor } from "@/lib/themes";
+import { ThemePicker } from "@/components/menu/ThemePicker";
+import { ThemeCustomizer } from "@/components/menu/ThemeCustomizer";
 import { menuFontVars } from "@/lib/fonts";
 import {
   DAY_NAMES, DEFAULT_FILTERS, fromDraft, money, todayIn,
@@ -505,26 +507,21 @@ export function LookEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftD
     <div className={`${menuFontVars} space-y-6 text-sm`}>
       <div>
         <div className="mb-2 flex items-baseline justify-between"><h3 className="font-bold">Theme</h3><a href="/themes" target="_blank" rel="noreferrer" className="text-xs text-pink-600 hover:underline">See every template with a sample menu ↗</a></div>
-        <div className="grid grid-cols-2 gap-2">
-          {themesFor(doc.restaurant.slug).map((t) => (
-            <button key={t.id} onClick={() => setL((l) => ({ ...l, theme: t.id }))}
-              className={`overflow-hidden rounded-xl text-left ring-1 ring-neutral-200 ${(L.theme ?? "classic") === t.id ? "outline outline-4 outline-pink-500" : ""}`}>
-              {t.band && <div style={{ height: 8, background: t.band }} />}
-              <div className="p-3" style={{ background: t.page, color: t.text }}>
-                <div style={{ fontFamily: t.heading.font, textTransform: t.heading.transform, color: t.accents[0], fontSize: 20, lineHeight: 1.1,
-                  textShadow: t.heading.glow ? `0 0 10px ${t.accents[0]}` : undefined }}>{t.label}</div>
-                {t.exclusiveTo && <div className="mt-1 inline-block rounded-full bg-pink-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Your custom theme</div>}
-                <div className="mt-1 flex gap-1">{[...t.accents, t.price].map((c, i) => <span key={i} className="h-3 w-6 rounded-full" style={{ background: c }} />)}</div>
-                <div className="mt-1 text-[11px]" style={{ color: t.muted }}>{t.blurb}</div>
-              </div>
-            </button>
-          ))}
-        </div>
+        <ThemePicker themes={themesFor(doc.restaurant.slug)} value={L.theme ?? "classic"} customized={!!L.custom}
+          onChange={(id) => {
+            if (id === (L.theme ?? "classic")) return;
+            // switching templates starts over; ask first if they've made it their own
+            if (L.custom && !window.confirm("Switch templates? Your color and lettering changes will be cleared.")) return;
+            setL((l) => ({ ...l, theme: id, custom: null }));
+          }} cols="grid-cols-2" />
       </div>
+
+      <ThemeCustomizer templateId={L.theme ?? "classic"} custom={L.custom}
+        onChange={(c) => setL((l) => ({ ...l, custom: c && Object.keys(c).length ? c : null }))} />
 
       <div>
         <h3 className="font-bold">Logo</h3>
-        <p className="mb-2 text-xs text-neutral-500">Shown at the top of your menu when there&apos;s no banner. Without one we show a &quot;Menu&quot; sign with your name.</p>
+        <p className="mb-2 text-xs text-neutral-500">Shown at the top of your menu when there&apos;s no banner. Without one we show a &quot;Menu&quot; sign in your theme.</p>
         <div className="flex items-center gap-3">
           {L.logo ? (
             // eslint-disable-next-line @next/next/no-img-element -- tenant image
