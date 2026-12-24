@@ -3,7 +3,7 @@
 // Public showcase of the theme templates, using a generic sample menu (never a real restaurant's).
 // Custom themes are not listed here.
 import { useState } from "react";
-import Link from "next/link";
+import { SiteHeader } from "@/components/site/SiteChrome";
 import { MenuView } from "@/components/menu/MenuView";
 import { PrintMenu } from "@/components/menu/PrintMenu";
 import { menuFontVars } from "@/lib/fonts";
@@ -18,10 +18,7 @@ export function ThemeGallery() {
 
   return (
     <div className={`${menuFontVars} min-h-screen bg-neutral-100 text-neutral-900`}>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
-        <Link href="/" className="text-lg font-bold">sendu.menu</Link>
-        <Link href="/builder" className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white">Build your menu free</Link>
-      </header>
+      <SiteHeader />
 
       <main className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 lg:grid-cols-[1fr_minmax(0,460px)]">
         <section>
