@@ -9,12 +9,16 @@ import type { MenuItem, PublicMenu, ServiceType } from "@/types/menu";
 import { ItemModal } from "../../[slug]/ItemModal";
 import { TabsPanel } from "./TabsPanel";
 import { DeliveriesPanel } from "./DeliveriesPanel";
+import { RecipeBook, RecipeSheet, findRecipe, useRecipeIndex } from "./RecipeBook";
+import type { LibDrink } from "@/lib/library";
 import type { CartEntry } from "../../[slug]/OrderingApp";
 
 type Staff = { staff_id: string; name: string; tag: string; position: string; idle_minutes: number };
 type OpenTab = { id: string; name: string; opened_at: string };
 
 const money = (c: number) => `$${(c / 100).toFixed(2)}`;
+/** staff can ring up anything priced, even if it's off for online ordering */
+const ringable = (i: MenuItem) => (i.staff_orderable ?? i.orderable) && i.in_stock;
 const ACTIVITY_EVENTS = ["pointerdown", "keydown"] as const;
 
 export function StaffApp({ slug, initialMenu }: { slug: string; initialMenu: PublicMenu }) {
@@ -147,7 +151,9 @@ function Terminal({
   slug: string; menu: PublicMenu; restaurantId: string; staff: Staff;
   onSignOut: () => void; onTimedOut: (msg: string) => void;
 }) {
-  const [view, setView] = useState<"order" | "tabs" | "deliveries">("order");
+  const [view, setView] = useState<"order" | "tabs" | "deliveries" | "recipes">("order");
+  const recipeIndex = useRecipeIndex();
+  const [recipeFor, setRecipeFor] = useState<LibDrink | null>(null);
   const [categoryId, setCategoryId] = useState(menu.categories[0]?.id ?? "");
   const [picking, setPicking] = useState<MenuItem | null>(null);
   const [cart, setCart] = useState<CartEntry[]>([]);
@@ -186,7 +192,7 @@ function Terminal({
   const estimate = cart.reduce((s, c) => s + c.estimatedUnitCents * c.quantity, 0);
 
   function tapItem(item: MenuItem) {
-    if (!item.orderable || !item.in_stock) return;
+    if (!ringable(item)) return;
     const simple = item.variants.length === 0 && item.modifier_groups.every((g) => g.min === 0);
     if (!simple) return setPicking(item);
     add({
@@ -242,12 +248,12 @@ function Terminal({
       <header className="flex items-center gap-3 border-b border-neutral-800 px-4 py-2">
         <span className="font-bold">{menu.restaurant.name}</span>
         <nav className="ml-4 flex gap-1">
-          {(["order", "tabs", "deliveries"] as const).map((v) => (
+          {(["order", "tabs", "deliveries", "recipes"] as const).map((v) => (
             <button
               key={v} onClick={() => { setView(v); if (v === "tabs") loadTabs(); }}
               className={`rounded-lg px-4 py-2 text-sm font-semibold ${view === v ? "bg-pink-600" : "bg-neutral-800"}`}
             >
-              {v === "order" ? "New order" : v === "tabs" ? `Open tabs (${openTabs.length})` : "Deliveries"}
+              {v === "order" ? "New order" : v === "tabs" ? `Open tabs (${openTabs.length})` : v === "recipes" ? "Recipes" : "Deliveries"}
             </button>
           ))}
         </nav>
@@ -255,7 +261,9 @@ function Terminal({
         <button onClick={onSignOut} className="rounded-lg bg-neutral-800 px-3 py-2 text-sm">Sign out</button>
       </header>
 
-      {view === "deliveries" ? (
+      {view === "recipes" ? (
+        <RecipeBook />
+      ) : view === "deliveries" ? (
         <DeliveriesPanel restaurantId={restaurantId} restaurantName={menu.restaurant.name} onError={handleError} />
       ) : view === "tabs" ? (
         <TabsPanel slug={slug} menu={menu} restaurantId={restaurantId} barCategoryIds={barCategoryIds} onError={handleError} />
@@ -275,17 +283,27 @@ function Terminal({
             </div>
             <div className="grid flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto p-2 md:grid-cols-3 xl:grid-cols-4">
               {category?.items.map((item) => {
-                const off = !item.orderable || !item.in_stock;
+                const off = !ringable(item);
+                const spec = findRecipe(recipeIndex, item.name);
                 return (
-                  <button
-                    key={item.id} onClick={() => tapItem(item)} disabled={off}
-                    className="flex min-h-24 flex-col justify-between rounded-xl bg-neutral-900 p-3 text-left active:bg-neutral-700 disabled:opacity-35"
-                  >
-                    <span className="font-semibold leading-tight">{item.name}</span>
-                    <span className="text-sm text-neutral-400">
-                      {!item.in_stock ? "86'd" : !item.available_now ? "Not available now" : item.price_display ?? ""}
-                    </span>
-                  </button>
+                  <div key={item.id} className="relative">
+                    <button
+                      onClick={() => tapItem(item)} disabled={off}
+                      className="flex min-h-24 w-full flex-col justify-between rounded-xl bg-neutral-900 p-3 text-left active:bg-neutral-700 disabled:opacity-35"
+                    >
+                      <span className={`font-semibold leading-tight ${spec ? "pr-16" : ""}`}>{item.name}</span>
+                      <span className="text-sm text-neutral-400">
+                        {!item.in_stock ? "86'd" : item.price_cents === null && item.variants.length === 0 ? "Needs a price"
+                          : !item.available_now ? "Not available now" : item.price_display ?? ""}
+                      </span>
+                    </button>
+                    {spec && (
+                      <button onClick={() => setRecipeFor(spec)} aria-label={`${item.name} recipe`}
+                        className="absolute right-2 top-2 rounded-md bg-neutral-800 px-2 py-1 text-xs text-pink-300 active:bg-neutral-600">
+                        Recipe
+                      </button>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -361,7 +379,8 @@ function Terminal({
         </div>
       )}
 
-      {picking && <ItemModal item={picking} onClose={() => setPicking(null)} onAdd={add} />}
+      {picking && <ItemModal item={picking} staff onClose={() => setPicking(null)} onAdd={add} />}
+      {recipeFor && <RecipeSheet drink={recipeFor} onClose={() => setRecipeFor(null)} />}
     </main>
   );
 }

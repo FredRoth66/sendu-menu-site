@@ -14,10 +14,12 @@ import type { CartEntry } from "./OrderingApp";
 const MAX_NOTE = 500;
 
 export function ItemModal({
-  item, t = THEMES.classic, onClose, onAdd,
+  item, t = THEMES.classic, onClose, onAdd, staff = false,
 }: {
   /** the restaurant's menu theme (staff tablets leave it out and get the plain look) */
   item: MenuItem; t?: ThemeTokens; onClose: () => void; onAdd: (entry: CartEntry) => void;
+  /** staff tablet: items that are off for online ordering can still be rung up */
+  staff?: boolean;
 }) {
   const [variantId, setVariantId] = useState<string | null>(
     item.variants.find((v) => v.default)?.id ?? item.variants[0]?.id ?? null,
@@ -45,7 +47,7 @@ export function ItemModal({
   const selectedVariant = item.variants.find((v) => v.id === variantId) ?? null;
   const images = [...item.images].sort((a, b) => Number(b.primary) - Number(a.primary));
   const marketUnpriced = item.price_unit === "market" && item.price_cents === null && item.variants.length === 0;
-  const unavailable = marketUnpriced ? "Market price · ask your server" : !item.orderable ? "Order this one from your server"
+  const unavailable = marketUnpriced ? "Market price · ask your server" : !(staff ? item.staff_orderable ?? item.orderable : item.orderable) ? "Order this one from your server"
     : !item.available_now ? "Not available right now" : !item.in_stock ? "Sold out" : null;
 
   function toggleOption(groupId: string, optionId: string, max: number | null) {

@@ -1,0 +1,175 @@
+# Bar recipes, written for sendu.menu (source 'sendu'). Standard specs; a bar can change its own pours.
+# name | style | glass | method | ice | garnish | ingredients (amount unit item; ...) | steps
+# methods: build shake stir blend muddle layer bomb
+# ingredient amounts: "2 oz Gin", "2 dashes Angostura bitters", "8 leaves Mint", "top Club soda", "splash Grenadine"
+
+## the 28 already in the drink list
+Margarita | Tequila | Rocks | shake | Fresh ice | Lime wheel; salt rim if asked | 2 oz Blanco tequila; 1 oz Fresh lime juice; 0.75 oz Triple sec; 0.25 oz Simple syrup | Salt half the rim if the guest wants it. Shake hard with ice and strain over fresh ice.
+Long Island Iced Tea | Mixed spirits | Collins | build | Ice | Lemon wedge | 0.5 oz Vodka; 0.5 oz Gin; 0.5 oz White rum; 0.5 oz Blanco tequila; 0.5 oz Triple sec; 1 oz Sour mix; top Cola | Pour everything but the cola over ice, add a splash of cola for color and give it one stir.
+Old Fashioned | Whiskey | Rocks | stir | Large cube | Orange peel; cherry | 2 oz Bourbon or rye; 0.25 oz Simple syrup; 2 dashes Angostura bitters; 1 dash Orange bitters | Stir with ice until cold, strain over a large cube and twist the orange peel over the top.
+Manhattan | Whiskey | Coupe | stir | Up | Brandied cherry | 2 oz Rye whiskey; 1 oz Sweet vermouth; 2 dashes Angostura bitters | Stir with ice for about 30 seconds and strain into a chilled coupe.
+Moscow Mule | Vodka | Copper mug | build | Ice | Lime wedge | 2 oz Vodka; 0.5 oz Fresh lime juice; 4 oz Ginger beer | Fill the mug with ice, add vodka and lime, top with ginger beer.
+Kentucky Mule | Bourbon | Copper mug | build | Ice | Lime wedge; mint sprig | 2 oz Bourbon; 0.5 oz Fresh lime juice; 4 oz Ginger beer | Fill the mug with ice, add bourbon and lime, top with ginger beer.
+Bloody Mary | Vodka | Pint | build | Ice | Celery; olives; lime wedge | 2 oz Vodka; 4 oz Tomato juice; 0.5 oz Fresh lemon juice; 3 dashes Worcestershire sauce; 2 dashes Hot sauce; 1 tsp Prepared horseradish; 1 pinch Celery salt; 1 pinch Black pepper | Rim the glass with celery salt if you like. Roll everything back and forth between two tins with ice (don't shake hard) and pour.
+Mojito | Rum | Collins | muddle | Crushed ice | Mint sprig; lime wheel | 8 leaves Mint; 0.75 oz Simple syrup; 1 oz Fresh lime juice; 2 oz White rum; top Club soda | Press the mint gently with the syrup and lime, add rum and crushed ice, top with soda and lift the mint up with a spoon.
+Cosmopolitan | Vodka | Martini | shake | Up | Lime wheel | 1.5 oz Citrus vodka; 0.75 oz Triple sec; 0.5 oz Fresh lime juice; 0.75 oz Cranberry juice | Shake with ice and strain into a chilled glass.
+Martini | Gin or vodka | Martini | stir | Up | Lemon twist or olives | 2.5 oz Gin or vodka; 0.5 oz Dry vermouth; 1 dash Orange bitters | Stir with ice until very cold and strain. Dirty: add 0.5 oz olive brine. Extra dry: cut the vermouth to a rinse.
+Whiskey Sour | Whiskey | Rocks | shake | Fresh ice | Cherry; orange slice | 2 oz Bourbon; 0.75 oz Fresh lemon juice; 0.75 oz Simple syrup; 1 Egg white (optional) | With egg white, shake once without ice, then again with ice. Strain over fresh ice.
+Paloma | Tequila | Highball | build | Ice | Lime wedge; salt rim if asked | 2 oz Blanco tequila; 0.5 oz Fresh lime juice; 1 pinch Salt; top Grapefruit soda | Add tequila, lime and salt over ice, top with grapefruit soda and stir once.
+Piña Colada | Rum | Hurricane | blend | Blended | Pineapple wedge; cherry | 2 oz White rum; 2 oz Cream of coconut; 3 oz Pineapple juice; 1 cup Ice | Blend until smooth. For rocks, shake hard and pour over ice.
+Aperol Spritz | Aperitivo | Wine | build | Ice | Orange slice | 3 oz Prosecco; 2 oz Aperol; 1 oz Club soda | Build over ice in that order and give one gentle stir.
+Espresso Martini | Vodka | Coupe | shake | Up | 3 coffee beans | 1.5 oz Vodka; 1 oz Fresh espresso; 0.75 oz Coffee liqueur; 0.25 oz Simple syrup | Shake very hard with ice to build the foam, double strain into a chilled coupe.
+Mimosa | Sparkling wine | Flute | build | None | Orange twist (optional) | 3 oz Sparkling wine; 3 oz Orange juice | Pour the sparkling wine first, then top with orange juice.
+Rum & Coke | Rum | Highball | build | Ice | Lime wedge | 2 oz Rum; 4 oz Cola | Pour rum over ice and top with cola.
+Jack & Coke | Whiskey | Highball | build | Ice | Lime wedge (optional) | 2 oz Tennessee whiskey; 4 oz Cola | Pour whiskey over ice and top with cola.
+Vodka Cranberry | Vodka | Highball | build | Ice | Lime wedge | 2 oz Vodka; 4 oz Cranberry juice | Pour vodka over ice and top with cranberry.
+Gin & Tonic | Gin | Highball | build | Ice | Lime wedge | 2 oz Gin; 4 oz Tonic water | Pour gin over plenty of ice, top with tonic, squeeze the lime in.
+Tequila Sunrise | Tequila | Highball | build | Ice | Orange slice; cherry | 2 oz Blanco tequila; 4 oz Orange juice; 0.5 oz Grenadine | Pour tequila and orange juice over ice, then pour the grenadine slowly down the side so it sinks. Don't stir.
+Sex on the Beach | Vodka | Highball | build | Ice | Orange slice | 1.5 oz Vodka; 0.5 oz Peach schnapps; 2 oz Orange juice; 2 oz Cranberry juice | Build over ice and stir.
+Lemon Drop | Vodka | Martini | shake | Up | Sugar rim; lemon twist | 2 oz Citrus vodka; 0.5 oz Triple sec; 1 oz Fresh lemon juice; 0.5 oz Simple syrup | Sugar the rim, shake with ice and strain.
+Green Tea Shot | Shot | Shot | shake | Up |  | 0.5 oz Irish whiskey; 0.5 oz Peach schnapps; 0.5 oz Sour mix; splash Lemon-lime soda | Shake the first three with ice, strain into a shot glass and top with a splash of soda.
+Lemon Drop Shot | Shot | Shot | shake | Up | Sugared lemon wedge | 1 oz Citrus vodka; 0.5 oz Fresh lemon juice; 0.25 oz Simple syrup | Shake with ice and strain. Serve with a sugared lemon wedge to bite after.
+Kamikaze | Shot | Shot | shake | Up | Lime wedge | 0.75 oz Vodka; 0.5 oz Triple sec; 0.5 oz Fresh lime juice | Shake with ice and strain.
+Jäger Bomb | Shot | Rocks + shot | bomb | None |  | 1.5 oz Jägermeister; 4 oz Energy drink | Pour the energy drink into a short glass, drop the shot in and drink right away.
+Irish Car Bomb | Shot | Pint + shot | bomb | None |  | 0.75 oz Irish cream; 0.75 oz Irish whiskey; 8 oz Irish stout | Pour half a pint of stout. Fill a shot glass with Irish cream, then whiskey. Drop it in and drink fast before it curdles.
+
+## whiskey
+Boulevardier | Whiskey | Rocks | stir | Large cube | Orange peel | 1.5 oz Bourbon; 1 oz Campari; 1 oz Sweet vermouth | Stir with ice and strain over a large cube.
+Sazerac | Whiskey | Rocks | stir | Up | Lemon peel | 0.25 oz Absinthe (rinse); 2 oz Rye whiskey; 0.25 oz Simple syrup; 3 dashes Peychaud's bitters; 1 dash Angostura bitters | Coat a chilled glass with absinthe and pour out the rest. Stir the rest with ice, strain into the glass with no ice, twist lemon over it.
+Mint Julep | Bourbon | Julep cup | muddle | Crushed ice | Big mint bouquet | 8 leaves Mint; 0.5 oz Simple syrup; 2.5 oz Bourbon | Press the mint lightly with syrup, add bourbon, pack with crushed ice and stir until the cup frosts. Mound more ice on top.
+Gold Rush | Bourbon | Rocks | shake | Large cube | Lemon twist | 2 oz Bourbon; 0.75 oz Honey syrup; 0.75 oz Fresh lemon juice | Shake with ice and strain over a large cube.
+Penicillin | Scotch | Rocks | shake | Large cube | Candied ginger | 2 oz Blended Scotch; 0.75 oz Fresh lemon juice; 0.75 oz Honey-ginger syrup; 0.25 oz Islay Scotch (float) | Shake everything but the Islay with ice, strain over a large cube, float the Islay on top.
+Paper Plane | Bourbon | Coupe | shake | Up |  | 0.75 oz Bourbon; 0.75 oz Aperol; 0.75 oz Amaro Nonino; 0.75 oz Fresh lemon juice | Equal parts. Shake with ice and strain.
+Rob Roy | Scotch | Coupe | stir | Up | Cherry | 2 oz Blended Scotch; 1 oz Sweet vermouth; 2 dashes Angostura bitters | A Manhattan made with Scotch. Stir with ice and strain.
+Rusty Nail | Scotch | Rocks | build | Large cube | Lemon twist | 2 oz Blended Scotch; 0.75 oz Drambuie | Stir over a large cube.
+Godfather | Scotch | Rocks | build | Large cube |  | 2 oz Blended Scotch; 0.75 oz Amaretto | Stir over a large cube.
+Whiskey Smash | Bourbon | Rocks | muddle | Crushed ice | Mint sprig; lemon wheel | 3 pieces Lemon wedge; 6 leaves Mint; 0.75 oz Simple syrup; 2 oz Bourbon | Muddle lemon with syrup, press the mint, add bourbon, shake with ice and pour over crushed ice.
+Black Manhattan | Whiskey | Coupe | stir | Up | Cherry | 2 oz Rye whiskey; 1 oz Averna; 1 dash Angostura bitters; 1 dash Orange bitters | Stir with ice and strain.
+Vieux Carré | Whiskey | Rocks | stir | Large cube | Lemon twist | 0.75 oz Rye whiskey; 0.75 oz Cognac; 0.75 oz Sweet vermouth; 0.25 oz Bénédictine; 2 dashes Peychaud's bitters; 2 dashes Angostura bitters | Stir with ice and strain over a large cube.
+Hot Toddy | Whiskey | Mug | build | None | Lemon wheel; cinnamon stick | 1.5 oz Bourbon or Irish whiskey; 0.5 oz Honey; 0.5 oz Fresh lemon juice; 4 oz Hot water | Warm the mug, stir honey into the hot water, add lemon and whiskey.
+Irish Coffee | Irish whiskey | Irish coffee mug | build | None | Lightly whipped cream | 1.5 oz Irish whiskey; 0.5 oz Brown sugar syrup; 4 oz Hot coffee; 1 oz Heavy cream (lightly whipped) | Warm the glass, add syrup, coffee and whiskey, then float the cream over the back of a spoon. Don't stir.
+Seven & Seven | Whiskey | Highball | build | Ice | Lemon wedge (optional) | 2 oz Blended whiskey; 4 oz Lemon-lime soda | Pour whiskey over ice and top with lemon-lime soda.
+Whiskey Ginger | Whiskey | Highball | build | Ice | Lime wedge | 2 oz Irish or Canadian whisky; 4 oz Ginger ale | Pour over ice and top with ginger ale.
+Bourbon Lemonade | Bourbon | Collins | build | Ice | Lemon wheel; mint | 2 oz Bourbon; 4 oz Lemonade; 2 dashes Angostura bitters (optional) | Build over ice and stir.
+Brandy Old Fashioned | Brandy | Rocks | muddle | Ice | Orange slice; cherry | 1 piece Orange slice; 1 piece Cherry; 1 Sugar cube; 3 dashes Angostura bitters; 2 oz Brandy; top Lemon-lime soda | The Wisconsin way. Muddle orange, cherry, sugar and bitters, add ice and brandy, top with soda (sweet) or grapefruit soda (sour) or half soda water (press).
+Boilermaker | Whiskey | Pint + shot | build | None |  | 1.5 oz Whiskey; 12 oz Lager | Serve the shot beside a cold beer, or drop it in if the guest wants.
+Pickleback | Shot | 2 shots | build | None |  | 1.5 oz Irish whiskey; 1.5 oz Pickle brine | Two shot glasses: whiskey first, pickle brine right after.
+
+## vodka
+Screwdriver | Vodka | Highball | build | Ice | Orange slice | 2 oz Vodka; 4 oz Orange juice | Pour vodka over ice and top with orange juice.
+Greyhound | Vodka | Highball | build | Ice | Grapefruit wedge | 2 oz Vodka; 4 oz Grapefruit juice | Pour over ice and stir.
+Salty Dog | Vodka | Highball | build | Ice | Salt rim | 2 oz Vodka; 4 oz Grapefruit juice | Salt the rim, then build like a Greyhound. Gin works too.
+Sea Breeze | Vodka | Highball | build | Ice | Lime wedge | 1.5 oz Vodka; 3 oz Cranberry juice; 1.5 oz Grapefruit juice | Build over ice and stir.
+Bay Breeze | Vodka | Highball | build | Ice | Lime wedge | 1.5 oz Vodka; 3 oz Cranberry juice; 1.5 oz Pineapple juice | Build over ice and stir.
+Madras | Vodka | Highball | build | Ice | Lime wedge | 1.5 oz Vodka; 3 oz Cranberry juice; 1.5 oz Orange juice | Build over ice and stir.
+White Russian | Vodka | Rocks | build | Ice |  | 2 oz Vodka; 1 oz Coffee liqueur; 1 oz Heavy cream | Pour vodka and coffee liqueur over ice and float the cream on top.
+Black Russian | Vodka | Rocks | build | Ice |  | 2 oz Vodka; 1 oz Coffee liqueur | Pour over ice and stir.
+Mudslide | Vodka | Rocks | shake | Ice | Chocolate drizzle | 1 oz Vodka; 1 oz Coffee liqueur; 1 oz Irish cream; 1 oz Heavy cream | Shake with ice and pour into a chocolate-drizzled glass. Frozen: blend with 2 scoops vanilla ice cream.
+Vodka Tonic | Vodka | Highball | build | Ice | Lime wedge | 2 oz Vodka; 4 oz Tonic water | Pour vodka over ice and top with tonic.
+Vodka Soda | Vodka | Highball | build | Ice | Lime wedge | 2 oz Vodka; 4 oz Club soda | Pour vodka over ice and top with soda.
+Vodka Lemonade | Vodka | Collins | build | Ice | Lemon wheel | 2 oz Vodka; 4 oz Lemonade | Build over ice and stir.
+Appletini | Vodka | Martini | shake | Up | Apple slice | 1.5 oz Vodka; 1 oz Sour apple schnapps; 0.5 oz Fresh lemon juice | Shake with ice and strain.
+Chocolate Martini | Vodka | Martini | shake | Up | Chocolate syrup swirl | 1.5 oz Vanilla vodka; 1 oz Crème de cacao; 1 oz Irish cream; 0.5 oz Heavy cream | Swirl chocolate syrup in the glass, shake the rest with ice and strain.
+French Martini | Vodka | Coupe | shake | Up | Raspberry | 1.5 oz Vodka; 0.5 oz Black raspberry liqueur; 1.5 oz Pineapple juice | Shake hard with ice for a foamy top and strain.
+Harvey Wallbanger | Vodka | Collins | build | Ice | Orange slice | 1.5 oz Vodka; 4 oz Orange juice; 0.5 oz Galliano (float) | Build vodka and juice over ice, float the Galliano on top.
+Blue Lagoon | Vodka | Highball | build | Ice | Lemon wheel | 1.5 oz Vodka; 0.75 oz Blue curaçao; 4 oz Lemonade | Build over ice and stir.
+Electric Lemonade | Vodka | Collins | build | Ice | Lemon wheel | 1.5 oz Vodka; 0.5 oz Blue curaçao; 2 oz Sour mix; top Lemon-lime soda | Build over ice and top with soda.
+Caesar | Vodka | Pint | build | Ice | Celery; lime wedge; celery-salt rim | 1.5 oz Vodka; 4 oz Clamato juice; 2 dashes Worcestershire sauce; 2 dashes Hot sauce; 0.25 oz Fresh lime juice | Canada's Bloody Mary. Rim with celery salt and build over ice.
+Woo Woo | Vodka | Highball | build | Ice | Lime wedge | 1.5 oz Vodka; 0.75 oz Peach schnapps; 3 oz Cranberry juice | Build over ice and stir.
+Transfusion | Vodka | Highball | build | Ice | Lime wedge | 1.5 oz Vodka; 1 oz Grape juice; top Ginger ale | The golf-course drink. Build over ice and top with ginger ale.
+Mexican Martini | Tequila | Martini (with olives on the side) | shake | Up | Olives | 2 oz Reposado tequila; 0.5 oz Triple sec; 1 oz Fresh lime juice; 0.5 oz Orange juice; 0.25 oz Olive brine | Austin style. Shake, strain, serve the rest of the shaker on the side.
+
+## gin
+Negroni | Gin | Rocks | stir | Large cube | Orange peel | 1 oz Gin; 1 oz Campari; 1 oz Sweet vermouth | Equal parts. Stir with ice and strain over a large cube.
+Tom Collins | Gin | Collins | shake | Ice | Lemon wheel; cherry | 2 oz Gin; 1 oz Fresh lemon juice; 0.5 oz Simple syrup; top Club soda | Shake gin, lemon and syrup with ice, strain over ice and top with soda.
+Gimlet | Gin | Coupe | shake | Up | Lime wheel | 2 oz Gin; 0.75 oz Fresh lime juice; 0.75 oz Simple syrup | Shake with ice and strain. Vodka gimlet: swap the gin.
+Bee's Knees | Gin | Coupe | shake | Up | Lemon twist | 2 oz Gin; 0.75 oz Fresh lemon juice; 0.75 oz Honey syrup | Shake with ice and strain.
+French 75 | Gin | Flute | shake | Up | Lemon twist | 1 oz Gin; 0.5 oz Fresh lemon juice; 0.5 oz Simple syrup; top Sparkling wine | Shake gin, lemon and syrup with ice, strain into a flute and top with bubbles.
+Aviation | Gin | Coupe | shake | Up | Brandied cherry | 2 oz Gin; 0.5 oz Maraschino liqueur; 0.25 oz Crème de violette; 0.75 oz Fresh lemon juice | Shake with ice and strain.
+Last Word | Gin | Coupe | shake | Up |  | 0.75 oz Gin; 0.75 oz Green Chartreuse; 0.75 oz Maraschino liqueur; 0.75 oz Fresh lime juice | Equal parts. Shake with ice and strain.
+Southside | Gin | Coupe | shake | Up | Mint leaf | 2 oz Gin; 1 oz Fresh lime juice; 0.75 oz Simple syrup; 6 leaves Mint | Shake hard with ice and double strain.
+Gin Fizz | Gin | Collins | shake | None | Lemon wheel | 2 oz Gin; 0.75 oz Fresh lemon juice; 0.75 oz Simple syrup; 1 Egg white; top Club soda | Shake without ice, then with ice, strain into a glass with no ice and top with soda.
+Bramble | Gin | Rocks | build | Crushed ice | Blackberries; lemon wheel | 2 oz Gin; 1 oz Fresh lemon juice; 0.5 oz Simple syrup; 0.5 oz Blackberry liqueur (drizzle) | Shake gin, lemon and syrup, pour over crushed ice, drizzle the blackberry liqueur over the top.
+Gin Rickey | Gin | Highball | build | Ice | Lime wedge | 2 oz Gin; 0.5 oz Fresh lime juice; top Club soda | Build over ice, no sugar. Squeeze the lime in.
+Corpse Reviver #2 | Gin | Coupe | shake | Up | Orange twist | 0.25 oz Absinthe (rinse); 0.75 oz Gin; 0.75 oz Lillet Blanc; 0.75 oz Triple sec; 0.75 oz Fresh lemon juice | Rinse the glass with absinthe, shake the rest with ice and strain.
+Americano | Aperitivo | Highball | build | Ice | Orange slice | 1.5 oz Campari; 1.5 oz Sweet vermouth; top Club soda | Build over ice and top with soda.
+Negroni Sbagliato | Aperitivo | Rocks | build | Ice | Orange slice | 1 oz Campari; 1 oz Sweet vermouth; 2 oz Prosecco | A Negroni with prosecco in place of gin. Build over ice.
+
+## rum
+Daiquiri | Rum | Coupe | shake | Up | Lime wheel | 2 oz White rum; 1 oz Fresh lime juice; 0.75 oz Simple syrup | Shake hard with ice and strain.
+Strawberry Daiquiri | Rum | Hurricane | blend | Blended | Strawberry | 2 oz White rum; 1 oz Fresh lime juice; 0.75 oz Simple syrup; 4 pieces Strawberries; 1 cup Ice | Blend until smooth.
+Mai Tai | Rum | Double rocks | shake | Crushed ice | Mint sprig; lime shell | 1 oz Aged rum; 1 oz Dark rum; 0.75 oz Fresh lime juice; 0.5 oz Orange curaçao; 0.5 oz Orgeat | Shake with ice and pour over crushed ice.
+Hurricane | Rum | Hurricane | shake | Ice | Orange slice; cherry | 2 oz Dark rum; 1 oz Passion fruit syrup; 1 oz Fresh lime juice; 1 oz Orange juice; 0.25 oz Grenadine | Shake with ice and pour into an ice-filled hurricane glass.
+Rum Punch | Rum | Highball | shake | Ice | Orange slice; cherry | 1 oz Dark rum; 1 oz White rum; 2 oz Pineapple juice; 2 oz Orange juice; 0.5 oz Fresh lime juice; 0.5 oz Grenadine | Shake with ice and pour over ice.
+Planter's Punch | Rum | Collins | shake | Ice | Orange slice; cherry | 2 oz Dark rum; 1 oz Fresh lime juice; 0.75 oz Simple syrup; 0.25 oz Grenadine; 2 dashes Angostura bitters; splash Club soda | Shake with ice, pour over ice and add a splash of soda.
+Zombie | Rum | Collins | shake | Crushed ice | Mint sprig | 1 oz White rum; 1 oz Aged rum; 0.5 oz Overproof rum; 0.75 oz Fresh lime juice; 0.5 oz Falernum; 0.5 oz Grapefruit juice; 0.25 oz Cinnamon syrup; 0.25 oz Grenadine; 1 dash Angostura bitters | Strong one. Shake with ice and pour over crushed ice. Limit two per guest.
+Cuba Libre | Rum | Highball | build | Ice | Lime wedges | 2 oz White rum; 0.5 oz Fresh lime juice; 4 oz Cola | Squeeze lime into the glass, add ice and rum, top with cola.
+Bahama Mama | Rum | Hurricane | shake | Ice | Pineapple wedge; cherry | 1 oz Dark rum; 1 oz Coconut rum; 2 oz Pineapple juice; 1 oz Orange juice; 0.25 oz Grenadine | Shake with ice and pour over ice.
+Rum Runner | Rum | Hurricane | blend | Blended | Orange slice | 1 oz Dark rum; 1 oz White rum; 0.5 oz Banana liqueur; 0.5 oz Blackberry liqueur; 1 oz Orange juice; 1 oz Pineapple juice; 0.25 oz Grenadine; 1 cup Ice | Blend until smooth, or shake and serve on ice.
+Blue Hawaiian | Rum | Hurricane | blend | Blended | Pineapple wedge; cherry | 1 oz White rum; 1 oz Blue curaçao; 1 oz Cream of coconut; 2 oz Pineapple juice; 1 cup Ice | Blend until smooth.
+Hot Buttered Rum | Rum | Mug | build | None | Cinnamon stick | 2 oz Dark rum; 1 tbsp Spiced butter batter; 4 oz Hot water | Stir the batter into the hot water until melted, then add the rum.
+Strawberry Mojito | Rum | Collins | muddle | Crushed ice | Strawberry; mint sprig | 2 pieces Strawberries; 8 leaves Mint; 0.75 oz Simple syrup; 1 oz Fresh lime juice; 2 oz White rum; top Club soda | Muddle the strawberries, then build like a Mojito.
+Rum Mule | Rum | Copper mug | build | Ice | Lime wedge | 2 oz Dark rum; 0.5 oz Fresh lime juice; 4 oz Ginger beer | Fill the mug with ice, add rum and lime, top with ginger beer.
+
+## tequila
+Frozen Margarita | Tequila | Margarita | blend | Blended | Lime wheel; salt rim | 2 oz Blanco tequila; 1 oz Fresh lime juice; 1 oz Triple sec; 0.5 oz Simple syrup; 1 cup Ice | Blend until smooth and pour into a salted glass.
+Strawberry Margarita | Tequila | Margarita | blend | Blended | Strawberry; sugar or salt rim | 2 oz Blanco tequila; 1 oz Fresh lime juice; 0.75 oz Triple sec; 4 pieces Strawberries; 0.5 oz Simple syrup; 1 cup Ice | Blend until smooth. For rocks, muddle the strawberries and shake.
+Spicy Margarita | Tequila | Rocks | shake | Fresh ice | Jalapeño wheel; Tajín rim | 2 oz Blanco tequila; 2 pieces Jalapeño slices; 1 oz Fresh lime juice; 0.75 oz Agave syrup | Muddle the jalapeño lightly, shake everything with ice and strain over fresh ice.
+Skinny Margarita | Tequila | Rocks | shake | Fresh ice | Lime wheel | 2 oz Blanco tequila; 1 oz Fresh lime juice; 0.5 oz Agave syrup; splash Club soda | No triple sec. Shake with ice, strain over fresh ice, add a splash of soda.
+Cadillac Margarita | Tequila | Rocks | shake | Fresh ice | Lime wheel; salt rim | 2 oz Reposado tequila; 1 oz Fresh lime juice; 0.5 oz Simple syrup; 0.5 oz Grand Marnier (float) | Shake tequila, lime and syrup, strain over ice and float the Grand Marnier.
+Tommy's Margarita | Tequila | Rocks | shake | Fresh ice | Lime wheel | 2 oz Blanco tequila; 1 oz Fresh lime juice; 0.5 oz Agave syrup | Shake with ice and strain over fresh ice.
+Ranch Water | Tequila | Highball | build | Ice | Lime wedge | 2 oz Blanco tequila; 0.5 oz Fresh lime juice; top Mineral water | Build over ice and top with sparkling mineral water.
+Mexican Mule | Tequila | Copper mug | build | Ice | Lime wedge | 2 oz Blanco tequila; 0.5 oz Fresh lime juice; 4 oz Ginger beer | Fill the mug with ice, add tequila and lime, top with ginger beer.
+Batanga | Tequila | Highball | build | Ice | Lime wedge; salt rim | 2 oz Blanco tequila; 0.5 oz Fresh lime juice; top Cola | Salt the rim, build over ice, stir with the knife you cut the lime with.
+El Diablo | Tequila | Highball | build | Ice | Lime wedge | 1.5 oz Reposado tequila; 0.5 oz Crème de cassis; 0.5 oz Fresh lime juice; top Ginger beer | Build over ice, top with ginger beer.
+Tequila Soda | Tequila | Highball | build | Ice | Lime wedge | 2 oz Blanco tequila; 4 oz Club soda | Pour over ice, top with soda, squeeze lime.
+Tequila Shot | Shot | Shot | pour | None | Lime wedge; salt | 1.5 oz Blanco tequila | Serve with salt and a lime wedge: lick, shoot, suck.
+Mezcal Negroni | Mezcal | Rocks | stir | Large cube | Orange peel | 1 oz Mezcal; 1 oz Campari; 1 oz Sweet vermouth | Equal parts. Stir with ice and strain over a large cube.
+
+## brandy, liqueurs and sours
+Sidecar | Brandy | Coupe | shake | Up | Sugar rim; orange twist | 2 oz Cognac; 0.75 oz Triple sec; 0.75 oz Fresh lemon juice | Sugar the rim, shake with ice and strain.
+Brandy Alexander | Brandy | Coupe | shake | Up | Grated nutmeg | 1.5 oz Brandy; 1 oz Crème de cacao; 1 oz Heavy cream | Shake hard with ice and strain. Dust with nutmeg.
+Pisco Sour | Pisco | Coupe | shake | Up | 3 drops Angostura bitters | 2 oz Pisco; 1 oz Fresh lime juice; 0.75 oz Simple syrup; 1 Egg white | Shake without ice, then with ice. Strain and dot the foam with bitters.
+Amaretto Sour | Liqueur | Rocks | shake | Fresh ice | Cherry; orange slice | 1.5 oz Amaretto; 0.75 oz Bourbon; 1 oz Fresh lemon juice; 0.25 oz Simple syrup; 1 Egg white (optional) | Shake (dry shake first with egg) and strain over fresh ice.
+Midori Sour | Liqueur | Highball | build | Ice | Cherry | 1.5 oz Melon liqueur; 0.5 oz Vodka; 2 oz Sour mix; splash Club soda | Build over ice and stir.
+Grasshopper | Liqueur | Coupe | shake | Up | Mint leaf | 1 oz Green crème de menthe; 1 oz White crème de cacao; 1 oz Heavy cream | Shake hard with ice and strain.
+Fuzzy Navel | Liqueur | Highball | build | Ice | Orange slice | 1.5 oz Peach schnapps; 4 oz Orange juice | Build over ice and stir.
+Alabama Slammer | Liqueur | Highball | shake | Ice | Orange slice | 1 oz Southern Comfort; 1 oz Amaretto; 0.5 oz Sloe gin; 2 oz Orange juice | Shake with ice and pour over ice. As a shot, halve it and strain.
+Tokyo Tea | Mixed spirits | Collins | build | Ice | Lemon wedge | 0.5 oz Vodka; 0.5 oz Gin; 0.5 oz White rum; 0.5 oz Blanco tequila; 0.5 oz Melon liqueur; 1 oz Sour mix; top Lemon-lime soda | A green Long Island. Build over ice, top with soda.
+Long Beach Iced Tea | Mixed spirits | Collins | build | Ice | Lemon wedge | 0.5 oz Vodka; 0.5 oz Gin; 0.5 oz White rum; 0.5 oz Blanco tequila; 0.5 oz Triple sec; 1 oz Sour mix; top Cranberry juice | A Long Island with cranberry in place of cola.
+Adios | Mixed spirits | Collins | build | Ice | Lemon wedge | 0.5 oz Vodka; 0.5 oz Gin; 0.5 oz White rum; 0.5 oz Blanco tequila; 0.5 oz Blue curaçao; 1 oz Sour mix; top Lemon-lime soda | A blue Long Island. Build over ice, top with soda.
+
+## wine and beer
+Bellini | Sparkling wine | Flute | build | None | Peach slice | 1.5 oz Peach purée; 4 oz Prosecco | Spoon the purée into the flute and top slowly with prosecco.
+Kir Royale | Sparkling wine | Flute | build | None | Lemon twist | 0.5 oz Crème de cassis; 5 oz Champagne | Pour the cassis, then top with Champagne.
+Champagne Cocktail | Sparkling wine | Flute | build | None | Lemon twist | 1 Sugar cube; 2 dashes Angostura bitters; 5 oz Champagne | Soak the sugar cube in bitters, drop it in the flute and top with Champagne.
+Hugo Spritz | Sparkling wine | Wine | build | Ice | Mint sprig; lime wheel | 1 oz Elderflower liqueur; 4 oz Prosecco; 1 oz Club soda; 4 leaves Mint | Clap the mint, build over ice and stir gently.
+Limoncello Spritz | Sparkling wine | Wine | build | Ice | Lemon wheel | 2 oz Limoncello; 3 oz Prosecco; 1 oz Club soda | Build over ice and stir gently.
+Red Sangria | Wine | Wine | build | Ice | Orange and apple slices | 4 oz Red wine; 0.75 oz Brandy; 0.5 oz Triple sec; 1 oz Orange juice; 0.25 oz Simple syrup; top Club soda | Batch it ahead with sliced fruit and chill overnight. Pour over ice and top with a splash of soda.
+Mulled Wine | Wine | Mug | build | None | Orange slice; cinnamon stick | 5 oz Red wine; 0.5 oz Brandy; 0.5 oz Honey; 1 pinch Mulling spices | Warm everything together without boiling and ladle into mugs.
+Spiked Cider | Whiskey | Mug | build | None | Cinnamon stick; apple slice | 1.5 oz Bourbon or spiced rum; 5 oz Hot apple cider | Pour the spirit into hot cider and stir.
+Shandy | Beer | Pint | build | None | Lemon wheel | 8 oz Lager; 8 oz Lemonade | Half beer, half lemonade. Pour the beer first.
+Black and Tan | Beer | Pint | layer | None |  | 8 oz Pale ale or lager; 8 oz Irish stout | Pour the pale beer halfway, then float the stout over a spoon.
+Red Beer | Beer | Pint | build | None |  | 12 oz Light lager; 2 oz Tomato juice | Pour tomato juice in first and top with cold beer.
+Michelada | Beer | Pint | build | Ice | Lime wedge; chili-salt rim | 1 oz Fresh lime juice; 2 dashes Hot sauce; 2 dashes Worcestershire sauce; 1 dash Soy sauce; 2 oz Tomato or Clamato juice; 12 oz Mexican lager | Rim with chili salt, build the mix over ice and top with beer.
+Sake Bomb | Shot | Pint + shot | bomb | None |  | 1 oz Sake; 8 oz Japanese lager | Balance the sake shot on chopsticks over the beer, pound the table and let it drop. Drink right away.
+
+## shots and bombs
+Vegas Bomb | Shot | Rocks + shot | bomb | None |  | 0.75 oz Canadian whisky; 0.5 oz Peach schnapps; 0.25 oz Cranberry juice; 4 oz Energy drink | Shake the whisky, schnapps and cranberry with ice into a shot glass, drop it into the energy drink.
+Washington Apple Shot | Shot | Shot | shake | Up |  | 0.5 oz Canadian whisky; 0.5 oz Sour apple schnapps; 0.5 oz Cranberry juice | Shake with ice and strain.
+White Tea Shot | Shot | Shot | shake | Up |  | 0.5 oz Vodka; 0.5 oz Peach schnapps; 0.5 oz Sour mix; splash Lemon-lime soda | A Green Tea Shot with vodka in place of whiskey.
+B-52 | Shot | Shot | layer | None |  | 0.5 oz Coffee liqueur; 0.5 oz Irish cream; 0.5 oz Grand Marnier | Layer in that order over the back of a spoon.
+Baby Guinness | Shot | Shot | layer | None |  | 1 oz Coffee liqueur; 0.25 oz Irish cream | Pour the coffee liqueur, then float a thin layer of Irish cream so it looks like a tiny pint.
+Mind Eraser | Shot | Rocks | layer | Ice |  | 1 oz Coffee liqueur; 1 oz Vodka; 2 oz Club soda | Layer over ice and drink it fast through a straw.
+Oatmeal Cookie Shot | Shot | Shot | shake | Up |  | 0.5 oz Irish cream; 0.5 oz Butterscotch schnapps; 0.25 oz Cinnamon schnapps | Shake with ice and strain.
+Mexican Candy Shot | Shot | Shot | shake | Up | Chili-salt rim | 1 oz Blanco tequila; 0.5 oz Watermelon schnapps; 2 dashes Hot sauce | Rim with chili salt. Shake with ice and strain.
+Snakebite | Beer | Pint | build | None |  | 8 oz Lager; 8 oz Hard cider | Half lager, half cider.
+
+## zero proof
+Shirley Temple | Zero proof | Highball | build | Ice | Cherries | 6 oz Lemon-lime soda; 0.5 oz Grenadine | Build over ice and drop in cherries. Dirty: add 1.5 oz vodka and ring it up as a cocktail.
+Roy Rogers | Zero proof | Highball | build | Ice | Cherries | 6 oz Cola; 0.5 oz Grenadine | Build over ice and drop in cherries.
+Virgin Mojito | Zero proof | Collins | muddle | Crushed ice | Mint sprig; lime wheel | 8 leaves Mint; 0.75 oz Simple syrup; 1 oz Fresh lime juice; top Club soda | A Mojito with no rum: top with more soda.
+Virgin Margarita | Zero proof | Rocks | shake | Fresh ice | Lime wheel; salt rim | 1.5 oz Fresh lime juice; 1 oz Orange juice; 0.75 oz Agave syrup; splash Club soda | Shake with ice, strain over fresh ice and add a splash of soda.
+Virgin Piña Colada | Zero proof | Hurricane | blend | Blended | Pineapple wedge; cherry | 2 oz Cream of coconut; 4 oz Pineapple juice; 1 cup Ice | Blend until smooth.
+Virgin Bloody Mary | Zero proof | Pint | build | Ice | Celery; olives; lime wedge | 5 oz Tomato juice; 0.5 oz Fresh lemon juice; 3 dashes Worcestershire sauce; 2 dashes Hot sauce; 1 tsp Prepared horseradish; 1 pinch Celery salt | A Bloody Mary with no vodka.
+Half & Half Tea | Zero proof | Collins | build | Ice | Lemon wheel | 4 oz Iced tea; 4 oz Lemonade | Half iced tea, half lemonade, over ice.

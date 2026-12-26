@@ -14,7 +14,16 @@ export interface LibIngredient {
   /** Overhead stand-in picture for the plate builder, its size as a share of a dinner plate, and its layer. */
   image_url?: string | null; plate_size?: number | null; plate_layer?: number | null; plate_style?: "food" | "cup" | "dish" | null;
 }
-export interface LibDrink { name: string; category: DrinkCategory; style: string | null; maker: string | null; origin: string | null }
+export interface RecipeIngredient { amount?: number; unit?: string; item: string }
+export interface LibRecipe {
+  source: "sendu" | "cocktaildb"; glass: string | null; method: string | null; ice: string | null;
+  garnish: string | null; ingredients: RecipeIngredient[]; steps: string | null;
+}
+export interface LibDrink {
+  name: string; category: DrinkCategory; style: string | null; maker: string | null; origin: string | null;
+  /** our written spec first; a TheCocktailDB one too once that import runs */
+  recipes?: LibRecipe[];
+}
 
 export const KIND_LABEL: Record<IngredientKind, string> = {
   protein: "Meat & seafood", cheese: "Cheese", produce: "Produce", bread: "Bread", crust: "Crust", sauce: "Sauce",
@@ -54,7 +63,15 @@ function load() {
     cache = Promise.all([
       supabase.from("ingredient_library").select("name,kind,allergens,contains,diet,aliases,image_url,plate_size,plate_layer,plate_style").order("name").limit(5000),
       supabase.from("drink_library").select("name,category,style,maker,origin").order("name").limit(5000),
-    ]).then(([a, b]) => {
+      supabase.from("drink_recipes").select("source,glass,method,ice,garnish,ingredients,steps,drink:drink_library(name)").limit(5000),
+    ]).then(([a, b, c]) => {
+      const byName = new Map<string, LibRecipe[]>();
+      for (const r of (c.data ?? []) as unknown as (LibRecipe & { drink: { name: string } | null })[]) {
+        if (!r.drink) continue;
+        const { drink, ...recipe } = r;
+        byName.set(drink.name, [...(byName.get(drink.name) ?? []), recipe].sort((x, y) => Number(y.source === "sendu") - Number(x.source === "sendu")));
+      }
+      for (const d of (b.data ?? []) as LibDrink[]) d.recipes = byName.get(d.name);
       if (a.error || b.error) { cache = null; throw a.error ?? b.error; }
       return { ingredients: (a.data ?? []) as LibIngredient[], drinks: (b.data ?? []) as LibDrink[] };
     });
@@ -115,5 +132,31 @@ export function searchDrinks(list: LibDrink[], text: string, category?: DrinkCat
 
 /** One-line description for a drink picked from the library: "Light lager · USA". */
 export function drinkBlurb(d: LibDrink) {
+  const r = d.recipes?.[0];
+  if (r) return recipeSummary(r);
   return [d.style, d.origin].filter(Boolean).join(" · ") || null;
 }
+
+/** "Blanco tequila, fresh lime juice, triple sec": what a cocktail is made of, for the menu line. */
+export function recipeSummary(r: LibRecipe) {
+  const skip = /^(ice|simple syrup|salt|sugar cube|hot water)$/i;
+  const small = new Set(["dash", "dashes", "drop", "drops", "pinch", "tsp"]);
+  let list = r.ingredients.filter((i) => !skip.test(i.item.trim()));
+  if (list.length > 5) list = list.filter((i) => !small.has(i.unit ?? ""));
+  const names = list.map((i) => i.item.replace(/\s*\(.*?\)\s*/g, "").trim()).filter(Boolean);
+  // lower-case the start of each later item ("fresh lime juice"), but not names ("Angostura bitters")
+  const generic = (n: string) => /^(fresh|white|dark|aged|blanco|reposado|light|sweet|dry|simple|club|tonic|ginger|lemon|lime|orange|cranberry|pineapple|grapefruit|tomato|coffee|honey|heavy|egg|mint|cola|cream|peach|sour|blue|black|citrus|vanilla|coconut|triple|energy|hot|iced|hard|pale|pickle|brown|maraschino|blackberry|banana|melon|watermelon|butterscotch|cinnamon|elderflower|passion|agave|grape|mineral|overproof|spiced|blended|rye|bourbon|vodka|gin|rum|tequila|whiskey|brandy|sparkling|red|lager|lemonade|grenadine|mulling|prepared|celery|olive|strawberries|jalapeño|sugar|orgeat|falernum|absinthe|amaretto|limoncello|sake|pisco|mezcal)\b/i.test(n);
+  return names.map((n, i) => (i > 0 && generic(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n)).join(", ") || null;
+}
+
+/** "2 oz", "3 dashes", "Top with" */
+export function measure(i: RecipeIngredient) {
+  if (i.amount === undefined) return i.unit === "top" ? "Top with" : i.unit ? i.unit.charAt(0).toUpperCase() + i.unit.slice(1) : "";
+  const n = i.amount === 0.25 ? "¼" : i.amount === 0.5 ? "½" : i.amount === 0.75 ? "¾"
+    : Number.isInteger(i.amount) ? String(i.amount) : String(i.amount).replace(/\.25$/, "¼").replace(/\.5$/, "½").replace(/\.75$/, "¾");
+  return i.unit ? `${n} ${i.unit}` : n;
+}
+
+export const METHOD_LABEL: Record<string, string> = {
+  build: "Build", shake: "Shake", stir: "Stir", blend: "Blend", muddle: "Muddle", layer: "Layer", bomb: "Drop", pour: "Pour",
+};

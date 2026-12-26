@@ -22,6 +22,8 @@ export interface MenuItem {
   price_cents: Money | null; price_unit: string | null; price_display: string | null;
   tags: string[];
   orderable: boolean; available_now: boolean; in_stock: boolean;
+  /** priced, so staff can ring it up even when it's off for online ordering */
+  staff_orderable?: boolean;
   availability: { days?: number[]; from?: string; until?: string }; // days: 0=Sun … 6=Sat
   images: { url: string; alt: string; primary: boolean }[];
   variants: { id: string; name: string; price_cents: Money; price_display: string; default: boolean }[];

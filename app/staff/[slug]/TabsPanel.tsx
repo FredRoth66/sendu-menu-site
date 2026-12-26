@@ -121,7 +121,7 @@ export function TabsPanel({
   }
 
   function tapDrink(item: MenuItem) {
-    if (!item.orderable || !item.in_stock) return;
+    if (!(item.staff_orderable ?? item.orderable) || !item.in_stock) return;
     const variant = item.variants.find((v) => v.default) ?? item.variants[0];
     addToTab(
       {
@@ -261,7 +261,7 @@ export function TabsPanel({
               <div className="grid grid-cols-3 gap-2 lg:grid-cols-5">
                 {activeBarCat?.items.map((item) => (
                   <button
-                    key={item.id} disabled={busy || !item.orderable || !item.in_stock} onClick={() => tapDrink(item)}
+                    key={item.id} disabled={busy || !(item.staff_orderable ?? item.orderable) || !item.in_stock} onClick={() => tapDrink(item)}
                     className="min-h-14 rounded-lg bg-indigo-950 p-2 text-left text-sm active:bg-indigo-800 disabled:opacity-40"
                   >
                     <span className="block font-semibold leading-tight">{item.name}</span>
