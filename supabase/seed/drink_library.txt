@@ -1,0 +1,336 @@
+# sendu.menu shared drink library: seed list.
+# Format:  name | category | style | maker | origin
+# categories: beer seltzer wine whiskey tequila vodka rum gin liqueur cocktail na
+# These are common US bar staples, for picking from a list instead of typing. Prices are always the bar's own.
+
+## beer: domestic
+Bud Light | beer | Light lager | Anheuser-Busch | USA
+Budweiser | beer | Lager | Anheuser-Busch | USA
+Michelob Ultra | beer | Light lager | Anheuser-Busch | USA
+Busch Light | beer | Light lager | Anheuser-Busch | USA
+Busch | beer | Lager | Anheuser-Busch | USA
+Natural Light | beer | Light lager | Anheuser-Busch | USA
+Coors Light | beer | Light lager | Molson Coors | USA
+Coors Banquet | beer | Lager | Molson Coors | USA
+Miller Lite | beer | Light lager | Molson Coors | USA
+Miller High Life | beer | Lager | Molson Coors | USA
+Keystone Light | beer | Light lager | Molson Coors | USA
+Pabst Blue Ribbon | beer | Lager | Pabst | USA
+Yuengling Lager | beer | Amber lager | Yuengling | USA
+Blue Moon Belgian White | beer | Witbier | Blue Moon | USA
+Samuel Adams Boston Lager | beer | Vienna lager | Boston Beer | USA
+Shiner Bock | beer | Bock | Spoetzl | USA
+Leinenkugel's Summer Shandy | beer | Shandy | Leinenkugel's | USA
+Bud Light Lime | beer | Light lager | Anheuser-Busch | USA
+Michelob Ultra Pure Gold | beer | Light lager | Anheuser-Busch | USA
+## beer: imports
+Corona Extra | beer | Lager | Grupo Modelo | Mexico
+Corona Light | beer | Light lager | Grupo Modelo | Mexico
+Corona Premier | beer | Light lager | Grupo Modelo | Mexico
+Modelo Especial | beer | Lager | Grupo Modelo | Mexico
+Negra Modelo | beer | Dark lager | Grupo Modelo | Mexico
+Pacifico | beer | Lager | Grupo Modelo | Mexico
+Dos Equis Lager | beer | Lager | Heineken Mexico | Mexico
+Dos Equis Amber | beer | Vienna lager | Heineken Mexico | Mexico
+Tecate | beer | Lager | Heineken Mexico | Mexico
+Heineken | beer | Lager | Heineken | Netherlands
+Stella Artois | beer | Pilsner | AB InBev | Belgium
+Guinness Draught | beer | Irish stout | Guinness | Ireland
+Smithwick's | beer | Irish red ale | Guinness | Ireland
+Labatt Blue | beer | Lager | Labatt | Canada
+Peroni | beer | Lager | Peroni | Italy
+Sapporo | beer | Lager | Sapporo | Japan
+Kirin Ichiban | beer | Lager | Kirin | Japan
+## beer: craft (national)
+Sierra Nevada Pale Ale | beer | Pale ale | Sierra Nevada | USA
+Lagunitas IPA | beer | IPA | Lagunitas | USA
+Voodoo Ranger IPA | beer | IPA | New Belgium | USA
+Fat Tire | beer | Amber ale | New Belgium | USA
+Bell's Two Hearted | beer | IPA | Bell's | USA
+Bell's Oberon | beer | Wheat ale | Bell's | USA
+Founders All Day IPA | beer | Session IPA | Founders | USA
+Goose Island IPA | beer | IPA | Goose Island | USA
+Dogfish Head 60 Minute | beer | IPA | Dogfish Head | USA
+Sam Adams Seasonal | beer | Seasonal | Boston Beer | USA
+Angry Orchard Crisp Apple | beer | Hard cider | Angry Orchard | USA
+## beer: Indiana craft
+Sun King Osiris | beer | Pale ale | Sun King | Indiana
+Sun King Wee Mac | beer | Scottish ale | Sun King | Indiana
+Upland Dragonfly IPA | beer | IPA | Upland | Indiana
+Three Floyds Zombie Dust | beer | Pale ale | Three Floyds | Indiana
+Three Floyds Gumballhead | beer | Wheat ale | Three Floyds | Indiana
+Daredevil Lift Off | beer | IPA | Daredevil | Indiana
+Taxman Exemption | beer | Belgian tripel | Taxman | Indiana
+## seltzers and malt drinks
+White Claw | seltzer | Hard seltzer | White Claw | USA
+Truly | seltzer | Hard seltzer | Boston Beer | USA
+High Noon | seltzer | Vodka seltzer | E. & J. Gallo | USA
+Twisted Tea | seltzer | Hard iced tea | Boston Beer | USA
+Mike's Hard Lemonade | seltzer | Flavored malt | Mike's | USA
+Cutwater Canned Cocktail | seltzer | Canned cocktail | Cutwater | USA
+Nütrl Vodka Seltzer | seltzer | Vodka seltzer | Molson Coors | USA
+
+## whiskey: bourbon
+Jim Beam | whiskey | Bourbon | Beam Suntory | Kentucky
+Jim Beam Black | whiskey | Bourbon | Beam Suntory | Kentucky
+Maker's Mark | whiskey | Wheated bourbon | Beam Suntory | Kentucky
+Maker's Mark 46 | whiskey | Wheated bourbon | Beam Suntory | Kentucky
+Knob Creek | whiskey | Bourbon | Beam Suntory | Kentucky
+Basil Hayden | whiskey | Bourbon | Beam Suntory | Kentucky
+Booker's | whiskey | Barrel-proof bourbon | Beam Suntory | Kentucky
+Buffalo Trace | whiskey | Bourbon | Buffalo Trace | Kentucky
+Eagle Rare | whiskey | Bourbon | Buffalo Trace | Kentucky
+Blanton's | whiskey | Single barrel bourbon | Buffalo Trace | Kentucky
+Weller Special Reserve | whiskey | Wheated bourbon | Buffalo Trace | Kentucky
+E.H. Taylor Small Batch | whiskey | Bottled-in-bond bourbon | Buffalo Trace | Kentucky
+Woodford Reserve | whiskey | Bourbon | Brown-Forman | Kentucky
+Woodford Reserve Double Oaked | whiskey | Bourbon | Brown-Forman | Kentucky
+Old Forester | whiskey | Bourbon | Brown-Forman | Kentucky
+Wild Turkey 101 | whiskey | Bourbon | Campari | Kentucky
+Russell's Reserve | whiskey | Bourbon | Campari | Kentucky
+Four Roses | whiskey | Bourbon | Four Roses | Kentucky
+Four Roses Single Barrel | whiskey | Single barrel bourbon | Four Roses | Kentucky
+Bulleit Bourbon | whiskey | Bourbon | Diageo | Kentucky
+Elijah Craig | whiskey | Bourbon | Heaven Hill | Kentucky
+Evan Williams | whiskey | Bourbon | Heaven Hill | Kentucky
+Larceny | whiskey | Wheated bourbon | Heaven Hill | Kentucky
+Old Grand-Dad | whiskey | Bourbon | Beam Suntory | Kentucky
+Angel's Envy | whiskey | Port-finished bourbon | Angel's Envy | Kentucky
+Michter's US*1 Bourbon | whiskey | Bourbon | Michter's | Kentucky
+Heaven Hill | whiskey | Bourbon | Heaven Hill | Kentucky
+## whiskey: rye and American
+Bulleit Rye | whiskey | Rye | Diageo | Indiana
+Templeton Rye | whiskey | Rye | Templeton | Iowa
+Sazerac Rye | whiskey | Rye | Buffalo Trace | Kentucky
+Rittenhouse Rye | whiskey | Rye | Heaven Hill | Kentucky
+Old Overholt | whiskey | Rye | Beam Suntory | Kentucky
+WhistlePig 10 | whiskey | Rye | WhistlePig | Vermont
+High West Double Rye | whiskey | Rye | High West | Utah
+Jack Daniel's Old No. 7 | whiskey | Tennessee whiskey | Brown-Forman | Tennessee
+Jack Daniel's Honey | whiskey | Flavored whiskey | Brown-Forman | Tennessee
+Jack Daniel's Fire | whiskey | Flavored whiskey | Brown-Forman | Tennessee
+Gentleman Jack | whiskey | Tennessee whiskey | Brown-Forman | Tennessee
+George Dickel | whiskey | Tennessee whiskey | Diageo | Tennessee
+Fireball | whiskey | Cinnamon whisky | Sazerac | USA
+Skrewball | whiskey | Peanut butter whiskey | Skrewball | USA
+Seagram's 7 Crown | whiskey | Blended whiskey | Diageo | USA
+## whiskey: Canadian, Irish, Scotch, Japanese
+Crown Royal | whiskey | Canadian whisky | Diageo | Canada
+Crown Royal Apple | whiskey | Flavored Canadian whisky | Diageo | Canada
+Crown Royal Peach | whiskey | Flavored Canadian whisky | Diageo | Canada
+Canadian Club | whiskey | Canadian whisky | Beam Suntory | Canada
+Pendleton | whiskey | Canadian whisky | Proximo | Canada
+Jameson | whiskey | Irish whiskey | Pernod Ricard | Ireland
+Jameson Black Barrel | whiskey | Irish whiskey | Pernod Ricard | Ireland
+Tullamore D.E.W. | whiskey | Irish whiskey | William Grant | Ireland
+Bushmills | whiskey | Irish whiskey | Bushmills | Ireland
+Redbreast 12 | whiskey | Single pot still Irish | Pernod Ricard | Ireland
+Johnnie Walker Red | whiskey | Blended Scotch | Diageo | Scotland
+Johnnie Walker Black | whiskey | Blended Scotch | Diageo | Scotland
+Dewar's White Label | whiskey | Blended Scotch | Bacardi | Scotland
+Chivas Regal 12 | whiskey | Blended Scotch | Pernod Ricard | Scotland
+Monkey Shoulder | whiskey | Blended malt Scotch | William Grant | Scotland
+Glenlivet 12 | whiskey | Single malt Scotch | Pernod Ricard | Scotland
+Glenfiddich 12 | whiskey | Single malt Scotch | William Grant | Scotland
+Macallan 12 | whiskey | Single malt Scotch | Edrington | Scotland
+Balvenie 12 DoubleWood | whiskey | Single malt Scotch | William Grant | Scotland
+Laphroaig 10 | whiskey | Islay single malt | Beam Suntory | Scotland
+Lagavulin 16 | whiskey | Islay single malt | Diageo | Scotland
+Oban 14 | whiskey | Single malt Scotch | Diageo | Scotland
+Suntory Toki | whiskey | Japanese whisky | Suntory | Japan
+
+## tequila and mezcal
+Jose Cuervo Especial | tequila | Gold | Jose Cuervo | Mexico
+Jose Cuervo Tradicional Silver | tequila | Blanco | Jose Cuervo | Mexico
+1800 Silver | tequila | Blanco | Jose Cuervo | Mexico
+1800 Reposado | tequila | Reposado | Jose Cuervo | Mexico
+Patrón Silver | tequila | Blanco | Bacardi | Mexico
+Patrón Reposado | tequila | Reposado | Bacardi | Mexico
+Patrón Añejo | tequila | Añejo | Bacardi | Mexico
+Don Julio Blanco | tequila | Blanco | Diageo | Mexico
+Don Julio Reposado | tequila | Reposado | Diageo | Mexico
+Don Julio 1942 | tequila | Añejo | Diageo | Mexico
+Casamigos Blanco | tequila | Blanco | Diageo | Mexico
+Casamigos Reposado | tequila | Reposado | Diageo | Mexico
+Espolòn Blanco | tequila | Blanco | Campari | Mexico
+Espolòn Reposado | tequila | Reposado | Campari | Mexico
+Hornitos Plata | tequila | Blanco | Beam Suntory | Mexico
+Hornitos Reposado | tequila | Reposado | Beam Suntory | Mexico
+Milagro Silver | tequila | Blanco | William Grant | Mexico
+El Jimador Blanco | tequila | Blanco | Brown-Forman | Mexico
+Herradura Reposado | tequila | Reposado | Brown-Forman | Mexico
+Teremana Blanco | tequila | Blanco | Teremana | Mexico
+Lunazul Blanco | tequila | Blanco | Heaven Hill | Mexico
+Cazadores Reposado | tequila | Reposado | Bacardi | Mexico
+Clase Azul Reposado | tequila | Reposado | Clase Azul | Mexico
+Sauza Silver | tequila | Blanco | Beam Suntory | Mexico
+Del Maguey Vida | tequila | Mezcal | Del Maguey | Mexico
+400 Conejos | tequila | Mezcal | 400 Conejos | Mexico
+
+## vodka
+Tito's | vodka | Vodka | Fifth Generation | Texas
+Smirnoff | vodka | Vodka | Diageo | USA
+Smirnoff Flavors | vodka | Flavored vodka | Diageo | USA
+Absolut | vodka | Vodka | Pernod Ricard | Sweden
+Absolut Citron | vodka | Flavored vodka | Pernod Ricard | Sweden
+Grey Goose | vodka | Vodka | Bacardi | France
+Ketel One | vodka | Vodka | Diageo | Netherlands
+Belvedere | vodka | Vodka | LVMH | Poland
+Stolichnaya | vodka | Vodka | Stoli Group | Latvia
+Svedka | vodka | Vodka | Constellation | Sweden
+New Amsterdam | vodka | Vodka | E. & J. Gallo | USA
+Deep Eddy | vodka | Vodka | Heaven Hill | Texas
+Deep Eddy Ruby Red | vodka | Flavored vodka | Heaven Hill | Texas
+Pinnacle Whipped | vodka | Flavored vodka | Beam Suntory | France
+Burnett's | vodka | Vodka | Heaven Hill | USA
+Western Son | vodka | Vodka | Western Son | Texas
+Cîroc | vodka | Vodka | Diageo | France
+
+## rum
+Bacardi Superior | rum | White rum | Bacardi | Puerto Rico
+Bacardi Gold | rum | Gold rum | Bacardi | Puerto Rico
+Captain Morgan Spiced | rum | Spiced rum | Diageo | USVI
+Captain Morgan White | rum | White rum | Diageo | USVI
+Malibu | rum | Coconut rum | Pernod Ricard | Barbados
+Parrot Bay | rum | Coconut rum | Diageo | USVI
+Kraken Black Spiced | rum | Spiced rum | Proximo | Trinidad
+Sailor Jerry | rum | Spiced rum | William Grant | USVI
+Mount Gay Eclipse | rum | Gold rum | Rémy Cointreau | Barbados
+Goslings Black Seal | rum | Dark rum | Goslings | Bermuda
+Myers's Dark | rum | Dark rum | Sazerac | Jamaica
+Appleton Estate Signature | rum | Jamaican rum | Campari | Jamaica
+Cruzan Aged Light | rum | White rum | Beam Suntory | USVI
+Diplomático Reserva | rum | Aged rum | Diplomático | Venezuela
+Plantation 3 Stars | rum | White rum | Maison Ferrand | Caribbean
+
+## gin
+Tanqueray | gin | London dry | Diageo | England
+Bombay Sapphire | gin | London dry | Bacardi | England
+Beefeater | gin | London dry | Pernod Ricard | England
+Hendrick's | gin | Cucumber & rose | William Grant | Scotland
+Aviation | gin | New Western | Diageo | Oregon
+Gordon's | gin | London dry | Diageo | England
+Seagram's Gin | gin | American dry | Pernod Ricard | USA
+The Botanist | gin | Islay dry | Rémy Cointreau | Scotland
+Empress 1908 | gin | Color-changing | Empress | Canada
+
+## liqueurs and cordials
+Baileys | liqueur | Irish cream | Diageo | Ireland
+Kahlúa | liqueur | Coffee liqueur | Pernod Ricard | Mexico
+Jägermeister | liqueur | Herbal liqueur | Mast-Jägermeister | Germany
+Rumple Minze | liqueur | Peppermint schnapps | Diageo | Germany
+Dr. McGillicuddy's | liqueur | Schnapps | Sazerac | Canada
+Grand Marnier | liqueur | Orange liqueur | Campari | France
+Cointreau | liqueur | Triple sec | Rémy Cointreau | France
+Triple Sec | liqueur | Orange liqueur | House | USA
+Amaretto Disaronno | liqueur | Amaretto | Illva Saronno | Italy
+Frangelico | liqueur | Hazelnut liqueur | Campari | Italy
+Chambord | liqueur | Raspberry liqueur | Brown-Forman | France
+St-Germain | liqueur | Elderflower liqueur | Bacardi | France
+Aperol | liqueur | Aperitivo | Campari | Italy
+Campari | liqueur | Bitter aperitivo | Campari | Italy
+Southern Comfort | liqueur | Whiskey liqueur | Sazerac | USA
+Peach Schnapps | liqueur | Schnapps | House | USA
+Sour Apple Pucker | liqueur | Schnapps | DeKuyper | USA
+Blue Curaçao | liqueur | Orange liqueur | House | USA
+Midori | liqueur | Melon liqueur | Suntory | Japan
+Goldschläger | liqueur | Cinnamon schnapps | Sazerac | Switzerland
+Sweet Vermouth | liqueur | Vermouth | House | Italy
+Dry Vermouth | liqueur | Vermouth | House | France
+Angostura Bitters | liqueur | Bitters | Angostura | Trinidad
+
+## wine
+House Cabernet Sauvignon | wine | Red | House |
+House Merlot | wine | Red | House |
+House Pinot Noir | wine | Red | House |
+House Red Blend | wine | Red | House |
+House Chardonnay | wine | White | House |
+House Pinot Grigio | wine | White | House |
+House Sauvignon Blanc | wine | White | House |
+House Moscato | wine | Sweet white | House |
+House Riesling | wine | White | House |
+House White Zinfandel | wine | Rosé | House |
+House Rosé | wine | Rosé | House |
+House Prosecco | wine | Sparkling | House | Italy
+House Champagne | wine | Sparkling | House |
+Sangria | wine | Red | House |
+Josh Cellars Cabernet | wine | Red | Josh Cellars | California
+Meiomi Pinot Noir | wine | Red | Meiomi | California
+Apothic Red | wine | Red blend | Apothic | California
+19 Crimes Red | wine | Red blend | 19 Crimes | Australia
+Kendall-Jackson Vintner's Reserve Chardonnay | wine | White | Kendall-Jackson | California
+La Crema Chardonnay | wine | White | La Crema | California
+Kim Crawford Sauvignon Blanc | wine | White | Kim Crawford | New Zealand
+Santa Margherita Pinot Grigio | wine | White | Santa Margherita | Italy
+Ecco Domani Pinot Grigio | wine | White | Ecco Domani | Italy
+Barefoot Moscato | wine | Sweet white | Barefoot | California
+Cupcake Moscato | wine | Sweet white | Cupcake | California
+Stella Rosa | wine | Sweet red | Stella Rosa | Italy
+Chateau Ste. Michelle Riesling | wine | White | Chateau Ste. Michelle | Washington
+Caymus Cabernet | wine | Red | Caymus | California
+Silver Oak Alexander Valley | wine | Red | Silver Oak | California
+Prisoner Red Blend | wine | Red blend | The Prisoner | California
+La Marca Prosecco | wine | Sparkling | La Marca | Italy
+Veuve Clicquot Brut | wine | Champagne | Veuve Clicquot | France
+Moët & Chandon Impérial | wine | Champagne | Moët & Chandon | France
+Oliver Soft Red | wine | Sweet red | Oliver | Indiana
+Oliver Apple Pie | wine | Fruit wine | Oliver | Indiana
+Huber's Starlight White | wine | White | Huber | Indiana
+
+## cocktails (house recipes, the bar sets the price)
+Margarita | cocktail | Tequila | House |
+Long Island Iced Tea | cocktail | Mixed spirits | House |
+Old Fashioned | cocktail | Whiskey | House |
+Manhattan | cocktail | Whiskey | House |
+Moscow Mule | cocktail | Vodka | House |
+Kentucky Mule | cocktail | Bourbon | House |
+Bloody Mary | cocktail | Vodka | House |
+Mojito | cocktail | Rum | House |
+Cosmopolitan | cocktail | Vodka | House |
+Martini | cocktail | Gin or vodka | House |
+Whiskey Sour | cocktail | Whiskey | House |
+Paloma | cocktail | Tequila | House |
+Piña Colada | cocktail | Rum | House |
+Aperol Spritz | cocktail | Aperitivo | House |
+Espresso Martini | cocktail | Vodka | House |
+Mimosa | cocktail | Sparkling wine | House |
+Rum & Coke | cocktail | Rum | House |
+Jack & Coke | cocktail | Whiskey | House |
+Vodka Cranberry | cocktail | Vodka | House |
+Gin & Tonic | cocktail | Gin | House |
+Tequila Sunrise | cocktail | Tequila | House |
+Sex on the Beach | cocktail | Vodka | House |
+Lemon Drop | cocktail | Vodka | House |
+Green Tea Shot | cocktail | Shot | House |
+Lemon Drop Shot | cocktail | Shot | House |
+Kamikaze | cocktail | Shot | House |
+Jäger Bomb | cocktail | Shot | House |
+Irish Car Bomb | cocktail | Shot | House |
+
+## non-alcoholic
+Coke | na | Soda | Coca-Cola |
+Diet Coke | na | Soda | Coca-Cola |
+Sprite | na | Soda | Coca-Cola |
+Dr Pepper | na | Soda | Keurig Dr Pepper |
+Pepsi | na | Soda | PepsiCo |
+Diet Pepsi | na | Soda | PepsiCo |
+Mountain Dew | na | Soda | PepsiCo |
+Root Beer | na | Soda | House |
+Ginger Ale | na | Soda | House |
+Lemonade | na | Lemonade | House |
+Sweet Tea | na | Iced tea | House |
+Unsweet Tea | na | Iced tea | House |
+Coffee | na | Hot | House |
+Hot Tea | na | Hot | House |
+Red Bull | na | Energy drink | Red Bull | Austria
+Sugar-Free Red Bull | na | Energy drink | Red Bull | Austria
+Bottled Water | na | Water | House |
+Sparkling Water | na | Water | House |
+Orange Juice | na | Juice | House |
+Cranberry Juice | na | Juice | House |
+Milk | na | Dairy | House |
+Chocolate Milk | na | Dairy | House |
+Shirley Temple | na | Mocktail | House |
+Virgin Daiquiri | na | Mocktail | House |
+Athletic Run Wild IPA | na | Non-alcoholic beer | Athletic Brewing | USA
+Heineken 0.0 | na | Non-alcoholic beer | Heineken | Netherlands

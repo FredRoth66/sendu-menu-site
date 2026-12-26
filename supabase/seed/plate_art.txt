@@ -1,0 +1,478 @@
+# Overhead stand-in images for the plate builder.
+# name (matches ingredient_library.name) | what is in the picture | size | layer | style
+#   size:  longest side as a share of a 10.5" dinner plate (0.5 = half the plate)
+#   layer: stacking order on the plate: 1 sides, 2 mains, 3 sauce cups and garnish on top
+#   style: food (on its own) | cup (in a small white ramekin) | dish (a whole plated dish) | base
+## steaks and beef
+Ribeye | one grilled boneless ribeye steak with crosshatch grill marks | 0.50 | 2 | food
+Filet Mignon | one thick round grilled filet mignon steak, seared top | 0.30 | 2 | food
+New York Strip | one grilled New York strip steak with a fat cap and grill marks | 0.48 | 2 | food
+Sirloin | one grilled top sirloin steak with grill marks | 0.42 | 2 | food
+Porterhouse | one large grilled porterhouse steak with the T-shaped bone | 0.62 | 2 | food
+T-Bone | one grilled T-bone steak with the T-shaped bone | 0.56 | 2 | food
+Prime Rib | one thick slice of slow-roasted prime rib, pink center, seasoned crust edge | 0.50 | 2 | food
+Tomahawk Ribeye | one grilled tomahawk ribeye steak with the long frenched rib bone | 0.90 | 2 | food
+Flat Iron | one grilled flat iron steak sliced on the bias into strips, fanned out | 0.45 | 2 | food
+Country Fried Steak | one golden breaded country fried steak smothered with white pepper gravy | 0.52 | 2 | food
+Chopped Steak | one chopped steak patty topped with grilled onions and brown gravy | 0.40 | 2 | food
+Short Rib | one braised boneless beef short rib glazed and glossy | 0.38 | 2 | food
+Meatballs | four Italian meatballs in marinara sauce | 0.32 | 2 | food
+## chicken, pork and more
+Grilled Chicken | one grilled boneless chicken breast with grill marks | 0.45 | 2 | food
+Fried Chicken | two pieces of golden crispy fried chicken, a breast and a drumstick | 0.50 | 2 | food
+Chicken Tenders | three golden breaded chicken tenders laid side by side | 0.50 | 2 | food
+Chicken Wings | six buffalo chicken wings glazed in orange buffalo sauce | 0.50 | 2 | food
+Boneless Wings | eight boneless chicken wings tossed in sauce | 0.45 | 2 | food
+Half Chicken | one roasted half chicken with golden crisp skin | 0.56 | 2 | food
+Pork Chop | one thick grilled bone-in pork chop with grill marks | 0.50 | 2 | food
+Pork Tenderloin | one oversized golden breaded Indiana-style pork tenderloin, thin and wide | 0.62 | 2 | food
+Pulled Pork | a mound of smoky pulled pork with bark pieces | 0.40 | 2 | food
+Pork Ribs | a half rack of glazed barbecue baby back ribs | 0.66 | 2 | food
+Bratwurst | two grilled bratwursts with grill marks | 0.50 | 2 | food
+Smoked Sausage | one grilled smoked sausage link, sliced partway | 0.50 | 2 | food
+Lamb Chops | three grilled frenched lamb chops fanned out | 0.50 | 2 | food
+## fish and seafood
+Salmon | one grilled salmon fillet, golden seared top | 0.45 | 2 | food
+Fish Fillet | two golden beer-battered fried fish fillets | 0.52 | 2 | food
+Walleye | one pan-fried walleye fillet with a light golden breading | 0.50 | 2 | food
+Catfish | two cornmeal-crusted fried catfish fillets | 0.50 | 2 | food
+Shrimp | six grilled jumbo shrimp on a skewer | 0.50 | 2 | food
+Fried Shrimp | eight golden breaded fried shrimp with tails on | 0.45 | 2 | food
+Lobster Tail | one broiled lobster tail split open with the meat on top of the shell | 0.42 | 2 | food
+Snow Crab Legs | one cluster of steamed snow crab legs | 0.66 | 2 | food
+Scallops | five seared sea scallops with golden crusts | 0.36 | 2 | food
+Crab Cake | one golden seared crab cake | 0.28 | 2 | food
+## sides
+French Fries | a pile of golden french fries | 0.42 | 1 | food
+Seasoned Fries | a pile of seasoned french fries with red seasoning | 0.42 | 1 | food
+Sweet Potato Fries | a pile of orange sweet potato fries | 0.42 | 1 | food
+Tater Tots | a pile of golden tater tots | 0.38 | 1 | food
+Onion Rings | a stack of golden battered onion rings | 0.42 | 1 | food
+Potato Chips | a pile of golden kettle potato chips | 0.40 | 1 | food
+Baked Potato | one baked russet potato split open with a pat of butter | 0.38 | 1 | food
+Loaded Baked Potato | one baked potato split open loaded with cheddar, bacon bits, sour cream and chives | 0.40 | 1 | food
+Baked Sweet Potato | one baked sweet potato split open with a pat of melting butter | 0.40 | 1 | food
+Mashed Potatoes | a scoop of creamy mashed potatoes with a pool of brown gravy | 0.30 | 1 | food
+Corn on the Cob | one ear of buttered sweet corn on the cob | 0.42 | 1 | food
+Coleslaw | a small mound of creamy coleslaw | 0.26 | 1 | food
+Macaroni & Cheese | a scoop of baked macaroni and cheese with a golden top | 0.28 | 1 | food
+Side Salad | a small house salad of greens, tomato, cucumber, red onion and shredded cheese | 0.32 | 1 | food
+Caesar Salad | a small caesar salad with romaine, croutons and shaved parmesan | 0.32 | 1 | food
+Broccoli | a small pile of steamed broccoli florets | 0.30 | 1 | food
+Steamed Vegetables | a small pile of steamed broccoli, cauliflower and carrots | 0.30 | 1 | food
+Green Beans | a small pile of cooked green beans | 0.32 | 1 | food
+Asparagus | a bundle of grilled asparagus spears laid side by side | 0.45 | 1 | food
+Rice | a scoop of Mexican red rice with peas and carrots | 0.30 | 1 | food
+White Rice | a scoop of fluffy steamed white rice | 0.28 | 1 | food
+Refried Beans | a scoop of refried beans topped with melted cheese | 0.26 | 1 | food
+Black Beans | a scoop of black beans | 0.26 | 1 | food
+Hash Browns | a golden crispy shredded hash brown patty | 0.36 | 1 | food
+Home Fries | a pile of diced home fries with peppers and onions | 0.32 | 1 | food
+Grits | a scoop of creamy cheese grits | 0.26 | 1 | food
+Collard Greens | a small pile of braised collard greens | 0.28 | 1 | food
+Elote | one ear of Mexican street corn with mayo, cotija, chili powder and lime | 0.42 | 1 | food
+Breaded Mushrooms | a pile of golden breaded fried mushrooms | 0.34 | 1 | food
+Mozzarella Sticks | five golden breaded mozzarella sticks | 0.42 | 1 | food
+Fried Pickles | a pile of golden fried pickle chips | 0.34 | 1 | food
+Garlic Bread | two slices of toasted garlic bread with herbs | 0.36 | 1 | food
+Texas Toast | two thick slices of buttery grilled Texas toast | 0.36 | 1 | food
+Breadsticks | three golden garlic breadsticks | 0.46 | 1 | food
+Applesauce | applesauce | 0.18 | 1 | cup
+Cottage Cheese | cottage cheese | 0.18 | 1 | cup
+Fruit Cup | mixed fresh fruit, melon, grapes and pineapple | 0.20 | 1 | cup
+## sauce cups
+Ranch | creamy ranch dressing with herb flecks | 0.16 | 3 | cup
+Blue Cheese Dressing | chunky blue cheese dressing | 0.16 | 3 | cup
+BBQ Sauce | dark barbecue sauce | 0.16 | 3 | cup
+Honey Mustard | golden honey mustard | 0.16 | 3 | cup
+Marinara | red marinara sauce | 0.16 | 3 | cup
+Cheese Sauce | warm melted cheddar cheese sauce | 0.16 | 3 | cup
+Buffalo | orange buffalo wing sauce | 0.16 | 3 | cup
+Tartar Sauce | tartar sauce with relish flecks | 0.16 | 3 | cup
+Cocktail Sauce | red cocktail sauce with horseradish | 0.16 | 3 | cup
+Sour Cream | sour cream | 0.16 | 3 | cup
+Salsa | chunky red tomato salsa | 0.16 | 3 | cup
+Guacamole | chunky guacamole | 0.16 | 3 | cup
+Au Jus | dark brown au jus | 0.16 | 3 | cup
+Brown Gravy | brown gravy | 0.16 | 3 | cup
+Garlic Butter | melted garlic butter | 0.16 | 3 | cup
+Ketchup | ketchup | 0.16 | 3 | cup
+## garnish
+Lemon | one fresh lemon wedge | 0.12 | 3 | food
+Lime | one fresh lime wedge | 0.10 | 3 | food
+Pickles | one dill pickle spear | 0.20 | 3 | food
+Steak Butter | one round pat of herb compound butter | 0.09 | 3 | food
+## whole dishes
+Cheeseburger | one cheeseburger with a toasted sesame bun top, melted cheddar showing at the edges | 0.50 | 2 | dish
+Pork Tenderloin Sandwich | one Indiana breaded pork tenderloin sandwich, the golden tenderloin much wider than the small bun on top | 0.72 | 2 | dish
+Crispy Chicken Sandwich | one crispy fried chicken sandwich on a brioche bun | 0.48 | 2 | dish
+Philly Cheesesteak | one Philly cheesesteak on a hoagie roll with shaved steak, peppers, onions and melted cheese | 0.66 | 2 | dish
+Club Sandwich | a triple-decker club sandwich cut into four triangles with toothpicks | 0.55 | 2 | dish
+Wrap | a grilled chicken wrap cut in half on the diagonal showing the filling | 0.55 | 2 | dish
+Cheese Pizza | one whole round cheese pizza with golden bubbly mozzarella | 0.95 | 2 | dish
+Pepperoni Pizza | one whole round pepperoni pizza | 0.95 | 2 | dish
+Tacos | three soft tacos with seasoned beef, lettuce, tomato and cheese, laid side by side | 0.62 | 2 | dish
+Quesadilla | one grilled chicken quesadilla cut into wedges | 0.62 | 2 | dish
+Nachos | a pile of loaded nachos with melted cheese, jalapeños, tomatoes and sour cream | 0.80 | 2 | dish
+Hot Dog | one grilled hot dog in a bun with a line of yellow mustard | 0.50 | 2 | dish
+## bases
+Red Basket | an empty red plastic diner food basket lined with red-and-white checkered deli paper | 1.00 | 0 | base
+# ── full set (Dec 26). Extra columns for names new to the library: kind | aliases (separated by ;)
+## more beef
+Flank Steak | a grilled flank steak sliced against the grain into strips, fanned out | 0.50 | 2 | food
+Skirt Steak | a grilled skirt steak, long and thin with charred edges | 0.60 | 2 | food
+Hanger Steak | a grilled hanger steak sliced into thick medallions, pink inside | 0.45 | 2 | food
+Picanha | grilled picanha steak slices with a crisp fat cap, fanned | 0.48 | 2 | food
+Wagyu | one well-marbled grilled wagyu strip steak | 0.45 | 2 | food
+A5 Wagyu | thin slices of seared A5 wagyu beef with intense white marbling, fanned | 0.40 | 2 | food
+Dry-Aged Ribeye | one thick dry-aged bone-in ribeye with a dark crust | 0.56 | 2 | food
+Cowboy Ribeye | one thick bone-in cowboy ribeye with a short frenched bone | 0.60 | 2 | food
+Bone-In Strip | one grilled bone-in New York strip steak | 0.52 | 2 | food
+Bone-In Filet | one thick grilled bone-in filet mignon | 0.40 | 2 | food
+Chateaubriand | a center-cut roasted beef tenderloin sliced into thick pink medallions | 0.55 | 2 | food
+Delmonico | one thick grilled delmonico steak | 0.48 | 2 | food
+Chuck Eye | one grilled chuck eye steak | 0.42 | 2 | food
+Denver Steak | a grilled denver steak sliced into strips | 0.45 | 2 | food
+Tri-Tip | grilled tri-tip sliced into pink slices, fanned | 0.52 | 2 | food
+Brisket | thick slices of smoked beef brisket with a black bark and smoke ring | 0.52 | 2 | food
+Roast Beef | thin slices of roast beef folded in a pile | 0.40 | 2 | food
+Corned Beef | slices of corned beef | 0.40 | 2 | food
+Beef Tips | a pile of tender beef tips in brown gravy | 0.40 | 2 | food
+Steak Tips | a pile of grilled sirloin steak tips with charred edges | 0.40 | 2 | food | protein | sirloin tips;grilled steak tips
+Beef Kabob | two grilled beef kabob skewers with peppers and onions | 0.62 | 2 | food | protein | steak kabob;beef kebab;beef skewer
+Meatloaf | two thick slices of meatloaf with a glossy ketchup glaze | 0.45 | 2 | food | protein | meat loaf
+Salisbury Steak | one salisbury steak patty covered in mushroom gravy | 0.40 | 2 | food | protein |
+Pot Roast | tender pot roast chunks with carrots and potatoes in gravy | 0.50 | 2 | food | protein | yankee pot roast
+Liver and Onions | two slices of seared beef liver topped with grilled onions | 0.45 | 2 | food | protein | liver & onions;beef liver
+Carne Asada | grilled carne asada steak sliced into strips | 0.50 | 2 | food | protein | asada
+Shredded Beef | a mound of tender shredded beef | 0.36 | 2 | food
+Ground Beef | a pile of seasoned taco ground beef | 0.32 | 2 | food
+Beef Patty | one plain grilled hamburger patty | 0.32 | 2 | food
+Philly Steak | a pile of shaved griddled steak with onions | 0.40 | 2 | food
+Beef Stroganoff | beef stroganoff over buttered egg noodles in a shallow white bowl | 0.55 | 2 | dish | dish | stroganoff
+## more chicken and turkey
+Blackened Chicken | one blackened cajun chicken breast with a dark spice crust | 0.45 | 2 | food | protein | cajun chicken;blackened chicken breast
+Smothered Chicken | one chicken breast smothered with melted cheese, mushrooms and onions | 0.45 | 2 | food | protein | smothered chicken breast
+Chicken Parmesan | one breaded chicken parmesan cutlet topped with marinara and melted mozzarella | 0.48 | 2 | food | protein | chicken parm;chicken parmigiana
+Chicken Fried Chicken | one breaded chicken fried chicken breast smothered in white pepper gravy | 0.50 | 2 | food | protein | country fried chicken
+Chicken Thighs | three roasted bone-in chicken thighs with crisp skin | 0.45 | 2 | food
+Chicken Nuggets | eight golden chicken nuggets | 0.40 | 2 | food | protein | nuggets;chicken bites
+Popcorn Chicken | a pile of golden popcorn chicken bites | 0.38 | 2 | food | protein |
+Chicken Kabob | two grilled chicken kabob skewers with peppers and onions | 0.62 | 2 | food | protein | chicken kebab;chicken skewer
+Nashville Hot Chicken | one Nashville hot fried chicken breast glazed in red cayenne oil | 0.48 | 2 | food
+Buffalo Chicken | three crispy chicken tenders tossed in buffalo sauce | 0.48 | 2 | food
+Shredded Chicken | a mound of shredded chicken | 0.34 | 2 | food
+Chicken Marsala | two chicken cutlets in marsala wine mushroom sauce | 0.48 | 2 | food | protein | marsala
+Chicken Piccata | two chicken cutlets in lemon caper butter sauce with lemon slices | 0.48 | 2 | food | protein | piccata
+Roasted Chicken | a roasted chicken quarter, leg and thigh, golden crisp skin | 0.45 | 2 | food | protein | roast chicken;rotisserie quarter;chicken quarter
+BBQ Wings | six chicken wings glazed in sticky barbecue sauce | 0.50 | 2 | food | protein | barbecue wings
+Garlic Parmesan Wings | six chicken wings tossed in garlic butter and grated parmesan | 0.50 | 2 | food | protein | garlic parm wings
+Lemon Pepper Wings | six crispy lemon pepper chicken wings | 0.50 | 2 | food | protein | lemon pepper dry wings
+Naked Wings | six plain crispy fried chicken wings, no sauce | 0.50 | 2 | food | protein | plain wings;dry wings
+Chicken Livers | a pile of golden fried chicken livers | 0.36 | 2 | food | protein | fried chicken livers
+Chicken Gizzards | a pile of golden fried chicken gizzards | 0.36 | 2 | food | protein | fried gizzards;gizzards
+Chicken Salad | a scoop of creamy chicken salad with celery | 0.28 | 2 | food | protein |
+Turkey | slices of roast turkey breast | 0.42 | 2 | food
+Frog Legs | four golden fried frog legs | 0.48 | 2 | food | protein | fried frog legs
+## more pork and sausage
+Breaded Pork Chop | one golden breaded fried pork chop | 0.50 | 2 | food | protein | fried pork chop
+Smoked Pork Chop | one thick smoked bone-in pork chop | 0.50 | 2 | food | protein |
+Pork Steak | one grilled bone-in pork steak glazed with barbecue sauce | 0.52 | 2 | food | protein | bbq pork steak
+Ham Steak | one thick glazed ham steak | 0.45 | 2 | food | protein | grilled ham steak
+Pork Loin | slices of roast pork loin | 0.45 | 2 | food | protein | roast pork loin;pork roast
+Carnitas | a mound of crispy shredded pork carnitas | 0.38 | 2 | food
+Al Pastor | a pile of al pastor pork with pineapple pieces | 0.38 | 2 | food
+Bacon | four strips of crispy bacon | 0.40 | 2 | food
+Breakfast Sausage | three browned breakfast sausage patties | 0.36 | 2 | food
+Sausage Links | four browned breakfast sausage links | 0.36 | 2 | food | protein | link sausage
+Italian Sausage | one grilled Italian sausage link with peppers and onions | 0.50 | 2 | food
+Chorizo | a pile of browned crumbled chorizo | 0.30 | 2 | food
+Full Rack of Ribs | a full rack of glazed barbecue spare ribs | 0.85 | 2 | food | protein | full rack;spare ribs;rack of ribs
+Pork Belly | slices of crisp braised pork belly | 0.40 | 2 | food
+Beer Brats | two beer brats with grilled onions | 0.50 | 2 | food | protein | beer brat
+Polish Sausage | one grilled polish sausage | 0.48 | 2 | food | protein | polish
+## more fish and seafood
+Peel and Eat Shrimp | a pile of steamed peel-and-eat shrimp in shells dusted with Old Bay | 0.50 | 2 | food | protein | steamed shrimp;peel & eat shrimp
+Butterfly Shrimp | six golden fried butterflied shrimp | 0.48 | 2 | food | protein | butterflied shrimp;fried butterfly shrimp
+Coconut Shrimp | six golden coconut-crusted fried shrimp | 0.45 | 2 | food
+Popcorn Shrimp | a pile of golden popcorn shrimp | 0.38 | 2 | food | protein |
+Shrimp Scampi | shrimp scampi in garlic butter over linguine in a shallow white bowl | 0.55 | 2 | dish | dish | scampi
+Blackened Shrimp | eight blackened cajun shrimp | 0.42 | 2 | food | protein | cajun shrimp
+Bang Bang Shrimp | crispy fried shrimp tossed in creamy spicy bang bang sauce | 0.42 | 2 | food | protein | bang bang
+Shrimp Cocktail | six chilled jumbo shrimp around a small cup of cocktail sauce | 0.45 | 2 | dish | dish |
+Jumbo Shrimp | six large grilled jumbo shrimp | 0.45 | 2 | food
+Blackened Salmon | one blackened cajun salmon fillet | 0.45 | 2 | food | protein | cajun salmon
+Tilapia | one broiled tilapia fillet with paprika | 0.45 | 2 | food
+Cod | one broiled cod fillet with a golden buttery top | 0.45 | 2 | food
+Fish and Chips | two beer-battered fried cod fillets on a pile of thick-cut fries | 0.70 | 2 | dish | dish | fish & chips;fish n chips
+Grouper | one grilled grouper fillet | 0.45 | 2 | food
+Mahi Mahi | one grilled mahi mahi fillet with grill marks | 0.45 | 2 | food
+Swordfish | one grilled swordfish steak with grill marks | 0.45 | 2 | food
+Mako Shark | one grilled mako shark steak with grill marks | 0.45 | 2 | food | protein | mako;shark steak
+Chilean Sea Bass | one seared chilean sea bass fillet | 0.40 | 2 | food
+Red Snapper | one seared red snapper fillet with crisp skin | 0.45 | 2 | food
+Rainbow Trout | one whole pan-seared rainbow trout | 0.62 | 2 | food
+Haddock | one broiled haddock fillet | 0.45 | 2 | food
+Halibut | one seared halibut fillet | 0.42 | 2 | food
+Lake Perch | a pile of golden fried lake perch fillets | 0.48 | 2 | food
+Bluegill | a pile of golden fried bluegill fillets | 0.48 | 2 | food
+Whitefish | one broiled whitefish fillet | 0.45 | 2 | food
+Orange Roughy | one broiled orange roughy fillet | 0.45 | 2 | food
+Branzino | one whole roasted branzino | 0.66 | 2 | food
+Arctic Char | one seared arctic char fillet | 0.45 | 2 | food
+Yellowfin Tuna | seared yellowfin tuna sliced, rare red center with sesame crust, fanned | 0.45 | 2 | food
+Smoked Salmon | slices of smoked salmon folded | 0.38 | 2 | food
+Fried Oysters | eight golden cornmeal-fried oysters | 0.40 | 2 | food | protein |
+Oysters | six raw oysters on the half shell on crushed ice | 0.55 | 2 | food
+Mussels | steamed mussels in a white bowl with broth | 0.50 | 2 | food
+Clams | steamed littleneck clams in a white bowl with broth | 0.50 | 2 | food
+King Crab Legs | three steamed king crab legs | 0.70 | 2 | food
+Crawfish | a pile of boiled red crawfish | 0.55 | 2 | food
+Calamari | a pile of golden fried calamari rings | 0.42 | 2 | food
+Fried Clam Strips | a pile of golden fried clam strips | 0.40 | 2 | food | protein | clam strips
+Octopus | one grilled octopus tentacle, charred | 0.50 | 2 | food
+Lobster | one whole steamed red lobster | 0.90 | 2 | food
+Seafood Boil | a seafood boil pile of shrimp, crab legs, corn, potatoes and sausage | 0.90 | 2 | dish | dish | low country boil;shrimp boil
+Fish Sticks | six golden fish sticks | 0.42 | 2 | food | protein |
+## sushi
+California Roll | eight pieces of california roll with crab, avocado and cucumber | 0.55 | 2 | dish | dish | california maki
+Spicy Tuna Roll | eight pieces of spicy tuna roll | 0.55 | 2 | dish | dish | spicy tuna
+Philadelphia Roll | eight pieces of philadelphia roll with salmon and cream cheese | 0.55 | 2 | dish | dish | philly roll
+Shrimp Tempura Roll | eight pieces of shrimp tempura roll with eel sauce | 0.60 | 2 | dish | dish | tempura roll
+Dragon Roll | one dragon roll topped with sliced avocado and eel sauce | 0.65 | 2 | dish | dish |
+Rainbow Roll | one rainbow roll topped with assorted fish slices | 0.65 | 2 | dish | dish |
+Salmon Nigiri | four pieces of salmon nigiri | 0.45 | 2 | dish | dish | sake nigiri
+Tuna Nigiri | four pieces of tuna nigiri | 0.45 | 2 | dish | dish | maguro nigiri
+Sashimi | assorted sashimi slices of tuna, salmon and yellowtail | 0.55 | 2 | dish | dish | sashimi platter
+Edamame | a pile of steamed salted edamame pods | 0.32 | 1 | food | side |
+Seaweed Salad | a small mound of green seaweed salad with sesame seeds | 0.24 | 1 | food | side |
+Pickled Ginger | a small pile of pink pickled ginger | 0.12 | 3 | food | condiment | gari
+Wasabi | a small dollop of green wasabi | 0.08 | 3 | food | condiment |
+## lamb and more
+Rack of Lamb | a roasted rack of lamb with an herb crust | 0.60 | 2 | food | protein |
+Gyro Meat | slices of gyro meat | 0.40 | 2 | food | protein | gyro meat slices
+Bison | one grilled bison steak | 0.42 | 2 | food
+Duck Breast | a seared duck breast sliced and fanned, crisp skin | 0.45 | 2 | food
+Quail | two roasted quail | 0.45 | 2 | food
+Veal Chop | one grilled bone-in veal chop | 0.50 | 2 | food
+Veal Parmesan | one breaded veal cutlet topped with marinara and melted mozzarella | 0.48 | 2 | food | protein | veal parm
+## vegetables
+Brussels Sprouts | a pile of roasted halved brussels sprouts | 0.30 | 1 | food | side | roasted brussels sprouts
+Glazed Carrots | a pile of honey glazed carrots | 0.30 | 1 | food | side | carrots
+Zucchini and Squash | a pile of sautéed zucchini and yellow squash slices | 0.32 | 1 | food | side | squash;sauteed zucchini
+Corn | a scoop of buttered sweet corn kernels | 0.26 | 1 | food
+Peas | a scoop of green peas | 0.24 | 1 | food | side | green peas
+Creamed Spinach | a scoop of creamed spinach | 0.26 | 1 | food | side |
+Sautéed Spinach | a small pile of sautéed spinach | 0.26 | 1 | food | side | sauteed spinach;wilted spinach
+Mushrooms | a pile of sautéed button mushrooms | 0.28 | 1 | food
+Grilled Onions | a pile of grilled caramelized onions | 0.24 | 1 | food
+Onions & Peppers | a pile of grilled peppers and onions | 0.30 | 1 | food
+Fried Okra | a pile of golden fried okra | 0.32 | 1 | food | side | okra
+Fried Green Tomatoes | four golden fried green tomato slices | 0.38 | 1 | food | side |
+Baked Beans | a scoop of baked beans | 0.26 | 1 | food | side | bbq beans;pork and beans
+Stewed Tomatoes | a scoop of stewed tomatoes | 0.24 | 1 | food | side |
+Sweet Potato Casserole | a scoop of sweet potato casserole with toasted marshmallows | 0.28 | 1 | food | side |
+Fried Cabbage | a pile of fried cabbage with bacon | 0.30 | 1 | food | side | cabbage
+Cauliflower | a pile of roasted cauliflower florets | 0.30 | 1 | food
+Grilled Vegetables | a pile of grilled zucchini, peppers, onions and mushrooms | 0.36 | 1 | food | side | grilled veggies;roasted vegetables
+Creamed Corn | a scoop of creamed corn | 0.24 | 1 | food | side |
+Succotash | a scoop of succotash with lima beans and corn | 0.26 | 1 | food | side |
+Green Bean Casserole | a scoop of green bean casserole with crispy fried onions | 0.28 | 1 | food | side |
+Roasted Beets | a pile of roasted beet wedges | 0.26 | 1 | food | side | beets
+Cucumber Salad | a small pile of cucumber and onion salad | 0.26 | 1 | food | side | cucumber onion salad
+Pasta Salad | a scoop of rotini pasta salad with vegetables | 0.28 | 1 | food | side |
+Sliced Tomatoes | four thick slices of ripe tomato | 0.28 | 1 | food | side | tomato slices
+Avocado | a sliced avocado half fanned out | 0.24 | 1 | food
+Esquites | Mexican street corn in a small white cup with mayo, cotija and chili | 0.22 | 1 | cup | side | street corn cup;elote cup
+Wedge of Lettuce | an iceberg lettuce wedge | 0.30 | 1 | food | side | lettuce wedge
+## potatoes, rice, noodles and bread
+Rice Pilaf | a scoop of rice pilaf with herbs | 0.28 | 1 | food | side | pilaf
+Wild Rice | a scoop of wild rice blend | 0.28 | 1 | food | side | wild rice blend
+Fried Rice | a scoop of fried rice with egg, peas and carrots | 0.32 | 1 | food | side | chicken fried rice;pork fried rice;egg fried rice
+Cilantro Lime Rice | a scoop of cilantro lime rice | 0.28 | 1 | food | side | cilantro rice
+Brown Rice | a scoop of brown rice | 0.28 | 1 | food | side |
+Dirty Rice | a scoop of cajun dirty rice | 0.28 | 1 | food | side | cajun rice
+Scalloped Potatoes | a square of scalloped potatoes with a golden top | 0.30 | 1 | food | side |
+Au Gratin Potatoes | a square of cheesy au gratin potatoes | 0.30 | 1 | food | side | au gratin
+Potato Wedges | a pile of seasoned potato wedges | 0.38 | 1 | food | side | jojos;jo jo potatoes
+Curly Fries | a pile of seasoned curly fries | 0.42 | 1 | food | side |
+Waffle Fries | a pile of waffle fries | 0.42 | 1 | food
+Crinkle Fries | a pile of crinkle cut fries | 0.42 | 1 | food
+Steak Fries | a pile of thick-cut steak fries | 0.42 | 1 | food | side | thick cut fries;wedge fries
+Loaded Fries | fries loaded with melted cheddar, bacon and green onions | 0.45 | 1 | food | side | loaded french fries;cheese fries
+Chili Cheese Fries | fries topped with chili and melted cheese | 0.45 | 1 | food | side |
+Hush Puppies | five golden hush puppies | 0.30 | 1 | food | side | hushpuppies
+Cornbread | one square of golden cornbread | 0.22 | 1 | food | side | corn bread
+Dinner Roll | two golden yeast dinner rolls | 0.24 | 1 | food | bread | roll;rolls;yeast rolls
+Biscuit | two fluffy buttermilk biscuits | 0.26 | 1 | food | bread | biscuits
+Red Skin Mashed Potatoes | a scoop of red skin mashed potatoes | 0.28 | 1 | food | side | redskin mashed;garlic mashed potatoes
+Twice Baked Potato | one twice baked potato with cheddar | 0.34 | 1 | food | side |
+Potato Pancakes | three golden potato pancakes | 0.34 | 1 | food | side | latkes
+Pierogies | five pan-fried pierogies with onions | 0.34 | 1 | food | side | pierogi
+Egg Noodles | a pile of buttered egg noodles | 0.30 | 1 | food | side | buttered noodles;noodles
+Stuffing | a scoop of herb stuffing | 0.26 | 1 | food | side | dressing;bread stuffing
+Soft Pretzel | one large soft pretzel with coarse salt | 0.50 | 2 | food | bread | pretzel;bavarian pretzel
+Tortilla Chips | a pile of tortilla chips | 0.42 | 1 | food
+Croutons | a few croutons | 0.12 | 3 | food
+## pasta and noodle dishes
+Spaghetti | spaghetti with marinara sauce in a shallow white pasta bowl | 0.55 | 2 | dish | dish | spaghetti marinara
+Spaghetti and Meatballs | spaghetti with marinara and three meatballs in a shallow white pasta bowl | 0.55 | 2 | dish | dish | spaghetti & meatballs
+Fettuccine Alfredo | fettuccine alfredo in a shallow white pasta bowl | 0.55 | 2 | dish | dish | alfredo pasta
+Chicken Alfredo | fettuccine alfredo with sliced grilled chicken in a shallow white pasta bowl | 0.55 | 2 | dish | dish |
+Lasagna | one square slice of lasagna with melted cheese | 0.42 | 2 | dish | dish |
+Baked Ziti | baked ziti with melted mozzarella in a shallow white bowl | 0.50 | 2 | dish | dish |
+Lo Mein | lo mein noodles with vegetables in a white bowl | 0.50 | 2 | dish | dish | chicken lo mein
+Pad Thai | pad thai with shrimp, peanuts and lime | 0.55 | 2 | dish | dish |
+Ramen | a bowl of ramen with chashu pork, soft egg and scallions | 0.52 | 2 | dish | dish |
+Pho | a bowl of beef pho with herbs | 0.52 | 2 | dish | dish |
+Poke Bowl | a poke bowl with tuna, rice, avocado, edamame and seaweed | 0.52 | 2 | dish | dish | poke
+## soups and stews (in a white bowl)
+Chili | a bowl of beef chili topped with cheddar and onions | 0.45 | 2 | dish | dish | bowl of chili;beef chili
+White Chicken Chili | a bowl of white chicken chili | 0.45 | 2 | dish | dish |
+Chicken Noodle Soup | a bowl of chicken noodle soup | 0.45 | 2 | dish | dish | chicken noodle
+Tomato Soup | a bowl of creamy tomato soup | 0.45 | 2 | dish | dish | tomato bisque
+Broccoli Cheddar Soup | a bowl of broccoli cheddar soup | 0.45 | 2 | dish | dish | broccoli cheese soup
+Potato Soup | a bowl of loaded potato soup with bacon and cheddar | 0.45 | 2 | dish | dish | baked potato soup
+Beef Vegetable Soup | a bowl of beef vegetable soup | 0.45 | 2 | dish | dish | vegetable beef soup
+French Onion Soup | a crock of french onion soup with melted gruyere crust | 0.42 | 2 | dish | dish | french onion
+Clam Chowder | a bowl of new england clam chowder | 0.45 | 2 | dish | dish | chowder
+Bean and Ham Soup | a bowl of bean and ham soup | 0.45 | 2 | dish | dish | ham and bean soup;bean soup
+Gumbo | a bowl of gumbo with sausage, shrimp and rice | 0.45 | 2 | dish | dish |
+Chicken Tortilla Soup | a bowl of chicken tortilla soup with tortilla strips and avocado | 0.45 | 2 | dish | dish | tortilla soup
+Turtle Soup | a bowl of dark, rich turtle soup | 0.45 | 2 | dish | dish |
+Mock Turtle Soup | a bowl of mock turtle soup, ground beef in a thick dark broth with chopped egg | 0.45 | 2 | dish | dish | mock turtle
+Split Pea Soup | a bowl of split pea soup | 0.45 | 2 | dish | dish |
+Minestrone | a bowl of minestrone soup | 0.45 | 2 | dish | dish |
+Lobster Bisque | a bowl of lobster bisque | 0.45 | 2 | dish | dish | bisque
+Chicken and Dumplings | a bowl of chicken and dumplings | 0.45 | 2 | dish | dish | chicken & dumplings
+Italian Wedding Soup | a bowl of Italian wedding soup with tiny meatballs | 0.45 | 2 | dish | dish | wedding soup
+Cream of Mushroom Soup | a bowl of cream of mushroom soup | 0.45 | 2 | dish | dish | mushroom soup
+Miso Soup | a small bowl of miso soup with tofu and scallions | 0.38 | 2 | dish | dish |
+Beef Stew | a bowl of hearty beef stew with carrots and potatoes | 0.45 | 2 | dish | dish | stew
+## burgers and sandwiches
+Hamburger | one hamburger with a toasted sesame bun top, no cheese | 0.50 | 2 | dish | dish | plain burger
+Double Cheeseburger | one double cheeseburger, two patties and melted cheese | 0.52 | 2 | dish | dish | double burger
+Bacon Cheeseburger | one bacon cheeseburger with crisp bacon showing | 0.52 | 2 | dish | dish | bacon burger
+Mushroom Swiss Burger | one mushroom swiss burger with sautéed mushrooms and melted swiss | 0.52 | 2 | dish | dish | mushroom burger
+Veggie Burger | one veggie burger on a toasted bun with lettuce and tomato | 0.50 | 2 | dish | dish | beyond burger;impossible burger
+Sliders | three mini cheeseburger sliders | 0.55 | 2 | dish | dish | burger sliders
+Patty Melt | a patty melt on grilled rye, cut in half | 0.55 | 2 | dish | dish |
+BLT | a BLT sandwich on toast cut in half | 0.52 | 2 | dish | dish | b.l.t.
+Reuben | a reuben sandwich on grilled rye cut in half | 0.55 | 2 | dish | dish | reuben sandwich
+Grilled Cheese | a golden grilled cheese sandwich cut diagonally | 0.50 | 2 | dish | dish | grilled cheese sandwich
+French Dip | a french dip sandwich on a hoagie roll with a cup of au jus | 0.66 | 2 | dish | dish | beef dip
+Fish Sandwich | a fried fish sandwich on a bun with tartar sauce | 0.50 | 2 | dish | dish | fish fillet sandwich
+Pulled Pork Sandwich | a pulled pork sandwich on a toasted bun | 0.50 | 2 | dish | dish | bbq pork sandwich
+Italian Beef | an Italian beef sandwich with giardiniera on a french roll | 0.66 | 2 | dish | dish | italian beef sandwich
+Meatball Sub | a meatball sub with marinara and melted provolone | 0.66 | 2 | dish | dish | meatball sandwich
+Turkey Sandwich | a turkey sandwich on wheat bread cut in half | 0.50 | 2 | dish | dish | turkey club sandwich
+Ham and Cheese | a ham and cheese sandwich cut in half | 0.50 | 2 | dish | dish | ham & cheese
+Grilled Chicken Sandwich | a grilled chicken sandwich on a toasted bun | 0.50 | 2 | dish | dish |
+Chicken Salad Sandwich | a chicken salad croissant sandwich | 0.50 | 2 | dish | dish | chicken salad croissant
+Gyro | a gyro wrapped in pita with tzatziki, tomato and onion | 0.55 | 2 | dish | dish | gyros
+Cuban Sandwich | a pressed cuban sandwich cut diagonally | 0.60 | 2 | dish | dish | cuban
+Sloppy Joe | a sloppy joe on a bun | 0.48 | 2 | dish | dish |
+Brat on a Bun | one grilled bratwurst in a bun with sauerkraut and mustard | 0.52 | 2 | dish | dish | brat sandwich
+Fried Bologna Sandwich | a thick fried bologna sandwich on white bread | 0.50 | 2 | dish | dish | bologna sandwich
+Hot Beef Sandwich | an open-faced hot roast beef sandwich on white bread over mashed potatoes, smothered in brown gravy | 0.70 | 2 | dish | dish | open face beef;open faced roast beef;hot beef
+Hot Turkey Sandwich | an open-faced hot turkey sandwich on white bread with mashed potatoes, smothered in gravy | 0.70 | 2 | dish | dish | open face turkey;open faced turkey;hot turkey
+Open Face Chicken Sandwich | an open-faced hot chicken sandwich on white bread with mashed potatoes and gravy | 0.70 | 2 | dish | dish | open face chicken;hot chicken sandwich
+Buffalo Chicken Wrap | a buffalo chicken wrap cut in half | 0.55 | 2 | dish | dish |
+Chili Dog | a hot dog topped with chili, cheese and onions | 0.52 | 2 | dish | dish | chili cheese dog
+Corn Dog | one golden corn dog on a stick | 0.52 | 2 | dish | dish | corndog
+Mini Corn Dogs | a pile of mini corn dogs | 0.40 | 2 | dish | dish | corn dog bites
+Lobster Roll | a lobster roll in a toasted split-top bun | 0.55 | 2 | dish | dish |
+Breakfast Sandwich | an egg, cheese and sausage breakfast sandwich on an english muffin | 0.40 | 2 | dish | dish | egg sandwich
+## mexican
+Fish Tacos | three fish tacos with cabbage slaw and crema | 0.62 | 2 | dish | dish | fish taco
+Chicken Tacos | three soft chicken tacos with pico de gallo | 0.62 | 2 | dish | dish | chicken taco
+Birria Tacos | three crispy birria tacos with a small cup of consommé | 0.62 | 2 | dish | dish | quesabirria
+Burrito | one large burrito cut in half showing the filling | 0.62 | 2 | dish | dish | burritos
+Wet Burrito | one burrito smothered in red sauce and melted cheese | 0.62 | 2 | dish | dish | smothered burrito
+Enchiladas | three enchiladas covered in red sauce and melted cheese | 0.62 | 2 | dish | dish | enchilada
+Chimichanga | one golden fried chimichanga | 0.55 | 2 | dish | dish |
+Steak Fajitas | steak fajitas with grilled peppers and onions | 0.60 | 2 | dish | dish | fajitas;beef fajitas
+Chicken Fajitas | chicken fajitas with grilled peppers and onions | 0.60 | 2 | dish | dish | chicken fajita
+Tamales | two tamales with the husks opened | 0.50 | 2 | dish | dish | tamale
+Chile Relleno | one chile relleno covered in ranchero sauce | 0.50 | 2 | dish | dish | chili relleno
+Taco Salad | a taco salad in a crispy tortilla shell bowl | 0.60 | 2 | dish | dish |
+Chips and Salsa | tortilla chips with a cup of salsa | 0.55 | 2 | dish | dish | chips & salsa
+Chips and Queso | tortilla chips with a cup of white queso | 0.55 | 2 | dish | dish | chips & queso;queso dip
+## asian
+General Tso's Chicken | general tso's chicken with broccoli | 0.50 | 2 | dish | dish | general tso
+Orange Chicken | orange chicken with sesame seeds | 0.50 | 2 | dish | dish |
+Sesame Chicken | sesame chicken | 0.50 | 2 | dish | dish |
+Beef and Broccoli | beef and broccoli stir fry | 0.50 | 2 | dish | dish | beef & broccoli
+Teriyaki Chicken | sliced teriyaki chicken glazed with sesame | 0.48 | 2 | dish | dish | chicken teriyaki
+Egg Rolls | two golden egg rolls cut on the diagonal | 0.42 | 2 | dish | dish | egg roll
+Pot Stickers | six pan-fried pot stickers | 0.42 | 2 | dish | dish | potstickers;dumplings;gyoza
+Crab Rangoon | six crab rangoon | 0.42 | 2 | dish | dish | rangoon
+Spring Rolls | three fresh spring rolls cut in half | 0.45 | 2 | dish | dish |
+## appetizers
+Loaded Potato Skins | six loaded potato skins with cheddar, bacon and sour cream | 0.55 | 2 | dish | dish | potato skins
+Jalapeño Poppers | six golden jalapeño poppers | 0.45 | 2 | dish | dish | jalapeno poppers;poppers
+Fried Cheese Curds | a pile of golden fried white cheddar cheese curds | 0.40 | 2 | dish | dish | cheese curds;fried curds
+Spinach Artichoke Dip | a bowl of hot spinach artichoke dip with tortilla chips around it | 0.60 | 2 | dish | dish | spinach dip
+Bruschetta | four slices of tomato basil bruschetta | 0.50 | 2 | dish | dish |
+Stuffed Mushrooms | six stuffed mushroom caps | 0.45 | 2 | dish | dish |
+Deviled Eggs | six deviled eggs with paprika | 0.45 | 2 | dish | dish |
+Toasted Ravioli | eight golden toasted ravioli | 0.45 | 2 | dish | dish | fried ravioli
+Fried Zucchini | a pile of golden fried zucchini sticks | 0.42 | 2 | dish | dish | zucchini sticks
+Pretzel Bites | a pile of soft pretzel bites | 0.40 | 2 | dish | dish |
+Hummus Plate | hummus with olive oil, paprika and pita wedges | 0.55 | 2 | dish | dish |
+Charcuterie Board | a charcuterie spread of cured meats, cheeses, crackers and grapes | 0.90 | 2 | dish | dish | charcuterie;meat and cheese board
+Pizza Rolls | a pile of pizza rolls | 0.38 | 2 | dish | dish |
+Vegetable Kabob | two grilled vegetable kabob skewers | 0.60 | 2 | food | side | veggie kabob;vegetable skewer
+## pizza and more
+Supreme Pizza | one whole supreme pizza with sausage, pepperoni, peppers, onions, mushrooms and olives | 0.95 | 2 | dish | dish | supreme
+Sausage Pizza | one whole sausage pizza | 0.95 | 2 | dish | dish |
+BBQ Chicken Pizza | one whole barbecue chicken pizza with red onion and cilantro | 0.95 | 2 | dish | dish |
+Margherita Pizza | one whole margherita pizza with fresh mozzarella and basil | 0.95 | 2 | dish | dish | margherita
+Veggie Pizza | one whole vegetable pizza | 0.95 | 2 | dish | dish | vegetable pizza
+Pizza Slice | one slice of pepperoni pizza | 0.50 | 2 | dish | dish | slice of pizza;kids pizza
+Calzone | one golden baked calzone | 0.60 | 2 | dish | dish |
+Stromboli | a sliced stromboli | 0.66 | 2 | dish | dish |
+## salads (entrée)
+Chef Salad | a chef salad with ham, turkey, egg, cheese and tomato in a white bowl | 0.60 | 2 | dish | dish |
+Cobb Salad | a cobb salad with rows of chicken, bacon, egg, avocado, blue cheese and tomato | 0.60 | 2 | dish | dish |
+Grilled Chicken Salad | a garden salad topped with sliced grilled chicken in a white bowl | 0.60 | 2 | dish | dish | chicken salad bowl
+Crispy Chicken Salad | a garden salad topped with sliced crispy chicken tenders in a white bowl | 0.60 | 2 | dish | dish | fried chicken salad
+Steak Salad | a salad topped with sliced grilled steak in a white bowl | 0.60 | 2 | dish | dish |
+Wedge Salad | an iceberg wedge salad with blue cheese, bacon and tomato | 0.50 | 2 | dish | dish | wedge
+Greek Salad | a greek salad with feta, olives, cucumber, tomato and red onion | 0.55 | 2 | dish | dish |
+Spinach Salad | a spinach salad with strawberries, nuts and goat cheese | 0.55 | 2 | dish | dish |
+Salmon Salad | a salad topped with a grilled salmon fillet | 0.60 | 2 | dish | dish |
+## breakfast
+Eggs Over Easy | two eggs over easy | 0.36 | 2 | food | protein | over easy eggs;fried eggs
+Sunny Side Up Eggs | two sunny side up eggs | 0.36 | 2 | food | protein | sunny side up
+Scrambled Eggs | a fluffy pile of scrambled eggs | 0.30 | 2 | food | protein | scrambled
+Pancakes | a stack of three buttermilk pancakes with butter and syrup | 0.48 | 2 | dish | dish | pancake;hotcakes;flapjacks
+French Toast | three slices of french toast dusted with powdered sugar | 0.48 | 2 | dish | dish |
+Waffle | one golden belgian waffle with butter | 0.48 | 2 | dish | dish | belgian waffle;waffles
+Biscuits and Gravy | two biscuits smothered in sausage gravy | 0.48 | 2 | dish | dish | biscuits & gravy;b&g
+Omelet | a folded three egg omelet with cheese | 0.45 | 2 | dish | dish | omelette;western omelet
+Breakfast Burrito | a breakfast burrito cut in half | 0.55 | 2 | dish | dish |
+Toast | two slices of buttered toast | 0.30 | 1 | food | bread | buttered toast
+Corned Beef Hash | a crispy pile of corned beef hash | 0.36 | 1 | food | side | hash
+Chicken and Waffles | fried chicken on a belgian waffle with syrup | 0.55 | 2 | dish | dish | chicken & waffles
+Eggs Benedict | two eggs benedict with hollandaise on english muffins | 0.48 | 2 | dish | dish | benedict
+Cinnamon Roll | one large iced cinnamon roll | 0.36 | 2 | dish | dish |
+Oatmeal | a bowl of oatmeal with brown sugar and berries | 0.40 | 2 | dish | dish |
+Steak and Eggs | a grilled sirloin steak with two eggs over easy | 0.60 | 2 | dish | dish | steak & eggs
+## desserts
+Chocolate Cake | one slice of chocolate layer cake | 0.36 | 2 | dish | dish | chocolate layer cake
+Cheesecake | one slice of new york cheesecake | 0.34 | 2 | dish | dish |
+Apple Pie | one slice of apple pie | 0.34 | 2 | dish | dish |
+Sugar Cream Pie | one slice of Indiana sugar cream pie with a nutmeg-dusted top | 0.34 | 2 | dish | dish | hoosier pie;sugar pie
+Pecan Pie | one slice of pecan pie | 0.34 | 2 | dish | dish |
+Pumpkin Pie | one slice of pumpkin pie with whipped cream | 0.34 | 2 | dish | dish |
+Key Lime Pie | one slice of key lime pie | 0.34 | 2 | dish | dish |
+Brownie Sundae | a warm brownie topped with vanilla ice cream and hot fudge | 0.40 | 2 | dish | dish | brownie a la mode
+Ice Cream | two scoops of vanilla ice cream in a small white bowl | 0.30 | 2 | dish | dish | scoop of ice cream
+Peach Cobbler | peach cobbler in a small white dish | 0.36 | 2 | dish | dish | cobbler
+Carrot Cake | one slice of carrot cake with cream cheese frosting | 0.36 | 2 | dish | dish |
+Bread Pudding | a square of bread pudding with caramel | 0.34 | 2 | dish | dish |
+Strawberry Shortcake | strawberry shortcake with whipped cream | 0.38 | 2 | dish | dish | shortcake
+Churros | four churros with cinnamon sugar | 0.45 | 2 | dish | dish |
+Cookies | three chocolate chip cookies | 0.36 | 2 | dish | dish | chocolate chip cookies;cookie
+Funnel Cake | one funnel cake dusted with powdered sugar | 0.50 | 2 | dish | dish |

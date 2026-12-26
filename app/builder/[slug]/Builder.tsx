@@ -2,7 +2,7 @@
 
 // sendu.menu builder: edit a DRAFT, see it exactly as customers will (phone / desktop / printed),
 // then Publish. Customers keep seeing the live menu until then. Drafts autosave.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { MenuView } from "@/components/menu/MenuView";
@@ -12,7 +12,12 @@ import { themesFor } from "@/lib/themes";
 import { ThemePicker } from "@/components/menu/ThemePicker";
 import { ThemeCustomizer } from "@/components/menu/ThemeCustomizer";
 import { SharePanel } from "@/components/menu/SharePanel";
+import { PlateBuilder, autoPlate, platingFile } from "@/components/menu/PlateBuilder";
 import { menuFontVars } from "@/lib/fonts";
+import {
+  ALLERGEN_LABEL, DRINK_LABEL, INGREDIENT_KINDS, KIND_LABEL, POURS, drinkBlurb, likelyAllergens, searchDrinks, searchIngredients, useLibrary,
+  type DrinkCategory, type LibDrink, type LibIngredient,
+} from "@/lib/library";
 import {
   DAY_NAMES, DEFAULT_FILTERS, fromDraft, money, todayIn,
   type DraftDoc, type DraftItem, type DraftSection, type Layout,
@@ -310,6 +315,8 @@ function move<T>(arr: T[], i: number, by: number) {
 
 export function MenuEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftDoc; setDoc: SetDoc; restaurantId: string; onError: (m: string) => void }) {
   const [open, setOpen] = useState<string | null>(doc.categories[0]?.id ?? null);
+  const [drinksFor, setDrinksFor] = useState<number | null>(null);
+  const lib = useLibrary();
   const filters = doc.layout.filters ?? DEFAULT_FILTERS;
   // every ingredient name used anywhere on the menu, for quick re-use
   const known = useMemo(
@@ -320,8 +327,42 @@ export function MenuEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftD
   const upd = (ci: number, fn: (s: DraftSection) => DraftSection) =>
     setDoc((d) => { d.categories[ci] = fn(d.categories[ci]); return d; });
 
+  // items with no photo that the library can plate: offered as one click, never required
+  const plateable = useMemo(() => doc.categories.flatMap((c, ci) => c.station === "bar" ? [] : c.items.flatMap((it, ii) =>
+    !it.images?.length && it.name && autoPlate(it, c.description, lib.ingredients) ? [{ ci, ii, id: it.id }] : [])),
+  [doc.categories, lib.ingredients]);
+  const [bulk, setBulk] = useState<{ done: number; total: number } | null>(null);
+  async function makeAll() {
+    const list = plateable;
+    setBulk({ done: 0, total: list.length });
+    for (const [n, x] of list.entries()) {
+      const c = doc.categories[x.ci], it = c?.items[x.ii];
+      const plating = it && autoPlate(it, c.description, lib.ingredients);
+      if (plating) {
+        try {
+          const url = await uploadImage(restaurantId, "standin", await platingFile(plating, it.name));
+          setDoc((d) => {
+            for (const sec of d.categories) for (const i of sec.items) if (i.id === x.id && !i.images?.length) i.images = [url];
+            return d;
+          });
+        } catch (e) { onError(e instanceof Error ? e.message : "Couldn't save a stand-in photo."); break; }
+      }
+      setBulk({ done: n + 1, total: list.length });
+    }
+    setBulk(null);
+  }
+
   return (
     <div className="space-y-3">
+      {(plateable.length > 0 || bulk) && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-pink-50 p-3 text-sm text-pink-950 ring-1 ring-pink-200">
+          <span className="min-w-0 flex-1">
+            {bulk ? `Making stand-in photos… ${bulk.done} of ${bulk.total}` :
+              `${plateable.length} item${plateable.length === 1 ? " has" : "s have"} no photo yet. We can make stand-in pictures from what they come with, marked “Illustration”, until you add real ones.`}
+          </span>
+          {!bulk && <button onClick={makeAll} className="rounded-lg bg-pink-600 px-3 py-1.5 text-sm font-semibold text-white">Make stand-in photos</button>}
+        </div>
+      )}
       <p className="px-1 text-xs text-neutral-500">
         Each item lives in one section. Tags like {filters.slice(0, 3).join(", ")} let customers filter across sections, so
         nothing needs to be listed twice.
@@ -354,7 +395,7 @@ export function MenuEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftD
               </div>
               {s.items.map((it, ii) => (
                 <ItemEditor key={it.id} item={it} sections={doc.categories} sectionIndex={ci} filters={filters}
-                  known={known} restaurantId={restaurantId} onError={onError}
+                  known={known} lib={lib} restaurantId={restaurantId} onError={onError}
                   onChange={(fn) => upd(ci, (x) => { x.items[ii] = fn(x.items[ii]); return x; })}
                   onMove={(by) => upd(ci, (x) => ({ ...x, items: move(x.items, ii, by) }))}
                   onRemove={() => upd(ci, (x) => ({ ...x, items: x.items.filter((_, k) => k !== ii) }))}
@@ -365,8 +406,14 @@ export function MenuEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftD
                   })}
                 />
               ))}
-              <button onClick={() => upd(ci, (x) => ({ ...x, items: [...x.items, blankItem()] }))}
-                className="w-full rounded-lg border border-dashed border-neutral-300 py-2 text-sm text-neutral-600">+ Add item</button>
+              <div className="flex gap-2">
+                <button onClick={() => upd(ci, (x) => ({ ...x, items: [...x.items, blankItem()] }))}
+                  className="flex-1 rounded-lg border border-dashed border-neutral-300 py-2 text-sm text-neutral-600">+ Add item</button>
+                {s.station === "bar" && (
+                  <button onClick={() => setDrinksFor(ci)}
+                    className="flex-1 rounded-lg border border-dashed border-pink-300 py-2 text-sm font-medium text-pink-700">+ Pick drinks from the list</button>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -380,21 +427,96 @@ export function MenuEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftD
         className="w-full rounded-xl border-2 border-dashed border-neutral-300 py-3 font-semibold text-neutral-600">
         + Add section
       </button>
+      {drinksFor !== null && doc.categories[drinksFor] && (
+        <DrinkPicker drinks={lib.drinks} section={doc.categories[drinksFor]} onClose={() => setDrinksFor(null)}
+          onAdd={(picked) => {
+            upd(drinksFor, (x) => ({ ...x, items: [...x.items, ...picked.map(drinkItem)] }));
+            setDrinksFor(null);
+          }} />
+      )}
     </div>
   );
 }
 
+/** A menu item made from a library drink: staff ring it up; it isn't ordered online. The bar sets the price. */
+function drinkItem(d: LibDrink): DraftItem {
+  return { ...blankItem(), name: d.name, description: drinkBlurb(d), is_orderable: false };
+}
+
+/** Pick drinks for a bar section: by type, with search, many at once. */
+function DrinkPicker({ drinks, section, onAdd, onClose }: {
+  drinks: LibDrink[]; section: DraftSection; onAdd: (d: LibDrink[]) => void; onClose: () => void;
+}) {
+  const [cat, setCat] = useState<DrinkCategory | "all">("beer");
+  const [text, setText] = useState("");
+  const [picked, setPicked] = useState<LibDrink[]>([]);
+  const have = new Set(section.items.map((i) => i.name.toLowerCase()));
+  const shown = searchDrinks(drinks, text, text ? "all" : cat);
+  const isOn = (d: LibDrink) => picked.some((p) => p.name === d.name);
+  return (
+    <Dialog title={`Add drinks to ${section.name || "this section"}`} onClose={onClose}>
+      <p className="text-xs text-neutral-600">
+        Pick what you pour. Each one becomes an item your bartenders and servers can ring up. They aren&rsquo;t ordered
+        online. Add your prices after.
+      </p>
+      <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Search all drinks (Tito’s, IPA, reposado…)"
+        className="w-full rounded border border-neutral-400 px-2 py-1.5 text-sm text-neutral-900" aria-label="Search drinks" />
+      {!text && (
+        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Drink type">
+          {(Object.keys(DRINK_LABEL) as DrinkCategory[]).map((c) => (
+            <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
+              className={`rounded-full px-2.5 py-1 text-xs ${cat === c ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-700"}`}>
+              {DRINK_LABEL[c]}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="max-h-72 space-y-0.5 overflow-y-auto rounded border border-neutral-200 p-1">
+        {drinks.length === 0 && <p className="p-2 text-xs text-neutral-500">Loading the drink list…</p>}
+        {shown.map((d) => {
+          const already = have.has(d.name.toLowerCase());
+          return (
+            <label key={d.name} className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm ${already ? "opacity-50" : "hover:bg-neutral-50"}`}>
+              <input type="checkbox" disabled={already} checked={isOn(d)} className="accent-pink-600"
+                onChange={(e) => setPicked(e.target.checked ? [...picked, d] : picked.filter((p) => p.name !== d.name))} />
+              <span className="min-w-0 flex-1">
+                <span className="font-medium text-neutral-900">{d.name}</span>
+                <span className="ml-2 text-xs text-neutral-500">{drinkBlurb(d)}{already ? " · already on this menu" : ""}</span>
+              </span>
+            </label>
+          );
+        })}
+        {drinks.length > 0 && shown.length === 0 && (
+          <p className="p-2 text-xs text-neutral-500">Not in the list. Close this and use “+ Add item” to type it in.</p>
+        )}
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-neutral-600">{picked.length} picked</span>
+        <button disabled={!picked.length} onClick={() => onAdd(picked)}
+          className="rounded-lg bg-pink-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+          Add {picked.length || ""} drink{picked.length === 1 ? "" : "s"}
+        </button>
+      </div>
+    </Dialog>
+  );
+}
+
 function ItemEditor({
-  item, sections, sectionIndex, filters, known, restaurantId, onError, onChange, onMove, onRemove, onSection,
+  item, sections, sectionIndex, filters, known, lib, restaurantId, onError, onChange, onMove, onRemove, onSection,
 }: {
   item: DraftItem; sections: DraftSection[]; sectionIndex: number; filters: string[];
-  known: string[]; restaurantId: string; onError: (m: string) => void;
+  known: string[]; lib: { ingredients: LibIngredient[]; drinks: LibDrink[] }; restaurantId: string; onError: (m: string) => void;
   onChange: (fn: (i: DraftItem) => DraftItem) => void; onMove: (by: number) => void; onRemove: () => void; onSection: (to: number) => void;
 }) {
   const [open, setOpen] = useState(!item.name);
+  const [plating, setPlating] = useState(false);
   const set = (patch: Partial<DraftItem>) => onChange((i) => ({ ...i, ...patch }));
   const sized = item.variants.length > 0;
   const price = sized ? item.variants.map((v) => money(v.price_cents)).join(" / ") : money(item.price_cents) ?? "no price";
+  const bar = sections[sectionIndex]?.station === "bar";
+  const drink = bar ? lib.drinks.find((d) => d.name.toLowerCase() === item.name.trim().toLowerCase()) : undefined;
+  const pours = drink ? POURS[drink.category] : bar ? ["Shot", "Double", "Bottle", "Glass"] : [];
+  const needsPrice = item.price_unit !== "market" && (sized ? item.variants.some((v) => !v.price_cents) : item.price_cents === null);
 
   return (
     <div className={`rounded-lg bg-neutral-50 ${item.is_active ? "" : "opacity-50"}`}>
@@ -402,6 +524,8 @@ function ItemEditor({
         <span className="min-w-0 flex-1 truncate font-medium">{item.name || <i className="text-neutral-400">New item</i>}</span>
         {item.item_type === "special" && <span className="rounded bg-amber-100 px-1.5 text-[10px] font-bold text-amber-800">SPECIAL</span>}
         {!item.is_active && <span className="text-[10px] text-neutral-500">hidden</span>}
+        {!item.is_orderable && <span className="text-[10px] text-neutral-500">staff only</span>}
+        {needsPrice && item.name && <span className="rounded bg-red-50 px-1.5 text-[10px] font-semibold text-red-700">needs a price</span>}
         <span className="text-neutral-500">{price}</span>
       </button>
       {open && (
@@ -425,7 +549,18 @@ function ItemEditor({
               <button onClick={() => set({ variants: [{ name: "Small", price_cents: item.price_cents ?? 0, is_default: true }, { name: "Large", price_cents: item.price_cents ?? 0 }], price_cents: null })}
                 className="ml-auto text-xs text-pink-600">Use sizes instead</button>
             </div>
-          ) : (
+          ) : null}
+          {!sized && pours.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1 text-xs">
+              <span className="text-neutral-600">Sold as:</span>
+              {pours.map((p) => (
+                <button key={p} onClick={() => set({ variants: [{ name: p, price_cents: item.price_cents ?? 0, is_default: true }], price_cents: null })}
+                  className="rounded-full bg-white px-2 py-0.5 ring-1 ring-neutral-300">{p}</button>
+              ))}
+              <span className="text-neutral-500">(adds sizes; price each one)</span>
+            </div>
+          ) : null}
+          {!sized ? null : (
             <div className="space-y-1">
               {item.variants.map((v, vi) => (
                 <div key={v.id ?? vi} className="flex items-center gap-2">
@@ -435,7 +570,13 @@ function ItemEditor({
                   <button onClick={() => onChange((i) => { i.variants.splice(vi, 1); return i; })} className="text-neutral-400">✕</button>
                 </div>
               ))}
-              <button onClick={() => onChange((i) => { i.variants.push({ name: "", price_cents: 0 }); return i; })} className="text-xs text-pink-600">+ Add size</button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button onClick={() => onChange((i) => { i.variants.push({ name: "", price_cents: 0 }); return i; })} className="text-xs text-pink-600">+ Add size</button>
+                {pours.filter((p) => !item.variants.some((v) => v.name.toLowerCase() === p.toLowerCase())).map((p) => (
+                  <button key={p} onClick={() => onChange((i) => { i.variants.push({ name: p, price_cents: 0 }); return i; })}
+                    className="rounded-full bg-white px-2 py-0.5 text-xs ring-1 ring-neutral-300">+ {p}</button>
+                ))}
+              </div>
             </div>
           )}
 
@@ -443,10 +584,23 @@ function ItemEditor({
             placeholder="Description (optional: what's on it, how it's made)" className="w-full rounded border border-neutral-200 px-2 py-1.5" />
 
           <PhotoField images={item.images ?? []} restaurantId={restaurantId} onError={onError} onChange={(images) => set({ images })} />
+          {!bar && (
+            <button onClick={() => setPlating(true)} className="text-xs text-pink-700">
+              {(item.images ?? []).some((u) => u.includes("/standin/")) ? "Redo the stand-in photo" : "Make a stand-in photo from the library"}
+            </button>
+          )}
+          {plating && (
+            <PlateBuilder item={item} sectionNote={sections[sectionIndex]?.description} lib={lib.ingredients} onClose={() => setPlating(false)}
+              onSave={async (file) => {
+                const url = await uploadImage(restaurantId, "standin", file);
+                // a new stand-in replaces the old one; real photos stay first
+                onChange((i) => ({ ...i, images: [...(i.images ?? []).filter((u) => !u.includes("/standin/")), url] }));
+              }} />
+          )}
 
-          <ComesWithField list={item.comes_with ?? []} known={known} onChange={(comes_with) => set({ comes_with })} />
+          {!bar && <ComesWithField list={item.comes_with ?? []} known={known} lib={lib.ingredients} onChange={(comes_with) => set({ comes_with })} />}
 
-          <AddOnsField list={item.add_ons ?? []} onChange={(add_ons) => set({ add_ons })} />
+          {!bar && <AddOnsField list={item.add_ons ?? []} lib={lib.ingredients} onChange={(add_ons) => set({ add_ons })} />}
 
           {/* tags */}
           <div className="flex flex-wrap gap-1">
@@ -482,7 +636,7 @@ function ItemEditor({
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <Toggle on={item.is_active} onChange={(v) => set({ is_active: v })} label="Shown" />
-            <Toggle on={item.is_orderable} onChange={(v) => set({ is_orderable: v })} label="Orderable online" />
+            <Toggle on={item.is_orderable} onChange={(v) => set({ is_orderable: v })} label="Orderable online (staff can always ring it up)" />
             <select value={sectionIndex} onChange={(e) => onSection(Number(e.target.value))} className="rounded border border-neutral-200 px-1 py-1">
               {sections.map((s, i) => <option key={s.id} value={i}>{i === sectionIndex ? "In: " : "Move to: "}{s.name}</option>)}
             </select>
@@ -658,6 +812,7 @@ function PhotoField({ images, restaurantId, onError, onChange }: { images: strin
         <div key={u} className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element -- tenant photo */}
           <img src={u} alt="" className="h-14 w-14 rounded object-cover" />
+          {u.includes("/standin/") && <span className="absolute inset-x-0 bottom-0 rounded-b bg-black/60 text-center text-[8px] font-semibold text-white">Illustration</span>}
           <button onClick={() => onChange(images.filter((x) => x !== u))} aria-label="Remove photo"
             className="absolute -right-1 -top-1 h-5 w-5 rounded-full bg-black text-[10px] text-white">✕</button>
         </div>
@@ -668,7 +823,8 @@ function PhotoField({ images, restaurantId, onError, onChange }: { images: strin
           const f = e.target.files?.[0];
           if (!f) return;
           setBusy(true);
-          try { onChange([...images, await uploadImage(restaurantId, "items", f)]); }
+          // a real photo goes ahead of any stand-in, so it becomes the one customers see
+          try { const url = await uploadImage(restaurantId, "items", f); onChange([...images.filter((u) => !u.includes("/standin/")), url, ...images.filter((u) => u.includes("/standin/"))]); }
           catch (err) { onError(err instanceof Error ? err.message : String(err)); }
           finally { setBusy(false); }
         }} />
@@ -678,8 +834,10 @@ function PhotoField({ images, restaurantId, onError, onChange }: { images: strin
 }
 
 /** Ingredients the item comes with. Customers get a checkbox for each and can uncheck what they don't want. */
-function ComesWithField({ list, known, onChange }: { list: string[]; known: string[]; onChange: (v: string[]) => void }) {
+function ComesWithField({ list, known, lib, onChange }: { list: string[]; known: string[]; lib: LibIngredient[]; onChange: (v: string[]) => void }) {
   const [text, setText] = useState("");
+  const fromLib = searchIngredients(lib, text, [...list, ...known], 8, INGREDIENT_KINDS);
+  const allergens = likelyAllergens(lib, list);
   const add = (raw: string) => {
     const names = raw.split(",").map((x) => x.trim()).filter(Boolean)
       .map((x) => x.charAt(0).toUpperCase() + x.slice(1))
@@ -703,25 +861,39 @@ function ComesWithField({ list, known, onChange }: { list: string[]; known: stri
           onBlur={() => text.trim() && add(text)}
           className="min-w-[8rem] flex-1 px-1 py-0.5 text-xs outline-none" />
       </div>
-      {suggestions.length > 0 && (
+      {(suggestions.length > 0 || fromLib.length > 0) && (
         <div className="mt-1 flex flex-wrap gap-1">
           {suggestions.map((k) => (
-            <button key={k} onClick={() => onChange([...list, k])} className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-600">+ {k}</button>
+            <button key={k} onClick={() => { onChange([...list, k]); setText(""); }} className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-700">+ {k}</button>
+          ))}
+          {fromLib.map((k) => (
+            <button key={k.name} onClick={() => { onChange([...list, k.name]); setText(""); }} title={KIND_LABEL[k.kind]}
+              className="rounded-full bg-pink-50 px-2 py-0.5 text-[11px] text-pink-800 ring-1 ring-pink-200">
+              + {k.name} <span className="text-pink-600/70">{KIND_LABEL[k.kind].toLowerCase()}</span>
+            </button>
           ))}
         </div>
+      )}
+      {allergens.length > 0 && (
+        <p className="mt-1.5 text-[11px] text-neutral-600">
+          <b>Usually contains</b> {allergens.map((a) => `${ALLERGEN_LABEL[a.allergen] ?? a.allergen} (${a.from.join(", ")})`).join("; ")}.
+          {" "}Check your own recipes.
+        </p>
       )}
     </div>
   );
 }
 
-function AddOnsField({ list, onChange }: { list: { name: string; price_cents: number }[]; onChange: (v: { name: string; price_cents: number }[]) => void }) {
+function AddOnsField({ list, lib, onChange }: { list: { name: string; price_cents: number }[]; lib: LibIngredient[]; onChange: (v: { name: string; price_cents: number }[]) => void }) {
+  const listId = `addons-${useId().replace(/:/g, "")}`;
   return (
     <div className="rounded border border-neutral-200 bg-white p-2">
+      <datalist id={listId}>{lib.map((i) => <option key={i.name} value={i.name} />)}</datalist>
       <div className="mb-1 text-xs font-semibold">Add-ons <span className="font-normal text-neutral-500">(paid extras like bacon or extra cheese)</span></div>
       {list.map((a, i) => (
         <div key={i} className="mb-1 flex items-center gap-2">
           <input value={a.name} onChange={(e) => onChange(list.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))}
-            placeholder="Bacon" className="min-w-0 flex-1 rounded border border-neutral-200 px-2 py-1 text-xs" />
+            placeholder="Bacon" list={listId} className="min-w-0 flex-1 rounded border border-neutral-200 px-2 py-1 text-xs" />
           <PriceInput cents={a.price_cents} onChange={(c) => onChange(list.map((x, k) => (k === i ? { ...x, price_cents: c ?? 0 } : x)))} />
           <button onClick={() => onChange(list.filter((_, k) => k !== i))} className="text-neutral-400" aria-label="Remove add-on">✕</button>
         </div>

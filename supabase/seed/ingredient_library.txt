@@ -1,0 +1,377 @@
+# sendu.menu shared ingredient library: seed list.
+# Format:  name | kind | allergens | contains (hidden ingredients) | diet | aliases
+#   allergens: the FDA's nine major allergens: milk egg fish shellfish tree_nut peanut wheat soy sesame
+#   contains:  ingredients hidden inside (for "hold the onions" style filters): onion garlic pork beef chicken
+#              alcohol honey gluten dairy nightshade mustard celery corn coconut mushroom pepper chili
+#   diet:      vegan | vegetarian | (blank = contains meat or fish)
+# Values are TYPICAL recipes. Restaurants confirm their own; the builder says so.
+# Drawn from the menus reviewed for sendu.menu (On The Rox, Brooklyn Pizza, Brewskies, The Bearded Hobo,
+# Pizza Palace, El Nopal, St. Elmo, Le Moo, Reed's Place, Slippery Noodle, Repeal, Bourré Bonne, Malone's)
+# plus common US restaurant staples.
+
+## proteins
+Bacon | protein | | pork | | applewood bacon, smoked bacon, bacon bits
+Canadian Bacon | protein | | pork | | back bacon
+Ham | protein | | pork | | country ham, smoked ham
+Pepperoni | protein | | pork, beef, garlic, chili | |
+Italian Sausage | protein | | pork, garlic | | sausage, sweet italian sausage
+Spicy Italian Sausage | protein | | pork, garlic, chili | | hot italian sausage
+Breakfast Sausage | protein | | pork | | sausage patty, sausage links
+Chorizo | protein | | pork, garlic, chili | | pork chorizo
+Salami | protein | | pork, garlic | | genoa salami
+Capicola | protein | | pork | | capocollo, cappy
+Prosciutto | protein | | pork | |
+Pulled Pork | protein | | pork, onion, garlic | | bbq pulled pork, carnitas-style pork
+Carnitas | protein | | pork, onion, garlic | |
+Al Pastor | protein | | pork, chili, onion, garlic | | pastor
+Pork Belly | protein | | pork | |
+Pork Chop | protein | | pork | | bone-in pork chop
+Pork Tenderloin | protein | wheat, egg | pork | | breaded tenderloin, tenderloin
+Ground Beef | protein | | beef | | hamburger, taco beef, seasoned ground beef
+Beef Patty | protein | | beef | | burger patty, hamburger patty, smash patty
+Shredded Beef | protein | | beef, onion, garlic | |
+Steak | protein | | beef | | grilled steak, steak strips
+Sirloin | protein | | beef | | top sirloin, steak tips
+Ribeye | protein | | beef | | rib eye
+Filet Mignon | protein | | beef | | filet, tenderloin steak
+New York Strip | protein | | beef | | ny strip, strip steak, kansas city strip
+Prime Rib | protein | | beef | |
+Roast Beef | protein | | beef | |
+Brisket | protein | | beef | | smoked brisket
+Birria | protein | | beef, chili, onion, garlic | | birria beef
+Beef Tongue | protein | | beef | | lengua
+Corned Beef | protein | | beef | |
+Philly Steak | protein | | beef | | shaved steak, cheesesteak meat
+Meatballs | protein | wheat, egg, milk | beef, pork, garlic, onion | |
+Grilled Chicken | protein | | chicken | | chicken breast, grilled chicken breast
+Fried Chicken | protein | wheat, egg, milk | chicken | | breaded chicken, crispy chicken
+Chicken Tenders | protein | wheat, egg | chicken | | chicken strips, chicken fingers
+Shredded Chicken | protein | | chicken | | pulled chicken
+Buffalo Chicken | protein | milk | chicken, chili, garlic | |
+Nashville Hot Chicken | protein | wheat, egg | chicken, chili, garlic | |
+Chicken Wings | protein | | chicken | | wings, bone-in wings
+Boneless Wings | protein | wheat | chicken | |
+Turkey | protein | | | | sliced turkey, smoked turkey, turkey breast
+Lamb | protein | | | | ground lamb, rack of lamb
+Shrimp | protein | shellfish | | | grilled shrimp
+Fried Shrimp | protein | shellfish, wheat, egg | | | breaded shrimp, popcorn shrimp
+Crab | protein | shellfish | | | crab meat, lump crab
+Imitation Crab | protein | fish, wheat, egg | | | krab, krabmeat, surimi
+Lobster | protein | shellfish | | | whole lobster
+Scallops | protein | shellfish | | | sea scallops
+Mussels | protein | shellfish | | |
+Oysters | protein | shellfish | | |
+Salmon | protein | fish | | | grilled salmon
+Tilapia | protein | fish | | |
+Cod | protein | fish | | |
+Catfish | protein | fish | | |
+Tuna | protein | fish | | | ahi tuna
+Anchovies | protein | fish | | |
+Egg | protein | egg | | vegetarian | fried egg, eggs
+Hard Boiled Egg | protein | egg | | vegetarian | boiled egg
+Tofu | protein | soy | | vegan |
+Beyond Patty | protein | | | vegan | plant-based patty, beyond burger, veggie patty
+Black Bean Patty | protein | wheat | onion, garlic | vegan | black bean burger
+Refried Beans | protein | | pork, onion, garlic | | frijoles
+Black Beans | protein | | onion, garlic | vegan |
+Pinto Beans | protein | | onion | vegan |
+
+## cheese
+American Cheese | cheese | milk | | vegetarian | american
+Cheddar | cheese | milk | | vegetarian | cheddar cheese, sharp cheddar, shredded cheddar
+White Cheddar | cheese | milk | | vegetarian |
+Mozzarella | cheese | milk | | vegetarian | mozzarella cheese, fresh mozzarella
+Provolone | cheese | milk | | vegetarian |
+Swiss | cheese | milk | | vegetarian | swiss cheese
+Pepper Jack | cheese | milk | chili | vegetarian | pepperjack, pepper jack cheese
+Monterey Jack | cheese | milk | | vegetarian | jack cheese
+Colby Jack | cheese | milk | | vegetarian |
+Parmesan | cheese | milk | | | parm, parmigiano, grated parmesan
+Blue Cheese | cheese | milk | | vegetarian | bleu cheese, gorgonzola, blue cheese crumbles
+Feta | cheese | milk | | vegetarian |
+Goat Cheese | cheese | milk | | vegetarian | chevre
+Ricotta | cheese | milk | | vegetarian |
+Cream Cheese | cheese | milk | | vegetarian |
+Queso Fresco | cheese | milk | | vegetarian |
+Cotija | cheese | milk | | vegetarian |
+Panela | cheese | milk | | vegetarian | queso panela
+Gruyère | cheese | milk | | | gruyere
+Brie | cheese | milk | | vegetarian |
+Vegan Cheese | cheese | | | vegan | dairy-free cheese
+Cheese Curds | cheese | milk | | vegetarian | wisconsin cheese curds
+
+## produce
+Lettuce | produce | | | vegan | shredded lettuce, iceberg
+Romaine | produce | | | vegan | romaine lettuce
+Mixed Greens | produce | | | vegan | spring mix
+Spinach | produce | | | vegan | fresh spinach
+Arugula | produce | | | vegan |
+Cabbage | produce | | | vegan | shredded cabbage, pickled cabbage
+Tomato | produce | | nightshade | vegan | tomatoes, sliced tomato, diced tomatoes
+Onion | produce | | onion | vegan | onions, white onion, raw onion
+Red Onion | produce | | onion | vegan |
+Grilled Onions | produce | | onion | vegan | sautéed onions, caramelized onions
+Green Onion | produce | | onion | vegan | scallions
+Pickled Red Onion | produce | | onion | vegan | pickled onions
+Shallots | produce | | onion | vegan |
+Garlic | produce | | garlic | vegan | roasted garlic
+Green Peppers | produce | | nightshade, pepper | vegan | bell peppers, green bell pepper
+Red Peppers | produce | | nightshade, pepper | vegan | red bell pepper, roasted red peppers
+Onions & Peppers | produce | | onion, nightshade, pepper | vegan | peppers & onions, fajita vegetables
+Jalapeños | produce | | nightshade, chili | vegan | jalapenos, sliced jalapeños, pickled jalapeños
+Banana Peppers | produce | | nightshade, pepper | vegan |
+Poblano | produce | | nightshade, chili | vegan | poblano peppers
+Mushrooms | produce | | mushroom | vegan | sautéed mushrooms, button mushrooms
+Black Olives | produce | | | vegan | olives
+Green Olives | produce | | | vegan |
+Pickles | produce | | | vegan | dill pickles, pickle chips
+Bread & Butter Pickles | produce | | | vegan | sweet pickles
+Pineapple | produce | | | vegan |
+Avocado | produce | | | vegan | sliced avocado
+Cucumber | produce | | | vegan |
+Carrots | produce | | | vegan | shredded carrots
+Celery | produce | | celery | vegan |
+Broccoli | produce | | | vegan | steamed broccoli
+Cauliflower | produce | | | vegan |
+Zucchini | produce | | | vegan |
+Corn | produce | | corn | vegan | sweet corn
+Asparagus | produce | | | vegan | grilled asparagus
+Green Beans | produce | | | vegan |
+Cilantro | produce | | | vegan |
+Basil | produce | | | vegan | fresh basil
+Lime | produce | | | vegan | lime wedge
+Lemon | produce | | | vegan | lemon wedge
+Pico de Gallo | produce | | onion, nightshade, chili | vegan | pico
+Blackberries | produce | | | vegan |
+Strawberries | produce | | | vegan |
+Cranberries | produce | | | vegan | dried cranberries
+Apple | produce | | | vegan | apples
+
+## breads, crusts and shells
+Hamburger Bun | bread | wheat, sesame, soy | | vegan | bun, sesame bun
+Brioche Bun | bread | wheat, egg, milk | | vegetarian | brioche
+Pretzel Bun | bread | wheat | | vegan |
+Hoagie Roll | bread | wheat | | vegan | hoagie, sub roll, 6 inch hoagie
+Texas Toast | bread | wheat, milk | garlic | vegetarian |
+Sourdough | bread | wheat | | vegan |
+Rye | bread | wheat | | vegan | rye bread, marble rye
+Wheat Bread | bread | wheat | | vegan | whole wheat
+White Bread | bread | wheat | | vegan |
+Gluten-Free Bun | bread | egg | | vegetarian | gf bun
+Flour Tortilla | bread | wheat | | vegan | tortilla, wrap
+Corn Tortilla | bread | | corn | vegan |
+Hard Taco Shell | bread | | corn | vegan | crunchy shell
+Tortilla Chips | bread | | corn | vegan | chips, nacho chips
+Croutons | bread | wheat | garlic | vegan |
+Pizza Crust | crust | wheat | | vegan | hand-tossed, regular crust
+Thin Crust | crust | wheat | | vegan |
+Cauliflower Crust | crust | egg, milk | | vegetarian | gluten-free crust, gf crust
+Breadsticks | bread | wheat, milk | garlic | vegetarian |
+Garlic Bread | bread | wheat, milk | garlic | vegetarian |
+
+## sauces
+Marinara | sauce | | onion, garlic, nightshade | vegan | red sauce, pizza sauce
+Alfredo | sauce | milk, wheat | garlic | vegetarian | white sauce, alfredo sauce
+Garlic Parmesan | sauce | milk | garlic | | garlic parm
+Garlic Butter | sauce | milk | garlic | vegetarian |
+Pesto | sauce | milk, tree_nut | garlic | | basil pesto
+Vodka Sauce | sauce | milk | alcohol, onion, garlic, nightshade | vegetarian |
+BBQ Sauce | sauce | | onion, garlic | vegan | bbq, barbecue sauce, sweet bbq
+Hot BBQ | sauce | | onion, garlic, chili | vegan |
+Carolina Gold | sauce | | mustard, onion, garlic | vegan | mustard bbq
+Buffalo | sauce | milk | garlic, chili | vegetarian | buffalo sauce, mild buffalo
+Spicy Buffalo | sauce | milk | garlic, chili | vegetarian | hot buffalo
+Nashville Hot | sauce | | chili, garlic | vegan |
+Mango Habanero | sauce | | chili, onion, garlic | vegan |
+Sweet Chili | sauce | | chili, garlic | vegan | sweet thai chili
+Teriyaki | sauce | soy, wheat | garlic | vegan | sweet teriyaki
+Honey Garlic | sauce | soy, wheat | honey, garlic | vegetarian |
+Hot Honey | sauce | | honey, chili | vegetarian | mike's hot honey
+Bourbon Glaze | sauce | soy | alcohol, garlic | vegan | bourbon sauce, sriracha bourbon, kickin bourbon
+Lemon Pepper | sauce | milk | | vegetarian | lemon pepper dry rub
+Jerk | sauce | | chili, onion, garlic | vegan | jamaican jerk
+Cajun | seasoning | | chili, garlic, onion | vegan | cajun dry rub, blackened
+Enchilada Sauce | sauce | | chili, onion, garlic | vegan | red enchilada sauce
+Salsa Verde | sauce | | onion, garlic, chili | vegan | green sauce, tomatillo sauce
+Ranchero Sauce | sauce | | onion, garlic, nightshade, chili | vegan | ranchera
+Mole | sauce | peanut, tree_nut, sesame | chili, onion, garlic | vegan | mole sauce
+Chipotle Mayo | sauce | egg | chili, garlic | vegetarian | chipotle aioli, chipotle sauce
+Spicy Aioli | sauce | egg | chili, garlic | vegetarian | sriracha aioli, spicy mayo
+Garlic Aioli | sauce | egg | garlic | vegetarian | aioli, roasted garlic mayo
+Remoulade | sauce | egg | mustard, onion, garlic | vegetarian |
+Tartar Sauce | sauce | egg | onion | vegetarian | tartar
+Cocktail Sauce | sauce | | | vegan |
+Hollandaise | sauce | egg, milk | | vegetarian |
+Béarnaise | sauce | egg, milk | onion | vegetarian | bearnaise
+Au Jus | sauce | soy | beef, onion, garlic | | jus
+Brown Gravy | sauce | wheat, soy | beef, onion | | gravy
+Sausage Gravy | sauce | wheat, milk | pork | | country gravy, white gravy
+Cheese Sauce | sauce | milk | | vegetarian | nacho cheese, queso, white queso, cheese dip
+Beer Cheese | sauce | milk, wheat | alcohol, garlic | vegetarian |
+Steak Butter | sauce | milk | garlic | vegetarian | compound butter
+Chimichurri | sauce | | garlic, onion | vegan |
+Peppercorn Sauce | sauce | milk | alcohol, onion | vegetarian | au poivre
+Mushroom Sauce | sauce | milk | mushroom, onion, garlic | vegetarian | diane sauce
+Veal Demi-Glace | sauce | | beef, onion | | demi glace
+Sriracha | sauce | | chili, garlic | vegan |
+Hot Sauce | sauce | | chili | vegan | texas pete, frank's
+Sweet & Sour | sauce | | | vegan | sweet and sour
+Hoisin | sauce | soy, wheat, sesame | garlic | vegan |
+Peanut Sauce | sauce | peanut, soy | garlic | vegan |
+Tzatziki | sauce | milk | garlic | vegetarian |
+
+## dressings
+Ranch | dressing | milk, egg | onion, garlic | vegetarian | buttermilk ranch, house ranch
+Blue Cheese Dressing | dressing | milk, egg | onion, garlic | vegetarian | bleu cheese dressing, gorgonzola dressing
+Thousand Island | dressing | egg | onion | vegetarian |
+Italian | dressing | | garlic, onion | vegan | italian dressing, zesty italian
+Caesar | dressing | egg, milk, fish | garlic | | caesar dressing
+Honey Mustard | dressing | egg | honey, mustard | vegetarian |
+French | dressing | | onion | vegan | french dressing
+Honey French | dressing | | honey, onion | vegetarian |
+Balsamic Vinaigrette | dressing | | garlic | vegan | balsamic
+Raspberry Vinaigrette | dressing | | | vegan |
+Red Wine Vinaigrette | dressing | | garlic | vegan |
+Oil & Vinegar | dressing | | | vegan |
+Poppyseed | dressing | egg | onion | vegetarian | poppy seed dressing
+Catalina | dressing | | onion | vegan |
+
+## condiments
+Ketchup | condiment | | onion | vegan | catsup
+Mustard | condiment | | mustard | vegan | yellow mustard
+Spicy Brown Mustard | condiment | | mustard | vegan | deli mustard
+Dijon Mustard | condiment | | mustard, alcohol | vegan | dijon
+Mayo | condiment | egg | | vegetarian | mayonnaise
+Relish | condiment | | | vegan | sweet relish
+Horseradish | condiment | egg | | vegetarian | horseradish sauce, horsey sauce
+Sour Cream | condiment | milk | | vegetarian |
+Guacamole | condiment | | onion, garlic, chili | vegan | guac
+Salsa | condiment | | onion, garlic, nightshade, chili | vegan | mild salsa, hot salsa
+Malt Vinegar | condiment | wheat | | vegan |
+Butter | condiment | milk | | vegetarian |
+Honey | condiment | | honey | vegetarian |
+Maple Syrup | condiment | | | vegan | syrup
+Jam | condiment | | | vegan | jelly, preserves
+Bacon Jam | condiment | | pork, onion | |
+Hummus | condiment | sesame | garlic | vegan |
+
+## seasonings and toppings
+Salt & Pepper | seasoning | | | vegan |
+Garlic Salt | seasoning | | garlic | vegan |
+Onion Powder | seasoning | | onion | vegan |
+Seasoned Salt | seasoning | | onion, garlic | vegan | lawry's
+Taco Seasoning | seasoning | | chili, onion, garlic | vegan |
+Old Bay | seasoning | | celery, chili | vegan |
+Everything Seasoning | seasoning | sesame | onion, garlic | vegan | everything bagel seasoning
+Fried Onion Strings | topping | wheat | onion | vegan | onion straws, crispy onions
+Bacon Bits | topping | | pork | |
+Candied Walnuts | topping | tree_nut | | vegetarian |
+Pecans | topping | tree_nut | | vegan | toasted pecans
+Sunflower Seeds | topping | | | vegan |
+Sesame Seeds | topping | sesame | | vegan |
+Whipped Cream | topping | milk | | vegetarian |
+Chocolate Sauce | topping | milk, soy | | vegetarian | chocolate syrup, fudge
+Caramel | topping | milk | | vegetarian | caramel sauce
+Cinnamon Sugar | topping | | | vegan |
+Powdered Sugar | topping | | | vegan |
+
+## sides
+French Fries | side | | | vegan | fries, fresh cut fries, shoestring fries
+Seasoned Fries | side | | onion, garlic | vegan |
+Crinkle Fries | side | | | vegan |
+Waffle Fries | side | | | vegan |
+Sweet Potato Fries | side | | | vegan |
+Tater Tots | side | | | vegan | tots, tater kegs
+Onion Rings | side | wheat, milk, egg | onion | vegetarian |
+Potato Chips | side | | | vegan | chips, kettle chips
+Wavy Chips | side | | | vegan | wavy potato chips
+Baked Potato | side | | | vegan |
+Loaded Baked Potato | side | milk | pork, onion | |
+Mashed Potatoes | side | milk | | vegetarian |
+Home Fries | side | | onion | vegan | breakfast potatoes
+Hash Browns | side | | | vegan |
+Coleslaw | side | egg | onion | vegetarian | slaw
+Potato Salad | side | egg | onion, mustard, celery | vegetarian |
+Macaroni & Cheese | side | milk, wheat | | vegetarian | mac & cheese, mac n cheese
+Side Salad | side | | | vegan | house salad, dinner salad, tossed salad
+Caesar Salad | side | milk, egg, fish, wheat | garlic | | side caesar
+Steamed Vegetables | side | | | vegan | california vegetables, vegetable medley
+Rice | side | | onion, garlic, nightshade | vegan | mexican rice, spanish rice
+White Rice | side | | | vegan | steamed rice
+Applesauce | side | | | vegan |
+Fruit Cup | side | | | vegan | fresh fruit
+Cottage Cheese | side | milk | | vegetarian |
+Fried Pickles | side | wheat, egg | | vegetarian |
+Mozzarella Sticks | side | milk, wheat, egg | garlic | vegetarian | cheese sticks
+Breaded Mushrooms | side | wheat, egg, milk | mushroom | vegetarian | fried mushrooms
+Fried Green Beans | side | wheat, egg | onion | vegetarian |
+Collard Greens | side | | pork, onion | |
+Grits | side | milk | corn | vegetarian | cheese grits
+Elote | side | milk, egg | corn, chili | vegetarian | mexican street corn
+
+## more fish and seafood
+Walleye | protein | fish | | | 
+Lake Perch | protein | fish | | | perch, yellow perch
+Bluegill | protein | fish | | | 
+Halibut | protein | fish | | | 
+Mahi Mahi | protein | fish | | | mahi, dorado
+Grouper | protein | fish | | | 
+Swordfish | protein | fish | | | 
+Chilean Sea Bass | protein | fish | | | sea bass, patagonian toothfish
+Red Snapper | protein | fish | | | snapper
+Rainbow Trout | protein | fish | | | trout
+Haddock | protein | fish | | | 
+Pollock | protein | fish | | | alaskan pollock
+Whitefish | protein | fish | | | lake whitefish
+Orange Roughy | protein | fish | | | 
+Branzino | protein | fish | | | european sea bass
+Arctic Char | protein | fish | | | 
+Yellowfin Tuna | protein | fish | | | ahi, yellowfin
+Smoked Salmon | protein | fish | | | lox, nova
+Fish Fillet | protein | fish | | | white fish fillet, fried fish
+Snow Crab Legs | protein | shellfish | | | snow crab, crab legs
+King Crab Legs | protein | shellfish | | | king crab, alaskan king crab
+Crab Cake | protein | shellfish, wheat, egg | onion | | crab cakes
+Crawfish | protein | shellfish | | | crayfish, crawdads
+Clams | protein | shellfish | | | littleneck clams
+Calamari | protein | shellfish, wheat | | | fried calamari, squid
+Octopus | protein | shellfish | | | 
+Jumbo Shrimp | protein | shellfish | | | prawns, colossal shrimp
+Coconut Shrimp | protein | shellfish, wheat, egg | coconut | | 
+Lobster Tail | protein | shellfish | | | cold water lobster tail
+
+## more steak and beef cuts
+Porterhouse | protein | | beef | | porterhouse steak
+T-Bone | protein | | beef | | t-bone steak
+Tomahawk Ribeye | protein | | beef | | tomahawk, tomahawk steak
+Cowboy Ribeye | protein | | beef | | bone-in ribeye, cowboy cut
+Bone-In Strip | protein | | beef | | bone-in ny strip, bone-in kc strip
+Bone-In Filet | protein | | beef | | 
+Flat Iron | protein | | beef | | flat iron steak
+Skirt Steak | protein | | beef | | outside skirt
+Flank Steak | protein | | beef | | 
+Hanger Steak | protein | | beef | | onglet
+Tri-Tip | protein | | beef | | 
+Chuck Eye | protein | | beef | | chuck eye steak
+Denver Steak | protein | | beef | | 
+Picanha | protein | | beef | | top sirloin cap, coulotte
+Delmonico | protein | | beef | | 
+Chateaubriand | protein | | beef | | 
+Wagyu | protein | | beef | | american wagyu, wagyu beef
+A5 Wagyu | protein | | beef | | japanese wagyu
+Dry-Aged Ribeye | protein | | beef | | dry aged ribeye
+Short Rib | protein | | beef | | braised short rib, beef short ribs
+Beef Tips | protein | | beef | | sirloin tips
+Chopped Steak | protein | | beef, onion | | hamburger steak, salisbury steak
+Country Fried Steak | protein | wheat, egg, milk | beef | | chicken fried steak
+Veal Chop | protein | | | | 
+Lamb Chops | protein | | | | lamb lollipops, rack of lamb
+Pork Ribs | protein | | pork | | baby back ribs, st. louis ribs, spare ribs
+Smoked Sausage | protein | | pork, garlic | | kielbasa, polish sausage
+Bratwurst | protein | | pork | | brat
+Hot Dog | protein | | beef, pork, garlic | | frank, all-beef hot dog
+Bison | protein | | | | bison burger, buffalo meat
+Duck Breast | protein | | | | duck
+Quail | protein | | | | 
+Chicken Thighs | protein | | chicken | | boneless thigh
+Half Chicken | protein | | chicken | | rotisserie chicken
