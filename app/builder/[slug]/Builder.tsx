@@ -7,6 +7,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { MenuView } from "@/components/menu/MenuView";
 import { PrintMenu } from "@/components/menu/PrintMenu";
+import { MenusEditor } from "./MenusEditor";
 import { themesFor } from "@/lib/themes";
 import { ThemePicker } from "@/components/menu/ThemePicker";
 import { ThemeCustomizer } from "@/components/menu/ThemeCustomizer";
@@ -46,7 +47,8 @@ export function Builder({ slug }: { slug: string }) {
   const [doc, setDocState] = useState<DraftDoc | null>(null);
   const [save, setSave] = useState<Save>("saved");
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<"menu" | "look">("menu");
+  const [tab, setTab] = useState<"menu" | "menus" | "look">("menu");
+  const [previewMenu, setPreviewMenu] = useState<string | undefined>(undefined);
   const [mode, setMode] = useState<Mode>("phone");
   const [day, setDay] = useState(() => new Date().getDay());
   const [publishing, setPublishing] = useState(false);
@@ -186,15 +188,17 @@ export function Builder({ slug }: { slug: string }) {
         {/* editor */}
         <aside className="flex w-[440px] shrink-0 flex-col border-r border-neutral-200 bg-white">
           <div className="flex border-b border-neutral-200">
-            {(["menu", "look"] as const).map((t) => (
+            {(["menu", "menus", "look"] as const).map((t) => (
               <button key={t} onClick={() => setTab(t)}
                 className={`flex-1 py-3 text-sm font-semibold ${tab === t ? "border-b-2 border-pink-600 text-pink-600" : "text-neutral-500"}`}>
-                {t === "menu" ? "Menu" : "Look & print"}
+                {t === "menu" ? "Items" : t === "menus" ? "Menus" : "Look & print"}
               </button>
             ))}
           </div>
           <div className="flex-1 overflow-y-auto p-3">
-            {tab === "menu" ? <MenuEditor doc={doc} setDoc={setDoc} restaurantId={info.restaurant_id} onError={setError} /> : <LookEditor doc={doc} setDoc={setDoc} restaurantId={info.restaurant_id} onError={setError} />}
+            {tab === "menu" ? <MenuEditor doc={doc} setDoc={setDoc} restaurantId={info.restaurant_id} onError={setError} />
+              : tab === "menus" ? <MenusEditor doc={doc} setDoc={setDoc} />
+              : <LookEditor doc={doc} setDoc={setDoc} restaurantId={info.restaurant_id} onError={setError} />}
           </div>
         </aside>
 
@@ -208,6 +212,15 @@ export function Builder({ slug }: { slug: string }) {
                 {m === "print" ? "Printed menu" : m}
               </button>
             ))}
+            {(doc.layout.menus?.length ?? 0) > 1 && (
+              <label className="ml-3 flex items-center gap-2 text-neutral-500">
+                menu
+                <select value={previewMenu ?? ""} onChange={(e) => setPreviewMenu(e.target.value || undefined)} className="rounded-lg border border-neutral-200 px-2 py-1">
+                  <option value="">{mode === "print" ? "the one set to print" : "whichever is on now"}</option>
+                  {doc.layout.menus!.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select>
+              </label>
+            )}
             {mode !== "print" && (
               <label className="ml-3 flex items-center gap-2 text-neutral-500">
                 as on
@@ -228,15 +241,15 @@ export function Builder({ slug }: { slug: string }) {
           <div className="flex-1 overflow-auto bg-neutral-200 p-6">
             {mode === "phone" && (
               <div className="mx-auto h-[780px] w-[390px] overflow-y-auto rounded-[36px] border-[10px] border-neutral-900 shadow-2xl">
-                <MenuView model={model} day={day} compact />
+                <MenuView model={model} day={day} compact menuId={previewMenu} />
               </div>
             )}
             {mode === "desktop" && (
               <div className="mx-auto max-w-6xl overflow-hidden rounded-xl shadow-2xl">
-                <MenuView model={model} day={day} />
+                <MenuView model={model} day={day} menuId={previewMenu} />
               </div>
             )}
-            {mode === "print" && <PrintMenu model={model} scale={0.62} />}
+            {mode === "print" && <PrintMenu model={model} scale={0.62} menuId={previewMenu} />}
           </div>
         </section>
       </div>
@@ -399,8 +412,16 @@ function ItemEditor({
           {!sized ? (
             <div className="flex items-center gap-2">
               <PriceInput cents={item.price_cents} onChange={(c) => set({ price_cents: c })} />
-              <input value={item.price_unit ?? ""} onChange={(e) => set({ price_unit: e.target.value || null })} placeholder="unit (each)"
-                className="w-24 rounded border border-neutral-200 px-2 py-1.5" />
+              {item.price_unit === "market" ? (
+                <span className="text-xs text-neutral-500">{item.price_cents === null ? "Shows “Market Price”" : "Today’s price"}</span>
+              ) : (
+                <input value={item.price_unit ?? ""} onChange={(e) => set({ price_unit: e.target.value || null })} placeholder="unit (each)"
+                  className="w-24 rounded border border-neutral-200 px-2 py-1.5" />
+              )}
+              <label className="flex items-center gap-1 text-xs text-neutral-600" title="The price changes daily. Leave the price empty to show “Market Price”; set today’s price to take online orders.">
+                <input type="checkbox" checked={item.price_unit === "market"} onChange={(e) => set({ price_unit: e.target.checked ? "market" : null })} />
+                Market price
+              </label>
               <button onClick={() => set({ variants: [{ name: "Small", price_cents: item.price_cents ?? 0, is_default: true }, { name: "Large", price_cents: item.price_cents ?? 0 }], price_cents: null })}
                 className="ml-auto text-xs text-pink-600">Use sizes instead</button>
             </div>
@@ -612,6 +633,15 @@ export function LookEditor({ doc, setDoc, restaurantId, onError }: { doc: DraftD
             </button>
           ))}
         </div>
+        {(L.menus?.length ?? 0) > 1 && (
+          <label className="mt-2 flex items-center gap-2 text-xs">
+            Menu to print
+            <select value={L.print?.menu ?? L.menus![0].id} onChange={(e) => setL((l) => ({ ...l, print: { ...l.print, menu: e.target.value } }))}
+              className="rounded border border-neutral-200 px-2 py-1">
+              {L.menus!.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+          </label>
+        )}
         <input value={L.print?.footer ?? ""} onChange={(e) => setL((l) => ({ ...l, print: { ...l.print, footer: e.target.value || undefined } }))}
           placeholder="Footer line on the printed menu" className="mt-2 w-full rounded border border-neutral-200 px-2 py-1.5" />
       </div>

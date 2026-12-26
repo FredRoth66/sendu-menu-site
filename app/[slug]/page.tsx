@@ -29,5 +29,6 @@ export default async function RestaurantOrderingPage({
   // Free tier / no online ordering yet: the live menu, view only, in the owner's chosen layout.
   if (!menu.restaurant.ordering_enabled) return <PublicMenuPage menu={menu} heroInfo={await heroInfoFor(slug)} />;
 
-  return <OrderingApp slug={slug} initialMenu={menu} />;
+  // Ordering on: the same themed menu, with ordering on each item's page.
+  return <OrderingApp slug={slug} initialMenu={menu} heroInfo={await heroInfoFor(slug)} />;
 }

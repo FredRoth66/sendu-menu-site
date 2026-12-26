@@ -12,18 +12,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* The site is designed light-only. Without this, phones in dark mode turned text near-white on white forms. */
+:root { color-scheme: light; }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── reveal animations (fine dining templates) ─────────────── */
+[data-reveal-root] [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 1.1s ease, transform 1.1s ease; }
+[data-reveal-root] [data-reveal][data-shown] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { [data-reveal-root] [data-reveal] { opacity: 1; transform: none; transition: none; } }
+@media print { [data-reveal-root] [data-reveal] { opacity: 1 !important; transform: none !important; } }
 
 /* ── printed menus (sendu.menu) ─────────────────────────── */
 @media print {

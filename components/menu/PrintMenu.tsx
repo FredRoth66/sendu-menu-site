@@ -5,7 +5,8 @@
 // (down to a readable minimum), then warns instead of cutting anything off.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { menuFontVars } from "@/lib/fonts";
-import { cardStyle, headingStyle, themeFor, type ThemeTokens } from "@/lib/themes";
+import { cardStyle, headingStyle, itemNameStyle, lightness, themeFor, type ThemeTokens } from "@/lib/themes";
+import { withMenu } from "@/lib/menus";
 import { DAY_NAMES, heroFor, type MenuViewModel, type ViewSection } from "@/lib/menu-view";
 import { DefaultSign } from "./MenuView";
 
@@ -19,6 +20,9 @@ const weight = (s: ViewSection) =>
   s.notes.reduce((n, o) => n + lines(`${o.name}: ${o.choices}`), 0) +
   s.items.reduce((n, i) => n + 1.3 + lines(i.description) * 0.85 + (i.variants.length ? 0.9 : 0) +
     i.options.reduce((k, o) => k + lines(`${o.name}: ${o.choices}`) * 0.8, 0), 0);
+
+/** On white paper, a very light color (cream, white) would vanish, so print it as black. */
+const ink = (c: string) => (/^#[0-9a-f]{6}$/i.test(c) && lightness(c) > 0.72 ? "#111111" : c);
 
 /** Split sections into N pages by size, keeping order. */
 function paginate(sections: ViewSection[], pages: number): ViewSection[][] {
@@ -36,14 +40,24 @@ function paginate(sections: ViewSection[], pages: number): ViewSection[][] {
   return out;
 }
 
-export function PrintMenu({ model, scale = 1, day }: { model: MenuViewModel; scale?: number; day?: number }) {
+export function PrintMenu({ model: fullModel, scale = 1, day, menuId }: {
+  model: MenuViewModel; scale?: number; day?: number;
+  /** which menu to print when there are several (default: the one chosen in Look & print, else the first) */
+  menuId?: string;
+}) {
+  const menus = fullModel.layout.menus ?? [];
+  const printing = menus.length ? (menus.find((m) => m.id === (menuId ?? fullModel.layout.print?.menu)) ?? menus[0]) : null;
+  const model = useMemo(() => withMenu(fullModel, printing), [fullModel, printing]);
   const pages = model.layout.print?.pages ?? 2;
   const base = themeFor(model.layout.theme, model.restaurant.slug, model.layout.custom);
   // "light paper" on a dark theme keeps the theme's accents but prints on white to save ink
   const t: ThemeTokens = model.layout.print?.style === "light" && base.dark
     ? { ...base, dark: false, page: "#ffffff", text: "#111111", muted: "#444444", price: "#111111",
-        card: { ...base.card, bg: "transparent" }, heading: { ...base.heading, glow: false } }
+        accents: base.accents.map(ink) as [string, string],
+        card: { ...base.card, bg: "transparent", border: base.card.border === "accent" ? "accent" : ink(base.card.border) },
+        heading: { ...base.heading, glow: false } }
     : base;
+  const stack = t.layout === "stack";
   const split = useMemo(() => paginate(model.sections, pages), [model.sections, pages]);
   const banner = model.layout.logo ?? heroFor(model.layout, day ?? -1); // printed menus: logo, else the default banner
   // remount pages when content changes so the auto-fit starts over at full size
@@ -67,20 +81,27 @@ export function PrintMenu({ model, scale = 1, day }: { model: MenuViewModel; sca
                     <DefaultSign t={t} print />
                   )
                 )}
-                <div style={{ columnCount: 2, columnGap: 28, fontSize: `${fit}pt` }}>
+                {p === 0 && printing && menus.length > 1 && (
+                  <p className="-mt-2 mb-3 text-center" style={{ ...headingStyle(t, 1, 0.7), textAlign: "center" }}>{printing.name}</p>
+                )}
+                <div style={stack ? { fontSize: `${fit}pt` } : { columnCount: 2, columnGap: 28, fontSize: `${fit}pt` }}>
                   {secs.map((s, i) => (
-                    <section key={s.id} className="mb-4" style={{ ...cardStyle(t, i + p), padding: t.card.style === "rule" ? undefined : 12, breakInside: "avoid" }}>
+                    <section key={s.id} className="mb-4" style={{
+                      ...cardStyle(t, i + (stack ? 0 : p)),
+                      ...(stack ? { paddingTop: i === 0 ? 0 : 22 } : { padding: t.card.style === "rule" ? undefined : 12 }),
+                      breakInside: "avoid",
+                    }}>
                       <h2 style={headingStyle(t, i + p, 1.05)}>{s.name}</h2>
-                      {s.description && <p className="mt-0.5" style={{ fontSize: "0.85em", color: t.muted }}>{s.description}</p>}
-                      <ul className="mt-1.5 space-y-1.5">
+                      {s.description && <p className="mt-0.5" style={{ fontSize: "0.85em", color: t.muted, textAlign: t.center ? "center" : undefined }}>{s.description}</p>}
+                      <ul className={stack ? "mt-2.5 grid grid-cols-2 gap-x-8 gap-y-2.5" : "mt-1.5 space-y-1.5"}>
                         {s.items.map((it) => (
                           <li key={it.id} style={{ breakInside: "avoid" }}>
                             <div className="flex items-baseline gap-1.5">
-                              <span className="font-semibold">{it.name}</span>
+                              <span className="font-semibold" style={itemNameStyle(t)}>{it.name}</span>
                               {it.price && (
                                 <>
-                                  <span className="mb-[3px] flex-1 border-b border-dotted" style={{ borderColor: `${t.muted}99` }} />
-                                  <span className="font-semibold" style={{ color: t.price }}>{it.price}</span>
+                                  <span className={t.leader !== false ? "mb-[3px] flex-1 border-b border-dotted" : "flex-1"} style={t.leader !== false ? { borderColor: `${t.muted}99` } : undefined} />
+                                  <span className="whitespace-nowrap font-semibold" style={{ color: t.price }}>{it.price}</span>
                                 </>
                               )}
                             </div>
@@ -120,6 +141,7 @@ export function PrintMenu({ model, scale = 1, day }: { model: MenuViewModel; sca
                 )}
                 {p === split.length - 1 && (
                   <footer className="mt-3 text-center opacity-80" style={{ fontSize: "9pt" }}>
+                    {model.layout.notice && <p className="mb-1 whitespace-pre-line" style={{ fontSize: "7pt", lineHeight: 1.3 }}>{model.layout.notice}</p>}
                     {model.layout.print?.footer || model.layout.tagline || model.restaurant.tagline || ""}
                     {model.restaurant.phone ? ` · ${model.restaurant.phone}` : ""}
                   </footer>
@@ -157,7 +179,7 @@ function Page({ scale, t, children }: { scale: number; t: ThemeTokens; children:
       className="print-page relative overflow-hidden"
       style={{
         width: PAGE_W, height: PAGE_H, transform: `scale(${scale})`, transformOrigin: "top left",
-        background: t.page, color: t.text,
+        background: t.page, color: t.text, fontFamily: t.bodyFont,
       }}
     >
       {t.band && <div style={{ height: 12, background: t.band }} />}

@@ -1,5 +1,9 @@
 // The plan tiers shown on the public site (home page teaser and /pricing comparison). Prices are per location.
 
+import { THEME_LIST } from "@/lib/themes";
+
+const TEMPLATES = String(THEME_LIST.length);
+
 export type TierId = "free" | "ordering" | "delivery";
 export type Cell = boolean | "soon" | string;
 
@@ -22,7 +26,7 @@ export const FEATURE_GROUPS: { group: string; rows: { label: string; note?: stri
   { group: "Your menu", rows: [
     { label: "Menu builder", note: "Sections, items, photos, add-ons and options", cells: { free: true, ordering: true, delivery: true } },
     { label: "Draft, preview, then publish", cells: { free: true, ordering: true, delivery: true } },
-    { label: "Menu templates", note: "Start from any template, then make it yours", cells: { free: "52", ordering: "52", delivery: "52" } },
+    { label: "Menu templates", note: "Start from any template, then make it yours", cells: { free: TEMPLATES, ordering: TEMPLATES, delivery: TEMPLATES } },
     { label: "Your logo or banner", cells: { free: true, ordering: true, delivery: true } },
     { label: "Daily specials that change by day", cells: { free: true, ordering: true, delivery: true } },
     { label: "Printable menu from the same data", cells: { free: true, ordering: true, delivery: true } },

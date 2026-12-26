@@ -7,14 +7,15 @@ import { SiteHeader } from "@/components/site/SiteChrome";
 import { MenuView } from "@/components/menu/MenuView";
 import { PrintMenu } from "@/components/menu/PrintMenu";
 import { menuFontVars } from "@/lib/fonts";
-import { SAMPLE_MENU } from "@/lib/sample-menu";
+import { sampleFor } from "@/lib/sample-menu";
 import { ThemePicker } from "@/components/menu/ThemePicker";
-import { THEME_LIST } from "@/lib/themes";
+import { THEME_LIST, THEMES } from "@/lib/themes";
 
 export function ThemeGallery() {
   const [theme, setTheme] = useState<string>("classic");
   const [view, setView] = useState<"phone" | "print">("phone");
-  const model = { ...SAMPLE_MENU, layout: { ...SAMPLE_MENU.layout, theme } };
+  const sample = sampleFor(THEMES[theme]?.group);
+  const model = { ...sample, layout: { ...sample.layout, theme } };
 
   return (
     <div className={`${menuFontVars} min-h-screen bg-neutral-100 text-neutral-900`}>

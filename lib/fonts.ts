@@ -1,7 +1,7 @@
 // Fonts for menu themes. Each sets a CSS variable; themes pick one for headings.
 // preload is off: a page only downloads the fonts its theme actually uses.
 import {
-  Abril_Fatface, Alfa_Slab_One, Bebas_Neue, Bungee, Cormorant_Garamond, Fredoka, Grenze_Gotisch, Lobster,
+  Abril_Fatface, Alfa_Slab_One, Bebas_Neue, Bungee, Cinzel, Cormorant_Garamond, Fredoka, Grenze_Gotisch, Lobster,
   Ma_Shan_Zheng, Oswald, Pacifico, Permanent_Marker, Playfair_Display, Rye, Shrikhand,
 } from "next/font/google";
 
@@ -20,7 +20,8 @@ const bebas = Bebas_Neue({ subsets: ["latin"], preload: false, weight: "400", va
 const lobster = Lobster({ subsets: ["latin"], preload: false, weight: "400", variable: "--font-lobster" });
 const abril = Abril_Fatface({ subsets: ["latin"], preload: false, weight: "400", variable: "--font-abril" });
 const shrikhand = Shrikhand({ subsets: ["latin"], preload: false, weight: "400", variable: "--font-shrikhand" });
+const classic = Cinzel({ subsets: ["latin"], preload: false, weight: ["500", "700"], variable: "--font-classic" });
 
 export const menuFontVars = [
-  display, serif, script, marker, slab, bungee, elegant, round, western, gothic, brush, bebas, lobster, abril, shrikhand,
+  display, serif, script, marker, slab, bungee, elegant, round, western, gothic, brush, bebas, lobster, abril, shrikhand, classic,
 ].map((f) => f.variable).join(" ");

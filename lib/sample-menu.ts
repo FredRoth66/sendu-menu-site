@@ -60,3 +60,63 @@ export const SAMPLE_MENU: MenuViewModel = {
     },
   ],
 };
+
+/** A generic fine-dining sample (steakhouse style) shown with the Fine Dining templates. No real restaurant's items. */
+export const FINE_SAMPLE_MENU: MenuViewModel = {
+  restaurant: { name: "", tagline: null, phone: null, address: {}, timezone: "America/Indianapolis" },
+  layout: { tagline: "Your tagline goes here.", print: { pages: 1 } },
+  specials: [],
+  sections: [
+    {
+      id: "f-starters", name: "Starters", description: null, notes: [],
+      items: [
+        item("Jumbo Shrimp Cocktail", "$22", "Chilled shrimp, horseradish cocktail sauce, lemon."),
+        item("Crab Cake", "$24", "Lump crab, remoulade, pickled shallot."),
+        item("Beef Carpaccio", "$19", "Shaved tenderloin, capers, arugula, parmesan."),
+        item("French Onion Soup", "$12", "Gruyère crouton."),
+        item("Oysters on the Half Shell", "Market Price", "Mignonette and lemon. Half or full dozen."),
+        item("Thick-Cut Bacon", "$18", "Maple glaze, cracked pepper."),
+      ],
+    },
+    {
+      id: "f-steaks", name: "Steaks", description: "Hand-cut and aged. Served with one side.", notes: [],
+      items: [
+        item("Filet Mignon", null as unknown as string, "Center-cut tenderloin.", { tags: ["steak"], variants: [{ name: "8 oz", price: "$58" }, { name: "12 oz", price: "$72" }] }),
+        item("Bone-In Ribeye", "$74", "22 oz, richly marbled.", { tags: ["steak"] }),
+        item("New York Strip", "$62", "16 oz, firm and full-flavored.", { tags: ["steak"] }),
+        item("Porterhouse for Two", "$128", "40 oz, carved tableside."),
+        item("Dry-Aged Kansas City Strip", "$84", "Aged 45 days in house."),
+        item("Prime Rib", "$54", "Slow-roasted, au jus. Limited each night."),
+      ],
+    },
+    {
+      id: "f-seafood", name: "Seafood & More", description: null, notes: [],
+      items: [
+        item("Chilean Sea Bass", "$52", "Miso glaze, baby bok choy.", { tags: ["fish"] }),
+        item("Lobster Tail", "$68", "Cold-water tail, drawn butter.", { tags: ["fish"] }),
+        item("Seared Scallops", "$48", "Brown butter, sweet corn purée.", { tags: ["fish"] }),
+        item("Roasted Half Chicken", "$36", "Herb jus, garlic mashed potatoes.", { tags: ["chicken"] }),
+        item("Double-Cut Pork Chop", "$42", "Apple bourbon glaze."),
+        item("Rack of Lamb", "$64", "Rosemary, mint gremolata."),
+      ],
+    },
+    {
+      id: "f-sides", name: "Sides", description: "Shared portions.", notes: [],
+      items: [
+        item("Loaded Baked Potato", "$13", null), item("Creamed Spinach", "$13", null), item("Truffle Fries", "$14", null),
+        item("Lobster Mac & Cheese", "$26", null), item("Grilled Asparagus", "$14", null), item("Sautéed Mushrooms", "$13", null),
+      ],
+    },
+    {
+      id: "f-desserts", name: "Desserts", description: null, notes: [],
+      items: [
+        item("Chocolate Layer Cake", "$16", "Six layers, dark chocolate ganache."),
+        item("Crème Brûlée", "$13", "Vanilla bean, fresh berries."),
+        item("New York Cheesecake", "$14", "Graham crust, berry compote."),
+      ],
+    },
+  ],
+};
+
+/** The sample menu that best shows off a template. */
+export const sampleFor = (group?: string) => (group === "Fine Dining" ? FINE_SAMPLE_MENU : SAMPLE_MENU);

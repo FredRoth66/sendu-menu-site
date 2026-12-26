@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { MenuView } from "@/components/menu/MenuView";
 import { PrintMenu } from "@/components/menu/PrintMenu";
 import { menuFontVars } from "@/lib/fonts";
-import { SAMPLE_MENU } from "@/lib/sample-menu";
+import { sampleFor } from "@/lib/sample-menu";
 import { THEMES } from "@/lib/themes";
 
-const withTheme = (theme: string) => ({ ...SAMPLE_MENU, layout: { ...SAMPLE_MENU.layout, theme } });
+const withTheme = (theme: string) => { const m = sampleFor(THEMES[theme]?.group); return { ...m, layout: { ...m.layout, theme } }; };
 
 /** A phone that cycles through a few templates (pauses for reduced-motion users and on hover/focus). */
 export function HeroPhone({ themes }: { themes: string[] }) {

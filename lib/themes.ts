@@ -4,10 +4,10 @@ import type { CSSProperties } from "react";
 // Templates are open to every restaurant; a custom theme (exclusiveTo) belongs to one restaurant only.
 export type ThemeId = string;
 
-export const THEME_GROUPS = ["Bars & Pubs", "American", "Grill & BBQ", "International", "Seafood", "Café & Bakery"] as const;
+export const THEME_GROUPS = ["Fine Dining", "Bars & Pubs", "American", "Grill & BBQ", "International", "Seafood", "Café & Bakery"] as const;
 export type ThemeGroup = (typeof THEME_GROUPS)[number] | "Custom";
 
-export type CardStyle = "glow" | "rule" | "solid" | "dashed" | "double" | "stripe";
+export type CardStyle = "glow" | "rule" | "solid" | "dashed" | "double" | "stripe" | "divider";
 
 export interface ThemeTokens {
   id: ThemeId;
@@ -31,6 +31,18 @@ export interface ThemeTokens {
   exclusiveTo?: string;
   /** Background behind the hero banner (website-style full-width banner instead of a blurred copy of the sign). */
   heroBackdrop?: string;
+  /** Item names: font, all caps and letter spacing (default: the body font, normal case). */
+  items?: { font?: string; upper?: boolean; tracking?: string };
+  /** Font for descriptions and small text (default: the site's body font). */
+  bodyFont?: string;
+  /** Center section headings and descriptions. */
+  center?: boolean;
+  /** "stack": full-width sections with items in a grid (fine dining). Default: sections flow in two columns. */
+  layout?: "flow" | "stack";
+  /** Dotted line between an item name and its price (default on). */
+  leader?: boolean;
+  /** Fade sections and items in as they scroll into view (online only, off for reduced motion and print). */
+  reveal?: boolean;
 }
 
 // ── fonts (CSS variables from lib/fonts.ts) ──
@@ -39,6 +51,7 @@ const F = {
   slab: "var(--font-slab)", bungee: "var(--font-bungee)", elegant: "var(--font-elegant)", round: "var(--font-round)",
   western: "var(--font-western)", gothic: "var(--font-gothic)", brush: "var(--font-brush)", bebas: "var(--font-bebas)",
   lobster: "var(--font-lobster)", abril: "var(--font-abril)", shrikhand: "var(--font-shrikhand)",
+  classic: "var(--font-classic)", times: '"Times New Roman", Times, Georgia, serif',
 };
 
 // ── decorative bands ──
@@ -94,6 +107,7 @@ type Opts = {
   font: string; upper?: boolean; tracking?: string; size?: number; glow?: boolean;
   card: CardStyle; radius?: number; cardBg?: string; border?: string;
   chipOn?: string; chipText?: string; band?: string; exclusiveTo?: string;
+  items?: ThemeTokens["items"]; bodyFont?: string; center?: boolean; layout?: "flow" | "stack"; leader?: boolean; reveal?: boolean;
 };
 function t(o: Opts): ThemeTokens {
   return {
@@ -106,10 +120,39 @@ function t(o: Opts): ThemeTokens {
       off: o.dark ? "rgba(255,255,255,.08)" : "#ffffff", offText: o.text,
     },
     band: o.band, exclusiveTo: o.exclusiveTo,
+    items: o.items, bodyFont: o.bodyFont, center: o.center, layout: o.layout, leader: o.leader, reveal: o.reveal,
   };
 }
 
+/** Shared settings for the Fine Dining family: stacked sections, item grid, centered headings, divider lines, reveal. */
+const FINE = { card: "divider" as const, radius: 0, cardBg: "transparent", center: true, layout: "stack" as const, leader: false, reveal: true, upper: true };
+
 const LIST: ThemeTokens[] = [
+  // ───────────── Fine Dining ─────────────
+  t({ id: "prime", label: "Prime", group: "Fine Dining", blurb: "Black, cream and one deep crimson line. Classic steakhouse.", dark: true,
+      ...FINE, page: "#111111", text: "#f5f0e6", muted: "rgba(245,240,230,.72)", accents: ["#f5f0e6", "#f5f0e6"], price: "#f5f0e6", border: "#a93439",
+      font: F.display, tracking: "0.12em", size: 1.7, chipOn: "#a93439", chipText: "#f5f0e6",
+      bodyFont: F.times, items: { font: F.times, upper: true, tracking: "0.18em" } }),
+  t({ id: "prime-ivory", label: "Prime Ivory", group: "Fine Dining", blurb: "The same steakhouse look on ivory linen.", dark: false,
+      ...FINE, page: "#f5f0e6", text: "#141210", muted: "#5b544b", accents: ["#141210", "#141210"], price: "#141210", border: "#a93439",
+      font: F.display, tracking: "0.12em", size: 1.7, chipOn: "#141210", chipText: "#f5f0e6",
+      bodyFont: F.times, items: { font: F.times, upper: true, tracking: "0.18em" } }),
+  t({ id: "supper-club", label: "Supper Club", group: "Fine Dining", blurb: "Bottle green and brass. Martinis and a piano.", dark: true,
+      ...FINE, page: glowTop("rgba(201,165,74,.10)", "#0f2019"), text: "#efe6d2", muted: "rgba(239,230,210,.7)", accents: ["#c9a54a", "#c9a54a"], price: "#e3c77a", border: "#c9a54a",
+      font: F.classic, tracking: "0.14em", size: 1.6, chipOn: "#c9a54a", chipText: "#0f2019",
+      items: { font: F.classic, upper: true, tracking: "0.12em" } }),
+  t({ id: "velvet", label: "Velvet", group: "Fine Dining", blurb: "Burgundy and champagne with elegant italics.", dark: true,
+      ...FINE, upper: false, page: glowTop("rgba(240,215,160,.10)", "#2a0d14"), text: "#f6ead8", muted: "rgba(246,234,216,.7)", accents: ["#ecd3a0", "#ecd3a0"], price: "#ecd3a0", border: "#ecd3a0",
+      font: F.elegant, tracking: "0.02em", size: 2.3, chipOn: "#ecd3a0", chipText: "#2a0d14",
+      items: { font: F.elegant, upper: true, tracking: "0.14em" } }),
+  t({ id: "black-tie", label: "Black Tie", group: "Fine Dining", blurb: "Pure black and white. Engraved capitals.", dark: true,
+      ...FINE, page: "#050505", text: "#ffffff", muted: "rgba(255,255,255,.66)", accents: ["#ffffff", "#ffffff"], price: "#ffffff", border: "#ffffff",
+      font: F.classic, tracking: "0.22em", size: 1.5, chipOn: "#ffffff", chipText: "#050505",
+      items: { font: F.classic, upper: true, tracking: "0.16em" } }),
+  t({ id: "cellar", label: "Cellar", group: "Fine Dining", blurb: "Charcoal and wine red on parchment-cream type.", dark: true,
+      ...FINE, upper: false, page: "#1c1a19", text: "#ede4d3", muted: "rgba(237,228,211,.7)", accents: ["#ede4d3", "#ede4d3"], price: "#d9a6a0", border: "#8c2f39",
+      font: F.serif, tracking: "0.01em", size: 2, chipOn: "#8c2f39", chipText: "#ede4d3",
+      bodyFont: F.times, items: { font: F.times, upper: true, tracking: "0.14em" } }),
   // ───────────── Bars & Pubs ─────────────
   t({ id: "neon", label: "Neon Bar", group: "Bars & Pubs", blurb: "Dark with glowing pink and amber signs.", dark: true,
       page: glowTop("rgba(255,60,172,.12)", "#0b0710"), text: "#f7f3f8", muted: "#b3a7b8", accents: ["#ff3cac", "#ffb020"], price: "#ffd166",
@@ -325,6 +368,7 @@ export const FONT_CHOICES: { label: string; value: string }[] = [
   { label: "Bold condensed", value: F.display }, { label: "Tall sports", value: F.bebas },
   { label: "Classic serif", value: F.serif }, { label: "Elegant serif", value: F.elegant },
   { label: "Fat serif", value: F.abril }, { label: "Slab", value: F.slab },
+  { label: "Engraved capitals", value: F.classic },
   { label: "Western", value: F.western }, { label: "Blackletter", value: F.gothic },
   { label: "Retro script", value: F.script }, { label: "Diner script", value: F.lobster },
   { label: "Chunky script", value: F.shrikhand }, { label: "Chalk marker", value: F.marker },
@@ -334,6 +378,7 @@ export const FONT_CHOICES: { label: string; value: string }[] = [
 export const CARD_CHOICES: { label: string; value: CardStyle }[] = [
   { label: "Line on top", value: "rule" }, { label: "Solid box", value: "solid" }, { label: "Double line", value: "double" },
   { label: "Dashed", value: "dashed" }, { label: "Color strip", value: "stripe" }, { label: "Glow", value: "glow" },
+  { label: "Center line", value: "divider" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -400,6 +445,9 @@ export function cardStyle(t: ThemeTokens, i: number): CSSProperties {
       return { ...base, border: `4px double ${border}`, padding: 20 };
     case "stripe":
       return { ...base, borderTop: `8px solid ${border}`, boxShadow: "0 2px 10px rgba(0,0,0,.06)", padding: 20 };
+    case "divider":
+      // a short centered line above every section after the first (fine dining)
+      return { ...base, background: i === 0 ? base.background : `linear-gradient(${border}, ${border}) top center / 12rem 1.5px no-repeat, ${base.background}`, paddingTop: i === 0 ? 0 : 40 };
   }
 }
 
@@ -407,7 +455,13 @@ export function headingStyle(t: ThemeTokens, i: number, scale = 1): CSSPropertie
   const color = t.accents[i % 2];
   return {
     fontFamily: t.heading.font, textTransform: t.heading.transform, letterSpacing: t.heading.tracking,
-    fontSize: `${t.heading.size * scale}em`, lineHeight: 1.05, color,
+    fontSize: `${t.heading.size * scale}em`, lineHeight: 1.05, color, textAlign: t.center ? "center" : undefined,
     textShadow: t.heading.glow ? `0 0 12px ${color}99` : undefined, fontWeight: 700,
   };
+}
+
+/** Item-name style for a theme (fine dining uses spaced capitals). */
+export function itemNameStyle(t: ThemeTokens): CSSProperties {
+  if (!t.items) return {};
+  return { fontFamily: t.items.font, textTransform: t.items.upper ? "uppercase" : undefined, letterSpacing: t.items.tracking };
 }

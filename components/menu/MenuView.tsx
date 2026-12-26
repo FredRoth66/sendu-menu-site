@@ -4,31 +4,61 @@
 // Layout: banner (hero sign that swaps with the day's special, or the owner's logo, or a default
 // "Menu" sign) → today's special → filter chips → sections. Every item lives in exactly one section;
 // the chips (Steak, Chicken, Fish…) filter across sections instead of listing items twice.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { menuFontVars } from "@/lib/fonts";
 import type { HeroInfo } from "@/lib/hero-info";
 import { HeroChalkboard, HeroClock } from "./HeroTiles";
-import { cardStyle, headingStyle, lightness, themeFor, type ThemeTokens } from "@/lib/themes";
+import { cardStyle, headingStyle, itemNameStyle, lightness, themeFor, type ThemeTokens } from "@/lib/themes";
+import { currentMenu, scheduleLabel, withMenu, type MenuDef } from "@/lib/menus";
 import {
   DAY_NAMES, DEFAULT_FILTERS, heroFor, specialsFor, todayIn,
   type MenuViewModel, type ViewItem,
 } from "@/lib/menu-view";
 
-export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
+export function MenuView({ model: fullModel, day: dayProp, compact = false, heroInfo, onSelect, itemNote, footerSpace = false, menuId }: {
   model: MenuViewModel; day?: number; compact?: boolean;
+  /** Show this menu (builder preview). Otherwise: ?menu= in the link, else whichever menu is on now. */
+  menuId?: string;
   /** live clock / closing time / chalkboard shown beside the hero sign (when the restaurant has a source for them) */
   heroInfo?: HeroInfo | null;
+  /** Ordering mode: tapping an item hands it to the ordering sheet instead of the view-only detail. */
+  onSelect?: (itemId: string) => void;
+  /** Short status under an item, e.g. "Sold out" (ordering mode). */
+  itemNote?: (itemId: string) => string | null;
+  /** Leave room at the bottom for a cart bar. */
+  footerSpace?: boolean;
 }) {
+  // several menus: pick one, and show only its sections
+  const menus = useMemo(() => fullModel.layout.menus ?? [], [fullModel.layout.menus]);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [now] = useState(() => new Date());
+  useEffect(() => {
+    if (menuId || !menus.length) return;
+    const want = new URLSearchParams(window.location.search).get("menu");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the link once on arrival
+    if (want && menus.some((m) => m.id === want)) setPicked(want);
+  }, [menuId, menus]);
+  const active = menus.find((m) => m.id === (menuId ?? picked)) ?? currentMenu(menus, fullModel.restaurant.timezone, now);
+  const model = useMemo(() => withMenu(fullModel, active), [fullModel, active]);
+  const everyday = !active || !active.schedule; // daily specials belong on the everyday menu
+  const pickMenu = (id: string) => {
+    setPicked(id);
+    try { const u = new URL(window.location.href); u.searchParams.set("menu", id); window.history.replaceState(null, "", u); } catch { /* preview */ }
+  };
   const day = dayProp ?? todayIn(model.restaurant.timezone);
   const t = themeFor(model.layout.theme, model.restaurant.slug, model.layout.custom);
+  const stack = t.layout === "stack";
   const hero = heroFor(model.layout, day);
-  const todays = specialsFor(model, day).filter((s) => s.days);
+  const todays = everyday ? specialsFor(model, day).filter((s) => s.days) : [];
   const filters = (model.layout.filters ?? DEFAULT_FILTERS).filter((f) =>
     model.sections.some((s) => s.items.some((i) => i.tags.includes(f))),
   );
   const [filter, setFilter] = useState<string | null>(null);
   // tapping an item opens its detail sheet (view only: no options to pick, no cart)
-  const [open, setOpen] = useState<{ it: ViewItem; notes: { name: string; choices: string }[] } | null>(null);
+  const [open, setOpenState] = useState<{ it: ViewItem; notes: { name: string; choices: string }[] } | null>(null);
+  // one menu for both: view-only opens the detail sheet, ordering opens the order sheet (same theme)
+  const setOpen = (o: { it: ViewItem; notes: { name: string; choices: string }[] } | null) =>
+    o && onSelect ? onSelect(o.it.id) : setOpenState(o);
 
   const sections = useMemo(
     () =>
@@ -41,7 +71,7 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
   const pad = compact ? "px-4" : "px-4 sm:px-8";
 
   return (
-    <div className={`${menuFontVars} min-h-full`} style={{ background: t.page, color: t.text }}>
+    <div className={`${menuFontVars} min-h-full`} style={{ background: t.page, color: t.text, fontFamily: t.bodyFont }}>
       {t.band && <div style={{ height: 14, background: t.band }} />}
 
       {/* banner: hero sign → owner logo → default sign */}
@@ -75,9 +105,14 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
         <DefaultSign t={t} />
       )}
 
-      <div className={`mx-auto max-w-5xl ${pad} pb-16`}>
+      <div className={`mx-auto max-w-5xl ${pad} ${footerSpace ? "pb-32" : "pb-16"}`}>
         {(model.layout.tagline || model.restaurant.tagline) && (
           <p className="py-4 text-center" style={{ color: t.muted }}>{model.layout.tagline || model.restaurant.tagline}</p>
+        )}
+
+        {menus.length > 1 && (
+          <MenuNav menus={menus} active={active?.id ?? null} t={t} style={model.layout.menuNav ?? "tabs"} compact={compact}
+            model={fullModel} onPick={pickMenu} />
         )}
 
         {/* today's special: a big photo ad when the special has a picture */}
@@ -101,7 +136,7 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
 
         {/* filter chips */}
         {filters.length > 0 && (
-          <nav className="sticky top-0 z-10 -mx-1 mb-6 flex gap-2 overflow-x-auto px-1 py-2 backdrop-blur" aria-label="Filter the menu">
+          <nav className={`sticky top-0 z-10 -mx-1 mb-6 flex gap-2 overflow-x-auto px-1 py-2 backdrop-blur ${t.center ? "sm:justify-center" : ""}`} aria-label="Filter the menu">
             {[null, ...filters].map((f) => {
               const on = filter === f;
               return (
@@ -118,13 +153,16 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
         )}
 
         {/* sections */}
-        <div className={compact ? "space-y-6" : "gap-6 md:columns-2 [&>section]:mb-6 [&>section]:break-inside-avoid"}>
+        <RevealRoot on={!!t.reveal && !compact} watch={`${filter ?? ""}|${sections.length}|${model.layout.theme}`}
+          className={stack ? "@container space-y-12" : compact ? "space-y-6" : "gap-6 md:columns-2 [&>section]:mb-6 [&>section]:break-inside-avoid"}>
           {sections.map((s, i) => (
             <section key={s.id} style={cardStyle(t, i)}>
-              <h2 style={headingStyle(t, i)}>{s.name}</h2>
-              {s.description && <p className="mt-1 text-sm" style={{ color: t.muted }}>{s.description}</p>}
-              <ul className="mt-4 space-y-4">
-                {s.items.map((it) => <Item key={it.id} it={it} t={t} onOpen={() => setOpen({ it, notes: s.notes })} />)}
+              <h2 data-reveal style={headingStyle(t, i)}>{s.name}</h2>
+              {s.description && <p data-reveal className="mt-1 text-sm" style={{ color: t.muted, textAlign: t.center ? "center" : undefined }}>{s.description}</p>}
+              <ul className={stack ? "mt-8 grid gap-x-10 gap-y-7 @lg:grid-cols-2 @3xl:grid-cols-3" : "mt-4 space-y-4"}>
+                {s.items.map((it, n) => (
+                  <Item key={it.id} it={it} t={t} delay={stack ? (n % 3) * 120 : 0} note={itemNote?.(it.id) ?? null} onOpen={() => setOpen({ it, notes: s.notes })} />
+                ))}
               </ul>
               {s.notes.map((n) => (
                 <p key={n.name} className="mt-3 text-sm" style={{ color: t.muted }}>
@@ -133,10 +171,10 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
               ))}
             </section>
           ))}
-        </div>
+        </RevealRoot>
 
         {/* weekly specials list */}
-        {model.specials.some((s) => s.days) && !filter && (
+        {everyday && model.specials.some((s) => s.days) && !filter && (
           <section className="mt-8" style={cardStyle(t, 1)}>
             <h2 style={headingStyle(t, 0, 0.8)}>Weekly specials</h2>
             <ul className="mt-3 grid gap-1 sm:grid-cols-2">
@@ -157,6 +195,7 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
         )}
 
         <footer className="mt-10 text-center text-sm" style={{ color: t.muted }}>
+          {model.layout.notice && <p className="mx-auto mb-6 max-w-2xl whitespace-pre-line text-xs leading-relaxed">{model.layout.notice}</p>}
           {model.restaurant.name && <div className="mb-1 font-semibold" style={{ color: t.text }}>{model.restaurant.name}</div>}
           {[model.restaurant.address?.street, model.restaurant.address?.city, model.restaurant.address?.state].filter(Boolean).join(", ")}
           {model.restaurant.phone ? ` · ${model.restaurant.phone}` : ""}
@@ -164,7 +203,7 @@ export function MenuView({ model, day: dayProp, compact = false, heroInfo }: {
         </footer>
       </div>
 
-      {open && <ItemDetail it={open.it} notes={open.notes} t={t} onClose={() => setOpen(null)} />}
+      {open && <ItemDetail it={open.it} notes={open.notes} t={t} onClose={() => setOpenState(null)} />}
     </div>
   );
 }
@@ -181,17 +220,18 @@ export function DefaultSign({ t, print = false }: { t: ThemeTokens; print?: bool
   );
 }
 
-function Item({ it, t, onOpen }: { it: ViewItem; t: ThemeTokens; onOpen: () => void }) {
+function Item({ it, t, onOpen, delay = 0, note = null }: { it: ViewItem; t: ThemeTokens; onOpen: () => void; delay?: number; note?: string | null }) {
+  const leader = t.leader !== false;
   return (
-    <li>
+    <li data-reveal style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
      <button type="button" onClick={onOpen} className="flex w-full gap-3 rounded-lg text-left transition hover:opacity-80" aria-label={`${it.name} details`}>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="font-semibold">{it.name}</span>
+          <span className="font-semibold" style={itemNameStyle(t)}>{it.name}</span>
           {it.price && (
             <>
-              <span className="mb-1 flex-1 border-b border-dotted" style={{ borderColor: `${t.muted}88` }} />
-              <span className="font-semibold" style={{ color: t.price }}>{it.price}</span>
+              <span className={leader ? "mb-1 flex-1 border-b border-dotted" : "flex-1"} style={leader ? { borderColor: `${t.muted}88` } : undefined} />
+              <span className="whitespace-nowrap font-semibold" style={{ color: t.price }}>{it.price}</span>
             </>
           )}
         </div>
@@ -204,6 +244,7 @@ function Item({ it, t, onOpen }: { it: ViewItem; t: ThemeTokens; onOpen: () => v
           <p className="text-sm" style={{ color: t.muted }}>{it.comesWith.join(", ")}</p>
         ) : null}
         {it.addOns && <p className="text-xs" style={{ color: t.accents[1] }}>{it.addOns}</p>}
+        {note && <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide" style={{ color: t.accents[1] }}>{note}</p>}
         {it.options.map((o) => (
           <p key={o.name} className="text-xs" style={{ color: t.muted }}>
             <span className="font-semibold" style={{ color: t.accents[1] }}>{o.name}:</span> {o.choices}
@@ -340,5 +381,82 @@ function SpecialAd({ it, day, t, onOpen }: { it: ViewItem; day: number; t: Theme
         )}
       </div>
     </button>
+  );
+}
+
+/**
+ * Wraps the menu sections. When `on`, every [data-reveal] element inside fades up as it scrolls into view.
+ * Content stays visible if scripts don't run, for reduced-motion users, and in print (see globals.css).
+ */
+function RevealRoot({ on, watch, className, children }: { on: boolean; watch: string; className: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!on || !root || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // re-scan when the filter or theme changes, so newly shown items get revealed too
+    const els = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown])"));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-shown", ""); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    // anything already on screen shows at once; the rest waits for its turn
+    els.forEach((el) => io.observe(el));
+    root.setAttribute("data-reveal-root", ""); // only now are items hidden, so no-JS visitors still see everything
+    return () => { io.disconnect(); root.removeAttribute("data-reveal-root"); };
+  }, [on, watch]);
+  return <div ref={ref} className={className}>{children}</div>;
+}
+
+/** Switch between menus: a row of tabs, or photo tiles (good when there are many menus). */
+function MenuNav({ menus, active, t, style, compact, model, onPick }: {
+  menus: MenuDef[]; active: string | null; t: ThemeTokens; style: "tabs" | "tiles"; compact: boolean;
+  model: MenuViewModel; onPick: (id: string) => void;
+}) {
+  const photo = (m: MenuDef) =>
+    m.image ?? model.sections.filter((s) => m.sections.includes(s.id)).flatMap((s) => s.items).find((i) => i.image)?.image;
+  if (style === "tiles") {
+    return (
+      <nav aria-label="Menus" className={`mb-8 grid gap-3 ${compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"}`}>
+        {menus.map((m) => {
+          const on = m.id === active, img = photo(m);
+          return (
+            <button key={m.id} type="button" onClick={() => onPick(m.id)} aria-pressed={on}
+              className="relative flex aspect-[4/3] items-end overflow-hidden text-left"
+              style={{ borderRadius: Math.max(t.card.radius, 6), outline: on ? `3px solid ${t.chip.on}` : `1px solid ${t.muted}44`, outlineOffset: on ? 2 : 0,
+                       background: img ? "#000" : t.chip.off }}>
+              {img && (
+                // eslint-disable-next-line @next/next/no-img-element -- tenant photo
+                <img src={img} alt="" className={`absolute inset-0 h-full w-full object-cover ${on ? "opacity-80" : "opacity-60"}`} />
+              )}
+              <span className="relative w-full p-3" style={{ background: img ? "linear-gradient(transparent, rgba(0,0,0,.75))" : undefined }}>
+                <span className="block" style={{ ...headingStyle(t, 0, 0.6), textAlign: undefined, color: img ? "#fff" : t.text, textShadow: img ? "0 1px 6px rgba(0,0,0,.6)" : undefined }}>{m.name}</span>
+                {(m.note || m.schedule) && <span className="block text-xs" style={{ color: img ? "rgba(255,255,255,.85)" : t.muted }}>{m.note || scheduleLabel(m.schedule)}</span>}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+    );
+  }
+  const current = menus.find((m) => m.id === active);
+  return (
+    <nav aria-label="Menus" className="mb-6">
+      <div className={`flex gap-1 overflow-x-auto border-b ${t.center ? "sm:justify-center" : ""}`} style={{ borderColor: `${t.muted}44` }} role="tablist">
+        {menus.map((m) => {
+          const on = m.id === active;
+          return (
+            <button key={m.id} type="button" role="tab" aria-selected={on} onClick={() => onPick(m.id)}
+              className="-mb-px shrink-0 whitespace-nowrap px-4 py-2.5 text-sm font-semibold"
+              style={{ color: on ? t.text : t.muted, borderBottom: `3px solid ${on ? t.chip.on : "transparent"}`,
+                       fontFamily: t.items?.font, textTransform: t.items?.upper ? "uppercase" : undefined, letterSpacing: t.items?.upper ? "0.1em" : undefined }}>
+              {m.name}
+            </button>
+          );
+        })}
+      </div>
+      {current && (current.note || current.schedule) && (
+        <p className={`mt-2 text-xs ${t.center ? "text-center" : ""}`} style={{ color: t.muted }}>{current.note || scheduleLabel(current.schedule)}</p>
+      )}
+    </nav>
   );
 }

@@ -5,6 +5,8 @@ import type { ThemeCustom, ThemeId } from "@/lib/themes";
 
 export type Theme = ThemeId;
 
+import type { MenuDef } from "@/lib/menus";
+
 export interface Layout {
   /** the template it started from */
   theme?: Theme;
@@ -19,8 +21,14 @@ export interface Layout {
   filters?: string[];
   /** Uploaded banner images the owner can pick from */
   gallery?: string[];
-  /** Printed menu */
-  print?: { pages?: 1 | 2; style?: "dark" | "light"; footer?: string };
+  /** Printed menu. `menu`: which menu to print (a menu id); default the first. */
+  print?: { pages?: 1 | 2; style?: "dark" | "light"; footer?: string; menu?: string };
+  /** Several menus (Breakfast, Dinner, Late Night…), each a list of sections, optionally on a schedule */
+  menus?: MenuDef[];
+  /** How customers switch menus: a row of tabs (default) or photo tiles */
+  menuNav?: "tabs" | "tiles";
+  /** A line at the bottom of every menu and printout: raw-meat advisory, allergy note, etc. */
+  notice?: string;
 }
 
 export interface ViewItem {
@@ -82,9 +90,13 @@ function optionSummary(groups: { name: string; choices: { name: string; price_de
     });
 }
 
+/** price_unit "market": the price changes daily. No price set = "Market Price" (and it can't be ordered online). */
+export const MARKET = "market";
+
 function priceLabel(price: number | null, unit: string | null, variants: { price_cents: number }[]) {
   if (variants.length === 1) return money(variants[0].price_cents);
   if (variants.length > 1) return null; // shown per size
+  if (unit === MARKET) return price === null ? "Market Price" : `${money(price)} today`;
   if (price === null) return null;
   return `${money(price)}${unit ? ` ${unit}` : ""}`;
 }
